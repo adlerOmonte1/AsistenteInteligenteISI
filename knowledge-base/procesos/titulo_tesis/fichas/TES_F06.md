@@ -14,6 +14,8 @@ estado: pendiente
 - Aprobación del informe final de los tres jurados.
 - Resolución de aprobación del informe final de tesis.
 
+El PDF exige la aprobación de los tres jurados, pero no identifica quiénes son ni cómo se designan.
+
 ## Pasos
 1. Generar en Login el trámite de pre sustentación del informe de tesis y cancelar el monto establecido.
 2. Enviar los requisitos a secretaria.sistemas.hco@udh.edu.pe.

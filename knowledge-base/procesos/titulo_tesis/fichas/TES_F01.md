@@ -27,6 +27,8 @@ El documento no menciona pago para esta fase.
 - Vigencia del trámite: mínimo 1 mes, máximo 4 meses.
 - Vigencia del asesor: 2 años (si está en cursos de investigación) / 1 año (si es bachiller).
 
+Si no se cumplen esos plazos, se anula el trámite.
+
 ## Enviar a
 secretaria.sistemas.hco@udh.edu.pe
 

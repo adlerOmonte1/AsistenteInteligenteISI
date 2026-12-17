@@ -112,6 +112,19 @@ def seccion(texto):
     return None
 
 
+def resumen_documentado(texto):
+    if re.search(r"\bintern[oa]\b", texto) and re.search(r"\bextern[oa]\b", texto) and re.search(
+        r"\blogin\b|\bregistr\w*\b", texto
+    ):
+        return ("TRA_I05", "TRA_X05"), "pasos", "TRA_diferencia"
+    if re.search(r"\bpracticas\b", texto) and not re.search("convalid|experiencia", texto):
+        if "todo el proceso" in texto and seccion(texto) == "pago":
+            return ("PPP_E01", "PPP_E02", "PPP_E04"), "pago", "PPP_costo"
+        if re.search(r"^plazos? de (?:las )?practicas", texto):
+            return ("PPP_E01", "PPP_E02", "PPP_E04"), "plazo", "PPP_plazo"
+    return None
+
+
 def consulta_documentada(texto):
     """Devuelve la sección publicada cuando el trámite y la etapa están identificados."""
     if "bachiller" in texto:
