@@ -174,7 +174,47 @@ class Orquestador:
             modalidad = titulacion.modalidad(texto)
             if pendiente and modalidad and len(texto.split()) <= 6:
                 texto = pendiente + " " + texto
-            if re.fullmatch(r"(?:tesis o (?:trabajo de )?suficiencia profesional|(?:el )?informe)(?: tesis)?", texto):
+            resumen = contexto.resumen_documentado(texto)
+            if resumen:
+                codigos, campo, nombre_intent = resumen
+                fichas = [self._ficha_publicada(codigo) for codigo in codigos]
+                if all(fichas):
+                    intent = Intent.objects.filter(nombre=nombre_intent, activo=True).first()
+                    respuestas_seccion = [self._responder_ficha(conv, ficha, intent, 1.0, campo) for ficha in fichas]
+                    resultado = respuestas_seccion[0]
+                    resultado.texto = "\n\n".join(r.texto for r in respuestas_seccion)
+                    resultado.fichas = [fuente for r in respuestas_seccion for fuente in r.fichas]
+                    conv.ficha_actual = None
+                    return resultado
+            if re.search(r"\b(dirijo|dirigida)\b.*solicitud.*convalid", texto) and not re.search(
+                r"practic|laboral|traslado|cursos", texto
+            ):
+                return Respuesta(
+                    texto="¿Se refiere a convalidar prácticas por experiencia laboral o cursos por traslado?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Prácticas por experiencia", "ficha": "CPP_E01"},
+                        {"etiqueta": "Traslado interno", "ficha": "TRA_I04"},
+                        {"etiqueta": "Traslado externo", "ficha": "TRA_X04"},
+                    ],
+                )
+            if re.search(r"\bpracticas\b", texto) and (
+                "no se que me toca" in texto
+                or (
+                    contexto.seccion(texto) == "requisitos"
+                    and not re.search(r"carta|plan|informe|final|inicio|empez|fase|etapa|empresa|convalid", texto)
+                )
+            ):
+                return Respuesta(
+                    texto="¿En qué etapa está: carta de presentación, plan o informe final de prácticas?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Carta de presentación", "ficha": "PPP_E01"},
+                        {"etiqueta": "Plan", "ficha": "PPP_E02"},
+                        {"etiqueta": "Informe final", "ficha": "PPP_E04"},
+                    ],
+                )
+            if re.fullmatch(r"(?:el )?informe(?: tesis)?", texto):
                 return Respuesta(
                     texto="¿Quiere consultar los informes de tesis o de suficiencia profesional?",
                     via=Via.ACLARACION,
@@ -254,46 +294,6 @@ class Orquestador:
             )
             if aprendido:
                 return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
-            resumen = contexto.resumen_documentado(texto)
-            if resumen:
-                codigos, campo, nombre_intent = resumen
-                fichas = [self._ficha_publicada(codigo) for codigo in codigos]
-                if all(fichas):
-                    intent = Intent.objects.filter(nombre=nombre_intent, activo=True).first()
-                    respuestas_seccion = [self._responder_ficha(conv, ficha, intent, 1.0, campo) for ficha in fichas]
-                    resultado = respuestas_seccion[0]
-                    resultado.texto = "\n\n".join(r.texto for r in respuestas_seccion)
-                    resultado.fichas = [fuente for r in respuestas_seccion for fuente in r.fichas]
-                    conv.ficha_actual = None
-                    return resultado
-            if re.search(r"\b(dirijo|dirigida)\b.*solicitud.*convalid", texto) and not re.search(
-                r"practic|laboral|traslado|cursos", texto
-            ):
-                return Respuesta(
-                    texto="¿Se refiere a convalidar prácticas por experiencia laboral o cursos por traslado?",
-                    via=Via.ACLARACION,
-                    opciones=[
-                        {"etiqueta": "Prácticas por experiencia", "ficha": "CPP_E01"},
-                        {"etiqueta": "Traslado interno", "ficha": "TRA_I04"},
-                        {"etiqueta": "Traslado externo", "ficha": "TRA_X04"},
-                    ],
-                )
-            if re.search(r"\bpracticas\b", texto) and (
-                "no se que me toca" in texto
-                or (
-                    contexto.seccion(texto) == "requisitos"
-                    and not re.search(r"carta|plan|informe|final|inicio|empez|fase|etapa|empresa|convalid", texto)
-                )
-            ):
-                return Respuesta(
-                    texto="¿En qué etapa está: carta de presentación, plan o informe final de prácticas?",
-                    via=Via.ACLARACION,
-                    opciones=[
-                        {"etiqueta": "Carta de presentación", "ficha": "PPP_E01"},
-                        {"etiqueta": "Plan", "ficha": "PPP_E02"},
-                        {"etiqueta": "Informe final", "ficha": "PPP_E04"},
-                    ],
-                )
             destino_documentado = contexto.consulta_documentada(texto)
             if destino_documentado:
                 codigo, campo, nombre_intent = destino_documentado

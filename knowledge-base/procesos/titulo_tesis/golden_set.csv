@@ -12,10 +12,10 @@ TES_Q10,requisitos para designar objetante,TES_requisitos,TES_F02,Trabajo de inv
 TES_Q11,cuánto cuesta la designación de objetante,TES_costo,TES_F02,TODOS: monto establecido | cifra no está especificada
 TES_Q12,cuánto tiempo tengo para subsanar observaciones del jurado objetante,TES_plazo,TES_F02,Máximo 2 meses
 TES_Q13,qué trámite hago para objetante,TES_fase,TES_F02,DESIG. DE DOC. OBJETANTE PARA LA REVISION DEL TRAB. DE INV. (TESIS) en Login; envía requisitos a secretaria.sistemas.hco@udh.edu.pe.
-TES_Q14,"ya tengo objetante, qué sigue",TES_fase,TES_F03,Fase 3: Aprobación del trabajo de investigación. Trámite: APROBACION DEL TRABAJO DE INVESTIGACION (TESIS).
+TES_Q14,"ya tengo objetante, qué sigue",TES_fase,TES_F03,aprobacion del trabajo de investigacion
 TES_Q15,qué necesito para aprobar mi proyecto de tesis,TES_requisitos,TES_F03,Informe de aprobación del jurado objetante
 TES_Q16,cuánto demora la fase 3,TES_plazo,TES_F03,OJO: duración mínima de 2 meses y máxima de 6 meses.
-TES_Q17,quién emite la constancia de originalidad,TES_requisitos,TES_F03,La emite el asesor técnico (software de similitud).
+TES_Q17,quién emite la constancia de originalidad,TES_requisitos,TES_F03,TODOS: constancia de originalidad | emitida por el asesor técnico
 TES_Q18,cuánto se paga en aprobación del trabajo,TES_costo,TES_F03,TODOS: monto establecido | cifra no está especificada
 TES_Q19,cómo pido jurados revisores,TES_fase,TES_F04,Trámite Login: DESIGNACION DE JURADOS REVISORES DEL INFORME FINAL (TESIS). Envía requisitos a secretaria.sistemas.hco@udh.edu.pe.
 TES_Q20,requisitos fase 4,TES_requisitos,TES_F04,instrumento de evaluación
@@ -53,7 +53,7 @@ TES_Q51,cuándo me entregan el grado,TES_plazo,TES_F09,Dentro de 2 meses (aproxi
 TES_Q52,a qué número consulto en fase 9,TES_correo,TES_F09,952 068 664
 TES_Q53,a qué correo envío los requisitos,TES_correo,TES_F00,Fases 1–8: secretaria.sistemas.hco@udh.edu.pe. Fase 9 (Repositorio): repositorio@udh.edu.pe.
 TES_Q54,cómo hago seguimiento de mi trámite,TES_seguimiento,TES_F00,Entra a tu Login → Trámite Seguimiento. En Fase 9 también: CONSULTA REGISTRO DE GRADOS Y TITULOS.
-TES_Q55,tesis o TSP,TES_modalidad,TES_F00,"Yo te oriento en la modalidad de sustentación de tesis. Si es TSP, consulta a secretaria.sistemas.hco@udh.edu.pe. ¿Seguimos con tesis?"
+TES_Q55,tesis o TSP,TES_modalidad,TES_F00,TODOS: conducta responsable en investigación | después de obtener el grado de bachiller
 TES_Q56,qué necesito antes de la fase 1,TES_ruta_academica,TES_F00,TODOS: conducta responsable en investigación | https //tucoach.udh.edu.pe/cursos
 TES_Q57,dónde queda la facultad,TES_correo,TES_F00,Carretera Central Km 2.5 – La Esperanza.
 TES_Q58,cuántas fases tiene el proceso,TES_info_general,TES_F00,"9 fases: asesor técnico, objetante, aprobación del trabajo, jurados revisores, aprobación del informe final, pre sustentación, declarar apto, fecha y hora, y optar título."
