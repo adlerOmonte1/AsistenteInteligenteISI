@@ -8,8 +8,24 @@ from apps.conocimiento.services.publicacion import publicar
 from apps.dialogo.models import Conversacion
 from apps.dialogo.orquestador import Orquestador
 from apps.dialogo.router import Via
+from apps.dialogo.titulacion import modalidad
+from apps.nlu.services import normalizar_consulta
 
 pytestmark = pytest.mark.django_db
+
+
+@pytest.mark.parametrize(
+    "pregunta,esperada",
+    [
+        ("¿Cuánto cuesta el apto para sustentación de la fase 6?", "TSP"),
+        ("¿Qué necesito para optar mi título en la fase 8?", "TSP"),
+        ("Después de aprobar el trabajo, ¿cuánto tiempo tengo para ejecutarlo?", "TSP"),
+        ("¿Cuánto cuesta la fase 6?", None),
+        ("¿Qué necesito para la fase 8?", None),
+    ],
+)
+def test_modalidad_requiere_una_etapa_distintiva(pregunta, esperada):
+    assert modalidad(normalizar_consulta(pregunta)) == esperada
 
 
 @pytest.mark.parametrize("modalidad,prefijo", [("tesis", "TES"), ("TSP", "TSP")])

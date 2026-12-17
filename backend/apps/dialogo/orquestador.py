@@ -174,11 +174,22 @@ class Orquestador:
             modalidad = titulacion.modalidad(texto)
             if pendiente and modalidad and len(texto.split()) <= 6:
                 texto = pendiente + " " + texto
+            if re.fullmatch(r"(?:tesis o (?:trabajo de )?suficiencia profesional|(?:el )?informe)(?: tesis)?", texto):
+                return Respuesta(
+                    texto="¿Quiere consultar los informes de tesis o de suficiencia profesional?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Tesis", "ficha": "TES_F00"},
+                        {"etiqueta": "Suficiencia profesional", "ficha": "TSP_F00"},
+                    ],
+                )
             if (
                 not modalidad
                 and re.search(
                     r"design.*asesor|aproba.*(?:trabajo|informe)|design.*jurados|"
-                    r"conformidad del asesor|declarar apto|repositorio|fecha y hora",
+                    r"conformidad del asesor|declarar apto|repositorio|fecha y hora|"
+                    r"dura mi asesor|emite la constancia de originalidad|subsanar el informe final|"
+                    r"entregan el grado|tengo jurados|quienes son los tres jurados",
                     texto,
                 )
                 and not re.search(r"practica|traslado|convalid", texto)
@@ -203,6 +214,29 @@ class Orquestador:
                         {"etiqueta": "Informe final", "ficha": "TSP_F04"},
                     ],
                 )
+            if modalidad == "TES" and not nlu.extraer_entidades(texto).get("fase"):
+                if (
+                    "conformidad del asesor" in texto
+                    and contexto.seccion(texto) == "enviar_a"
+                    and not re.search(r"proyecto|informe final", texto)
+                ):
+                    return Respuesta(
+                        texto="¿Es el informe de conformidad del proyecto o del informe final?",
+                        via=Via.ACLARACION,
+                        opciones=[
+                            {"etiqueta": "Proyecto", "ficha": "TES_F02", "intent": "TES_correo"},
+                            {"etiqueta": "Informe final", "ficha": "TES_F04", "intent": "TES_correo"},
+                        ],
+                    )
+                if "tengo jurados" in texto:
+                    return Respuesta(
+                        texto="¿Son los jurados revisores del informe final o los de la presustentación?",
+                        via=Via.ACLARACION,
+                        opciones=[
+                            {"etiqueta": "Informe final", "ficha": "TES_F05", "intent": "TES_fase"},
+                            {"etiqueta": "Presustentación", "ficha": "TES_F06", "intent": "TES_fase"},
+                        ],
+                    )
             seguimiento = contexto.seguimiento(conv, texto)
             if seguimiento:
                 ficha, campo = seguimiento
@@ -220,6 +254,18 @@ class Orquestador:
             )
             if aprendido:
                 return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
+            resumen = contexto.resumen_documentado(texto)
+            if resumen:
+                codigos, campo, nombre_intent = resumen
+                fichas = [self._ficha_publicada(codigo) for codigo in codigos]
+                if all(fichas):
+                    intent = Intent.objects.filter(nombre=nombre_intent, activo=True).first()
+                    respuestas_seccion = [self._responder_ficha(conv, ficha, intent, 1.0, campo) for ficha in fichas]
+                    resultado = respuestas_seccion[0]
+                    resultado.texto = "\n\n".join(r.texto for r in respuestas_seccion)
+                    resultado.fichas = [fuente for r in respuestas_seccion for fuente in r.fichas]
+                    conv.ficha_actual = None
+                    return resultado
             if re.search(r"\b(dirijo|dirigida)\b.*solicitud.*convalid", texto) and not re.search(
                 r"practic|laboral|traslado|cursos", texto
             ):

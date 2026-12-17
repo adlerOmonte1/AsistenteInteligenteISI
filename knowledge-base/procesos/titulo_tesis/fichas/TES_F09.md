@@ -15,6 +15,8 @@ estado: confirmado
 - Trámite atendido por todas las áreas para ingresar a Consejo de Facultad (primera semana de cada mes). OJO
 - 2 fotos tamaño pasaporte con vestimenta formal (entregar en coordinación). OJO
 
+Para conocer qué documentos exige Repositorio, revise Trámite Seguimiento en el Login y envíelos a repositorio@udh.edu.pe. El PDF no detalla la lista.
+
 ## Pasos
 1. Realizar el trámite en línea OPTAR TÍTULO PROFESIONAL (MODALIDAD DE SUSTENTACION DE TESIS) y pagar S/ 5.00.
 2. Se genera automáticamente la constancia de inscripción al Repositorio; en Trámite Seguimiento ves los requisitos para repositorio@udh.edu.pe.
