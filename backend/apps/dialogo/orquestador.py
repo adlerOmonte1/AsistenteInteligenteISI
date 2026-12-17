@@ -163,13 +163,22 @@ class Orquestador:
                         )
                     return self._responder_ficha(conv, ficha, None, 1.0)
             pendiente = conv.entidades.pop("consulta_titulo", None)
+            if conv.entidades.pop("jurados_tsp", False):
+                etapa = nlu.extraer_entidades(texto).get("fase")
+                if texto in {"plan", "el plan", "del plan"}:
+                    etapa = 2
+                elif texto in {"informe final", "el informe final", "del informe final"}:
+                    etapa = 4
+                if etapa in (2, 4) and (ficha := self._ficha_publicada(f"TSP_F{etapa:02}")):
+                    return self._responder_ficha(conv, ficha, None, 1.0)
             modalidad = titulacion.modalidad(texto)
             if pendiente and modalidad and len(texto.split()) <= 6:
                 texto = pendiente + " " + texto
             if (
                 not modalidad
                 and re.search(
-                    r"design.*asesor|aproba.*(?:trabajo|informe)|design.*jurados|conformidad del asesor|declarar apto|repositorio",
+                    r"design.*asesor|aproba.*(?:trabajo|informe)|design.*jurados|"
+                    r"conformidad del asesor|declarar apto|repositorio",
                     texto,
                 )
                 and not re.search(r"practica|traslado|convalid", texto)
@@ -185,6 +194,7 @@ class Orquestador:
                         opciones=[{"etiqueta": n, "mensaje": n} for n in titulacion.MODALIDADES.values()],
                     )
             if modalidad == "TSP" and "jurado" in texto and not re.search("fase|plan|informe final", texto):
+                conv.entidades = {"jurados_tsp": True}
                 return Respuesta(
                     texto="¿Son los jurados del plan (fase 2) o del informe final (fase 4)?",
                     via=Via.ACLARACION,
@@ -211,8 +221,11 @@ class Orquestador:
             if aprendido:
                 return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
             destino_documentado = contexto.consulta_documentada(texto)
-            if destino_documentado and (ficha := self._ficha_publicada(destino_documentado[0])):
-                return self._responder_ficha(conv, ficha, None, 1.0, destino_documentado[1])
+            if destino_documentado:
+                codigo, campo, nombre_intent = destino_documentado
+                if ficha := self._ficha_publicada(codigo):
+                    intent = Intent.objects.filter(nombre=nombre_intent, activo=True).first()
+                    return self._responder_ficha(conv, ficha, intent, 1.0, campo)
             fase = nlu.extraer_entidades(texto).get("fase")
             if not conv.intent_pendiente and not re.search(
                 r"\b(practicas?|traslado|convalidacion|bachillerato)\b", texto

@@ -116,9 +116,9 @@ def consulta_documentada(texto):
     """Devuelve la sección publicada cuando el trámite y la etapa están identificados."""
     if "bachiller" in texto:
         if ("oficina" in texto or "requisito" in texto) and re.search("atendi|verific|donde veo", texto):
-            return "BAC_P04", "pasos"
+            return "BAC_P04", "pasos", "BAC_seguimiento"
         if re.search(r"(paso|fase|etapa) 5\b", texto) and seccion(texto) == "pasos":
-            return "BAC_P05", "pasos"
+            return "BAC_P05", "pasos", "BAC_requisitos_paso"
     if (
         "solicitud" in texto
         and "convalid" in texto
@@ -126,23 +126,24 @@ def consulta_documentada(texto):
         and not re.search("traslado|curso", texto)
     ):
         if re.search("practica|experiencia|laboral", texto):
-            return "CPP_E01", "requisitos"
+            return "CPP_E01", "requisitos", "CPP_requisitos_expediente"
     if "objetante" in texto and seccion(texto) == "pago":
-        return "TES_F02", "pago"
+        return "TES_F02", "pago", "TES_costo"
     tipo = extraer_entidades(texto).get("tipo_traslado")
     campo = seccion(texto)
     if tipo and campo:
         prefijo = "TRA_I" if tipo == "interno" else "TRA_X"
         if "constancia" in texto:
-            return prefijo + "02", campo
+            intent = {"pago": "TRA_costo", "plazo": "TRA_plazo"}.get(campo, "TRA_constancia")
+            return prefijo + "02", campo, intent
         if "silabo" in texto and campo == "pago":
-            return prefijo + "03", campo
+            return prefijo + "03", campo, "TRA_costo"
         if campo == "enviar_a" and re.search("documentos|requisitos", texto):
-            return prefijo + "04", campo
+            return prefijo + "04", campo, "TRA_presentacion"
         if "resolucion" in texto and "quien manda" in texto and tipo == "externo":
-            return "TRA_X06", "pasos"
+            return "TRA_X06", "pasos", "TRA_resolucion"
         if "comparan" in texto and tipo == "interno":
-            return "TRA_I06", "pasos"
+            return "TRA_I06", "pasos", "TRA_evaluacion"
     return None
 
 
