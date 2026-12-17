@@ -5,7 +5,7 @@ programa: Ingeniería de Sistemas e Informática
 proceso: traslados
 fase: 4
 titulo: Presentación de documentos
-fuente: Requisitos_para_Convalidacion_Interna.md, secciones 10. Etapa 4, 4. Documentos requeridos
+fuente: REQUISITOS PARA CONVALIDACION.docx (16/12/2026) y guía previa del trámite
 vigencia: no indicada
 estado: pendiente
 ---
@@ -20,17 +20,18 @@ El estudiante reúne y presenta los requisitos ante la Secretaría de Coordinaci
 
 - Fotocopia autenticada del Certificado de Estudios; no se entrega el original.
 - Constancia de Ingreso emitida por la Oficina de Admisión.
-- Sílabos sellados y firmados de los cursos que desea convalidar.
+- Sílabos sellados y firmados por la autoridad competente de los cursos que desea convalidar.
+- Pago de derecho de trámite de S/ 5.00.
 
 ## Pasos
 
-1. Reunir los tres requisitos.
+1. Reunir los tres documentos y considerar el derecho de trámite.
 2. Verificar que se presenta una fotocopia autenticada del certificado y que los sílabos llevan sello y firma.
 3. Entregar la documentación en la Secretaría indicada.
 
 ## Pago
 
-No indicado. No implica que la etapa sea gratuita.
+S/ 5.00 por derecho de trámite de convalidación. Es el mismo pago de la solicitud registrada en la fase 5.
 
 ## Plazo
 
@@ -51,9 +52,3 @@ Documentación presentada ante Secretaría.
 ## Siguiente fase
 
 [TRA_I05](TRA_I05.md)
-
-## Observaciones
-
-La entrega del certificado original no está prevista. El procedimiento y costo de autenticación no están indicados; tampoco el canal físico/digital, horario o tratamiento de observaciones.
-
-Fuente: `Requisitos_para_Convalidacion_Interna.md`, sección 10 (etapa 4); contrastada con tablas y secuencia general del mismo documento. Estado pendiente significa validación institucional y vigencia sin confirmar; los datos transcritos sí tienen respaldo en la fuente aportada. Consultar [pendientes](../pendientes.md), apartado A.

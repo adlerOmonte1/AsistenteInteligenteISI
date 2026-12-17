@@ -2,7 +2,7 @@
 
 ## Reglas comunes
 
-Las fichas son la fuente interna de hechos. Resolver el contexto antes de renderizar una plantilla. Todas las respuestas se atribuyen a TrabajoSuficiencia.md; su vigencia institucional está pendiente. Los ejemplos son demostraciones concretas del diseño, no estados reales de un expediente. No mostrar variables sin resolver ni IDs internos al bachiller.
+Las fichas son la fuente interna de hechos. Resolver el contexto antes de renderizar una plantilla. Todas las respuestas se atribuyen a suficiencia.docx; su vigencia institucional está pendiente. Los ejemplos son demostraciones concretas del diseño, no estados reales de un expediente. No mostrar variables sin resolver ni IDs internos al bachiller.
 
 Los códigos TSP_P01–TSP_P14 corresponden a P01–P14 del encargo con el prefijo obligatorio del módulo. Los restantes cubren documentos, alcance, resoluciones, Repositorio, seguimiento, contacto y ejecución. GEN_derivar_humano es solo una referencia externa en TSP_P13.
 
@@ -74,7 +74,7 @@ Los códigos TSP_P01–TSP_P14 corresponden a P01–P14 del encargo con el prefi
 - **Intent asociado:** TSP_plazo_fase.
 - **Variables utilizadas:** `{fase}`, `{plazo}`, `{tipo_plazo}`.
 - **Estructura de la respuesta:** «Según el documento, en {fase}, para la actividad consultada el plazo es {plazo}, de carácter {tipo_plazo}.»
-- **Ejemplo concreto:** «La evaluación de la fase 2 tiene un máximo de 15 días según el documento. No se precisa si son días hábiles o calendario ni desde qué hito se cuentan.»
+- **Ejemplo concreto:** «La evaluación de la fase 2 tiene un máximo de 15 días hábiles según el artículo 105.»
 - **Fichas relacionadas:** [TSP_F00](fichas/TSP_F00.md), [TSP_F01](fichas/TSP_F01.md), [TSP_F02](fichas/TSP_F02.md), [TSP_F03](fichas/TSP_F03.md), [TSP_F04](fichas/TSP_F04.md), [TSP_F05](fichas/TSP_F05.md), [TSP_F06](fichas/TSP_F06.md), [TSP_F07](fichas/TSP_F07.md), [TSP_F08](fichas/TSP_F08.md)
 - **Condición y datos faltantes:** Identificar la actividad si la ficha tiene varios plazos. Para un ámbito no documentado, usar TSP_P12; no reutilizar duración de ejecución como tiempo de atención.
 
@@ -154,7 +154,7 @@ Los códigos TSP_P01–TSP_P14 corresponden a P01–P14 del encargo con el prefi
 - **Intent asociado:** Intent TSP que originó la consulta.
 - **Variables utilizadas:** `{dato_pendiente}`, `{informacion_disponible}`.
 - **Estructura de la respuesta:** «El dato sobre {dato_pendiente} no está suficientemente especificado o confirmado en el documento. Lo disponible es: {informacion_disponible}. Corresponde pedir confirmación a Coordinación o al área competente.»
-- **Ejemplo concreto:** «El correo de Secretaría no aparece en TrabajoSuficiencia.md. El documento sí señala que los requisitos de experiencia se remiten por correo, pero la dirección debe confirmarse.»
+- **Ejemplo concreto:** «Para acreditar experiencia, envía las evidencias a secretaria.sistemas.hco@udh.edu.pe. En la fase 6 confirma primero el correo con Coordinación.»
 - **Fichas relacionadas:** [TSP_F00](fichas/TSP_F00.md), [TSP_F01](fichas/TSP_F01.md), [TSP_F02](fichas/TSP_F02.md), [TSP_F03](fichas/TSP_F03.md), [TSP_F04](fichas/TSP_F04.md), [TSP_F05](fichas/TSP_F05.md), [TSP_F06](fichas/TSP_F06.md), [TSP_F07](fichas/TSP_F07.md), [TSP_F08](fichas/TSP_F08.md)
 - **Condición y datos faltantes:** No tratar la falta documental como fallo del usuario ni suplirla con datos de otra modalidad. Si existe dato documental sin vigencia, informar ambos extremos.
 

@@ -5,15 +5,14 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 5
 titulo: Aprobación del informe final de tesis
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: pendiente
 ---
 ## Requisitos
-- Informe final de aprobación del proyecto de investigación (tesis) del jurado.
-- Informe de tesis final.
-- Resolución de aprobación de proyecto de investigación.
-- Resolución de designación de jurados revisores para el informe final (tesis).
+- Informe de aprobación de los jurados revisores en PDF.
+- Informe final de tesis en PDF.
+- Constancia de originalidad del software de similitud emitida por el asesor técnico.
 
 ## Pasos
 1. Generar el trámite en Login: APROBACION DEL INFORME FINAL (TESIS) y cancelar el monto establecido.
@@ -23,14 +22,10 @@ estado: pendiente
 Debes cancelar el monto establecido (la cifra no está especificada en el documento).
 
 ## Plazo
-- Plazo máximo de 30 días para atender y subsanar observaciones.
-- Máximo 2 revisiones.
+El PDF no indica un plazo propio ni el número de revisiones para esta fase. Los 30 días para subsanar observaciones aparecen en la fase 4.
 
 ## Enviar a
 secretaria.sistemas.hco@udh.edu.pe
 
 ## Siguiente fase
 TES_F06
-
-## Información adicional
-- OJO: el bachiller debe atender y subsanar observaciones en un plazo máximo de 30 días y no debe exceder de 2 revisiones.

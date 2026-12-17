@@ -1,0 +1,172 @@
+# Archivo de titulación · tesis
+
+Copia de consulta. Se conserva como anterior por orden de archivo, sin atribuirle una fecha de vigencia.
+
+## Página 1
+
+PROCESO PARA TITULACION EN BASE AL REGLAMENTO DEL 11 DE NOVIEMBRE DEL 2025
+(RESOLUCIÓN N° 2367-2025-R-CU-UDH)
+APROBAR EL CURSO DE CONDUCTA RESPONSABLE EN INVESTIGACION.
+FASE N°1
+DESIGNACION DEL DOCENTE ASESOR TECNICO
+REQUISITOS
+CARTA DE ACEPTACION DE ASESOR TECNICO
+CONSTANCIA DEL CURSO DE CONDUCTA RESPONSABLE DE INVESTIGACIÓN
+(https://tucoach.udh.edu.pe/cursos )
+COMPROMISO DE HONOR PARA TESISTAS EN PAREJA (adjuntar este requisito si realizara
+su trabajo de investigación entre dos)
+OJO
+PROCESO
+- Generar el trámite mediante el sistema Login (DESIG. DE DOCENTE ASESOR TECNICO
+PARA LA TESIS)
+Enviar los requisitos al correo del Programa Académico De Ingeniería de Sistemas e Informática
+(secretaria.sistemas.hco@udh.edu.pe)
+- La facultad designa asesor metodológico
+- Facultad emite resolución de designación de asesor Técnico y Metodológico
+- VIGENCIA DEL TRAMITE:
+Tiempo mínimo: 1 mes
+Tiempo máximo: 4 meses
+Si no cumple plazos → se anula trámite.
+- VIGENCIA DEL ASESOR:
+o 2 años (si está en cursos de investigación)
+o 1 año (si es bachiller)
+FASE N°2
+DESIGNACION DE DOC. OBJETANTE PARA LA REVISION DEL TRAB. DE INV. (TESIS)
+REQUISITOS:
+RESOLUCION DE ASESORES (TECNICO Y METODOLOGICO)
+INFORME DE CONFORMIDAD DEL PROYECTO DE INVESTIGACION POR PARTE DEL
+ASESOR TECNICO Y METODOLOGICO (ESTE PROCESO ES MINIMO DE 1 MES Y
+MAXIMO DE 4 MESES)
+TRABAJO DE INVESTIGACION (TESIS)
+PROCESO:
+- Generar el trámite mediante el sistema Login (DESIG. DE DOC. OBJETANTE PARA LA
+REVISION DEL TRAB. DE INV. (TESIS) y cancelar el monto establecido.
+Enviar todos los requisitos al correo del Programa Académico: Ing. Sistemas e
+Informática(secretaria.sistemas.hco@udh.edu.pe)
+- Facultad designara el jurado objetante para el proyecto de tesis.
+
+## Página 2
+
+FASE N°3
+APROBACION DEL TRABAJO DE INVESTIGACION (TESIS)
+REQUISITOS:
+INFORME DE CONFORMIDAD DEL JURADO OBJETANTE
+CONSTANCIA DE ORIGINALIDAD DEL SOFWARE DE SIMILITUD (EMITIDA POR EL
+ASESOR TECNICO)
+RESOLUCION DE DESIGNACION DE DOC. OBJETANTE PARA LA REVISION DEL TRAB.
+DE INV. (TESIS)
+RESOLUCION DE ASESORES
+TRABAJO DE INVESTIGACION (PDF)
+PROCESO:
+- Generar el trámite mediante el sistema Login (APROBACION DEL TRABAJO DE
+INVESTIGACION (TESIS) y cancelar el monto establecido.
+Enviar todos los requisitos al correo del Programa Académico: Ing. Sistemas e Informática
+(secretaria.sistemas.hco@udh.edu.pe )
+OJO: ESTE PROCESO TIENE UNA DURACION MINIMA DE 2 MESES Y MAXIMA DE 6 MESES
+FASE N°4
+DESIGNACION DE JURADOS REVISORES PARA EL INFORME FINAL (TESIS)
+REQUISITOS:
+INFORME DE CONFORMIDAD DEL ASESOR TÉCNICO JUNTO CON SU INSTRUMENTO
+DE EVALUACION.
+CONSTANCIA DE ORIGINALIDAD DE SOFTWARE DE SIMILITUD DEL INFORME.
+INFORME DE TESIS FINAL
+RESOLUCION DE APROBACION DEL PROYECTO DE INVESTIGACION
+PROCESO:
+- Generar el trámite mediante el sistema Login (DESIGNACION DE JURADOS REVISORES
+DEL INFORME FINAL(TESIS) y cancelar el monto establecido.
+Enviar todos los requisitos al correo del Programa Académico: Ing. Sistemas e Informática
+( secretaria.sistemas.hco@udh.edu.pe )
+OJO: ESTE PROCESO TIENE UN PLAZO MAXIMO DE 30 DIAS Y NO DEBE EXCEDER DE 2
+REVISIONES.
+FASE N°5
+APROBACION DEL INFORME FINAL DE TESIS
+REQUISITOS:
+INFORME FINAL DE APROBACION DEL PROYECTO DE INVESTIGACION (TESIS) DEL
+JURADO
+INFORME DE TESIS FINAL
+RESOLUCION DE APROBACION DE PROYECTO DE INVESTIGACION
+RESOLUCION DE DESIGNACION DE JURADOS REVISORES PARA EL INFORME FINAL
+(TESIS)
+
+## Página 3
+
+PROCESO:
+- Generar el trámite mediante el sistema Login (APROBACION DEL INFORME FINAL (TESIS) y
+cancelar el monto establecido.
+Enviar todos los requisitos al correo del Programa Académico: Ing. Sistema e Informática
+(secretaria.sistemas.hco@udh.edu.pe )
+OJO: El bachiller debe atender y subsanar observaciones en un plazo máximo de 30 días y no debe
+exceder de 2 revisiones
+FASE N°6
+PRE SUSTENTACION
+REQUISITOS:
+APROBACION DEL INFORME FINAL DE LOS TRES JURADOS.
+RESOLUCION DE APROBACION DEL PROYECTO DE INVESTIGACION
+TRABAJO DE INVESTIGACION
+PROCESO:
+- Generar el trámite mediante el sistema Login (PRE SUSTENTACION DEL INFORME DE
+TESIS) y cancelar el monto establecido.
+- Enviar todos los requisitos al correo del Programa Académico: Ing. Sistemas e Informática
+(secretaria.sistemas.hco@udh.edu.pe)
+OJO: EN CASO EL INFORME DE TESIS QUEDE OBSERVADO EL BACHILLER TIENE QUE
+SUBSANAR MAXIMO EN 15 DIAS Y ENVIAR EL INFORME DE CONFORMIDAD (aprobación) POR
+PARTE DE SU ASESOR TECNICO AL SIGUIENTE CORREO secretaria.sistemas.hco@udh.edu.pe
+FASE N°7
+DECLARAR APTO PARA SUSTENTACION
+REQUISITOS:
+APROBACION DEL INFORME DE PRE SUSTENTACION DEL JURADO
+INFORME FINAL DEL TRABAJO DE INVESTIGACION (TESIS)
+BOLETA DE PAGO
+GRADO DE BACHILLER.
+DNI AMPLIADA Y AMBAS CARAS.
+DECLARACIÓN DE ANTECEDENTES PENALES.
+PROCESO:
+- Generar el trámite mediante el sistema Login (DECLARAR APTO PARA SUSTENTACION) y
+cancelar el monto establecido.
+Enviar todos los requisitos al correo del Programa Académico: Ing. Sistemas e informática
+(secretaria.sistemas.hco@udh.edu.pe)
+OJO: Si tuvo observaciones en la pre sustentación, enviar también como requisito el informe de
+aprobación por parte de su asesor técnico.
+
+## Página 4
+
+FASE N°8
+FECHA Y HORA DE SUSTENTACIÓN
+REQUISITOS:
+APROBACION DEL INFORME DE PRE SUSTENTACION DEL JURADO
+INFORME FINAL DEL TRABAJO DE INVESTIGACION (TESIS)
+RESOLUCIÓN DE APROBACIÓN DEL INFORME FINAL DE TESIS
+PROCESO:
+- Generar el trámite mediante el sistema Login (FECHA Y HORA) y cancelar el monto
+establecido.
+Enviar todos los requisitos al correo del Programa Académico: Ing. Sistemas e informática
+(secretaria.sistemas.hco@udh.edu.pe)
+OJO: El bachiller posterior a haber solicitado DECLARAR APTO tiene un plazo máximo de 30 días
+para solicitar fecha y hora.
+FASE N°9
+OBTAR TITULO PROFESIONAL MODALIDAD SUSTENTACION DE TESIS
+TRÁMITE EN LÍNEA:
+- OPTAR TÍTULO PROFESIONAL (MODALIDAD DE SUSTENTACION DE TESIS)
+- PAGO S/ 5.00
+REQUISITOS:
+- CONSTANCIA DE INSCRIPCIÓN AL REPOSITORIO INSTITUCIONAL (ORIGINAL) SE
+GENERA DE FORMA AUTOMÁTICA CON EL TRAMITE OPTAR TÍTULO – VER EN
+TRAMITE SEGUIMIENTO CUALES SON LOS REQUISITOS QUE DEBE ENVIAR A LA
+OFICINA DE REPOSITORIO) - repositorio@udh.edu.pe
+- CONSULTAR AL SIGUIENTE NÚMERO: 952 068 664
+- HACER SEGUIMIENTO EN LINEA, ENTRANDO A SU LOGIN EN LA
+OPCIÓN DE CONSULTA REGISTRO DE GRADOS Y TITULOS.
+- PARA QUE SU TRÁMITE OPTAR TÍTULO PROFESIONAL (MODALIDAD
+SUSTENTACIÓN DE TESIS) INGRESE A CONSEJO DE FACULTAD, TIENE
+QUE ESTAR ATENDIÓ POR TODAS LAS ÁREAS. (OJO) CONSEJO SE DA
+LA PRIMERA SEMANA DE CADA MES
+- DEBE UD. TRAER A LA COORDINACIÓN 2 FOTOS TAMAÑO PASAPORTE
+(CON VESTIMENTA FORMAL). (OJO)
+- LA FECHA DE ENTREGA DEL GRADO SE DA DENTRO DE 2 MESES
+(APROXIMADAMENTE). SE LE INFORMARA MEDIANTE EL CORREO
+INSTITUCIONAL.
+ÁREA DE ATENCION:
+- PROGRAMA ACADÉMICO (OFICIO)
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+TODOS LOS TRAMITES HACER SEGUIMIENTO EN LINEA, ENTRANDO A SU LOGIN EN LA
+OPCIÓN TRÁMITE SEGUIMIENTO. OJO, OJITO

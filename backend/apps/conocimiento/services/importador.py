@@ -267,10 +267,24 @@ class Importador:
             try:
                 with transaction.atomic():
                     self._importar_proceso(programa, definicion, parcial)
+                    if definicion["clave"] == "bachiller_conv_ppp" and self.publicar and not parcial.errores:
+                        self._archivar_duplicado(programa, catalogo)
             except Exception as exc:  # noqa: BLE001 - un proceso roto no detiene a los demás
                 parcial.errores.append(f"{type(exc).__name__}: {exc}")
             reporte.procesos.append(parcial)
         return reporte
+
+    def _archivar_duplicado(self, programa, catalogo):
+        claves = {p["clave"] for p in catalogo["procesos"]}
+        if "conv_ppp_experiencia" in claves or "bachiller_conv_ppp" not in claves:
+            return
+        from apps.recuperacion.models import SeccionIndexada
+
+        antiguos = Proceso.objects.filter(programa=programa, clave="conv_ppp_experiencia")
+        antiguos.update(activo=False, visible_en_portal=False)
+        Intent.objects.filter(proceso__in=antiguos).update(activo=False)
+        CasoEvaluacion.objects.filter(proceso__in=antiguos).update(activo=False)
+        SeccionIndexada.objects.filter(proceso__in=antiguos).update(vigente=False)
 
     def _importar_proceso(self, programa, d: dict, r: ReporteProceso):
         proceso, _ = Proceso.objects.update_or_create(
@@ -340,6 +354,10 @@ class Importador:
             r.avisos.append(f"{codigo}: fase «{meta.get('fase')}» no es un entero; se usa 0")
 
         ficha, _ = Ficha.objects.get_or_create(proceso=proceso, codigo=codigo, defaults={"titulo": codigo})
+        if ficha.version_publicada_id and ficha.version_publicada.nota.startswith("Documento #"):
+            r.fichas += 1
+            r.avisos.append(f"{codigo}: se conserva la edición documental del panel.")
+            return
         ficha.fase = fase
         ficha.titulo = str(meta.get("titulo") or codigo)[:300]
         ficha.fuente = str(meta.get("fuente") or "")

@@ -39,7 +39,7 @@ def componer(contenido: dict, secciones: list[str] | None = None, proceso_id: in
         if seccion == "siguiente_fase":
             titulo = titulo_de_codigo(valor, proceso_id)
             valor = f"{titulo} ({valor})" if titulo else valor
-        elif _es_no_indicado(valor):
+        elif _es_no_indicado(valor) and valor.rstrip(".").strip().lower() in ("no indicado","no indicada"):
             valor = NO_INDICADO
         partes.append(f"**{TITULOS_SECCION[seccion]}:**\n{valor}")
 

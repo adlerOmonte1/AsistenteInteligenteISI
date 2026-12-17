@@ -118,7 +118,7 @@ def buscar(
 ) -> list[Resultado]:
     """Devuelve las ``k`` secciones más relevantes para la pregunta."""
     k = k or settings.ASISTENTE["SECCIONES_RAG"]
-    base = SeccionIndexada.objects.filter(vigente=True).select_related("ficha", "version")
+    base = SeccionIndexada.objects.filter(vigente=True, proceso__activo=True).select_related("ficha", "version")
     if procesos:
         base = base.filter(proceso_id__in=procesos)
 

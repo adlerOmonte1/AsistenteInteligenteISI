@@ -12,3 +12,6 @@ PyYAML>=6.0,<7
 rank-bm25>=0.2.2,<0.3
 python-docx>=1.1,<2
 pypdf>=5.4,<7
+tesserocr>=2.9,<3
+pillow>=11,<13
+pypdfium2>=4,<6

@@ -1,0 +1,264 @@
+"""Resolución de referencias de fase y preguntas breves de seguimiento."""
+
+import re
+from datetime import timedelta
+
+from django.utils import timezone
+
+from apps.conocimiento.models import Edicion
+from apps.nlu.services import extraer_entidades
+
+SERIES = {
+    "TES": "tesis",
+    "TSP": "suficiencia",
+    "PPP": "practicas-2021",
+    "BAC": "bachiller",
+    "CPP": "convalidacion-ppp",
+    "TRA": "traslados",
+}
+
+
+def enriquecer(fuentes):
+    if not fuentes:
+        return
+    pares = {(f.get("proceso"), SERIES.get(f["codigo"][:3])) for f in fuentes}
+    ediciones = (
+        Edicion.objects.filter(
+            estado="publicada",
+            proceso__clave__in=[p for p, _ in pares],
+            proceso__activo=True,
+            proceso__visible_en_portal=True,
+        )
+        .order_by("numero")
+        .values_list("proceso__clave", "serie", "pk", "titulo", "numero")
+    )
+    mapa = {(p, s): (pk, t, n) for p, s, pk, t, n in ediciones}
+    for f in fuentes:
+        if f.get("documento"):
+            continue
+        key = (f.get("proceso"), SERIES.get(f["codigo"][:3]))
+        if key in mapa:
+            pk, t, n = mapa[key]
+            f.update(documento=pk, referencia=f"{t} · v{n}")
+
+
+def historial(texto, conv):
+    candidatos = [
+        ("suficiencia", "suficiencia"),
+        ("tesis", "tesis"),
+        ("traslado", "traslados"),
+        ("bachiller", "bachiller"),
+        ("practica", "convalidacion-ppp" if "convalid" in texto else "practicas-2021"),
+    ]
+    serie = next((s for palabra, s in candidatos if palabra in texto), None)
+    if not serie and conv.ficha_actual_id:
+        serie = SERIES.get(conv.ficha_actual.codigo[:3])
+    ed = (
+        Edicion.objects.filter(serie=serie, estado="publicada", proceso__activo=True, proceso__visible_en_portal=True)
+        .select_related("proceso")
+        .defer("archivo", "texto")
+        .order_by("-numero")
+        .first()
+    )
+    if not ed:
+        return None
+    resumen = [f"**{ed.titulo} · versión {ed.numero}**", ed.motivo]
+    if ed.numero == 1:
+        resumen.append(
+            {
+                "tesis": (
+                    "La guía anterior mencionaba dos revisiones. El PDF recibido no fija ese límite y "
+                    "señala 30 días para subsanar en la fase 4. Confirme el cómputo de los seis meses con "
+                    "Coordinación."
+                ),
+                "suficiencia": (
+                    "El documento precisa que los dos años se cuentan después del grado de bachiller y que "
+                    "el plazo de evaluación del plan es de 15 días hábiles."
+                ),
+                "traslados": (
+                    "La guía anterior pedía copia autenticada para ambos trámites. La nueva exige el "
+                    "original para traslado externo y copia autenticada para interno."
+                ),
+            }.get(serie, "Es la primera versión registrada. No hay otra edición para comparar.")
+        )
+    for cambio in ed.cambios[:4]:
+        resumen.append(
+            f"**{cambio['codigo']} · {cambio['campo']}**\nAntes: {cambio['antes']}\nAhora: {cambio['despues']}"
+        )
+    resumen.append("Puede revisar el historial completo en Documentos y normativa.")
+    return "\n\n".join(resumen), dict(
+        codigo=ed.serie,
+        titulo=ed.titulo,
+        proceso=ed.proceso.clave,
+        documento=ed.pk,
+        referencia=f"{ed.titulo} · v{ed.numero}",
+    )
+
+
+def seccion(texto):
+    for patron, campo in [
+        (r"\b(gratis|gratuit[oa]|tarifa)\b", "pago"),
+        (r"\b(mismo dia|cuanto dura|cuanto se demora)\b", "plazo"),
+        (r"\b(a que oficina|donde dejo|donde entrego|quien emite la constancia)\b", "enviar_a"),
+        (r"\b(que comparan|que se hace|donde veo|como registro|quien manda la resolucion)\b", "pasos"),
+        (r"\b(cuanto cuesta|cuanto pago|pago|precio|costo|cuesta|monto|vale|tasa)\b", "pago"),
+        (r"\b(correo|email|a donde envio|donde mando|donde envio)\b", "enviar_a"),
+        (r"\b(plazo|demora|tarda|cuanto tiempo|cuantos dias|hasta cuando|duracion)\b", "plazo"),
+        (r"\b(requisitos?|documentos|papeles|que necesito|que presento|que piden|que llevo)\b", "requisitos"),
+        (r"\b(pasos|procedimiento|como tramito)\b", "pasos"),
+    ]:
+        if re.search(patron, texto):
+            return campo
+    return None
+
+
+def consulta_documentada(texto):
+    """Devuelve la sección publicada cuando el trámite y la etapa están identificados."""
+    if "bachiller" in texto:
+        if ("oficina" in texto or "requisito" in texto) and re.search("atendi|verific|donde veo", texto):
+            return "BAC_P04", "pasos"
+        if re.search(r"(paso|fase|etapa) 5\b", texto) and seccion(texto) == "pasos":
+            return "BAC_P05", "pasos"
+    if (
+        "solicitud" in texto
+        and "convalid" in texto
+        and re.search("dirij|dirig", texto)
+        and not re.search("traslado|curso", texto)
+    ):
+        if re.search("practica|experiencia|laboral", texto):
+            return "CPP_E01", "requisitos"
+    if "objetante" in texto and seccion(texto) == "pago":
+        return "TES_F02", "pago"
+    tipo = extraer_entidades(texto).get("tipo_traslado")
+    campo = seccion(texto)
+    if tipo and campo:
+        prefijo = "TRA_I" if tipo == "interno" else "TRA_X"
+        if "constancia" in texto:
+            return prefijo + "02", campo
+        if "silabo" in texto and campo == "pago":
+            return prefijo + "03", campo
+        if campo == "enviar_a" and re.search("documentos|requisitos", texto):
+            return prefijo + "04", campo
+        if "resolucion" in texto and "quien manda" in texto and tipo == "externo":
+            return "TRA_X06", "pasos"
+        if "comparan" in texto and tipo == "interno":
+            return "TRA_I06", "pasos"
+    return None
+
+
+def seguimiento(conv, texto):
+    if not conv.ficha_actual_id or conv.intent_pendiente or timezone.now() - conv.actualizada > timedelta(minutes=30):
+        return None
+    f = conv.ficha_actual
+    if not f.version_publicada_id or f.reemplazada_por_id or not f.proceso.activo:
+        return None
+    if re.fullmatch(r"(?:y )?(?:que sigue|siguiente(?: paso| fase)?|despues|ahora que|que viene despues)", texto):
+        m = re.search(r"\b[A-Z]{3}_[A-Z]\d\d\b", f.version_publicada.contenido["siguiente_fase"])
+        if m:
+            destino = f.proceso.fichas.filter(
+                codigo=m[0], version_publicada__isnull=False, reemplazada_por=None
+            ).first()
+            if destino:
+                return destino, None
+        return f, "siguiente_fase"
+    campo = seccion(texto)
+    if campo and re.fullmatch(
+        r"(?:y |el |la |los |las |que |cual |es |son |tiene |hay |se |de |para |cuanto |cuantos |"
+        r"cuesta |pago |costo |precio |correo |enviar |envio |mando |a |donde |dias |plazo |"
+        r"demora |tarda |tiempo |requisitos |necesito |documentos |papeles |piden |eso |esto |pasos )+",
+        texto + " ",
+    ):
+        return f, campo
+    return None
+
+
+def precisar(p):
+    texto = p.texto_normalizado
+    tipo = p.entidades.get("tipo_traslado")
+    if tipo:
+        if re.search(
+            r"\b(traslado|convalidacion|certificado|silabos|constancia|requisitos|papeles|documentos)\b", texto
+        ):
+            campo = seccion(texto)
+            if re.search(r"original|copia|autenticad", texto):
+                return "TRA_certificado", 4
+            if re.search("silabo", texto):
+                fase = 3
+            elif "constancia" in texto:
+                fase = 2
+            elif "certificado" in texto:
+                fase = 1
+            elif "registr" in texto or "login" in texto:
+                fase = 5
+            elif "resolucion" in texto:
+                fase = 7 if tipo == "interno" else 6
+            elif "evaluacion" in texto or "comparan" in texto:
+                fase = 6
+            elif campo == "requisitos":
+                fase = 4
+            else:
+                return None
+            nombre = {"pago": "costo", "plazo": "plazo"}.get(campo) or {
+                1: "certificado",
+                2: "constancia",
+                3: "silabos",
+                4: "requisitos",
+                5: "registro",
+                6: "resolucion" if "resolucion" in texto else "evaluacion",
+                7: "resolucion",
+            }[fase]
+            return "TRA_" + nombre, fase
+    if "convalid" in texto and ("practica" in texto or "experiencia laboral" in texto):
+        campo = seccion(texto)
+        if "resolucion" in texto:
+            return "CPP_resultado", 4
+        if "sustentar" in texto or "sustentacion" in texto:
+            return "CPP_sustentacion", 3
+        if campo == "pago":
+            return "CPP_costo", 1
+        if "correo" in texto or "envio" in texto:
+            return "CPP_envio_expediente", 1
+        if re.search(r"meses|ciclo|experiencia|tiempo de trabajo", texto):
+            return "CPP_condiciones", 0
+        if campo == "plazo":
+            return "CPP_plazo", 1
+        if campo == "requisitos" or "anexo" in texto:
+            return "CPP_requisitos_expediente", 1
+    return None
+
+
+def fase_implicita(intent, texto):
+    if intent.startswith("TES_"):
+        for patron, fase in [
+            ("fecha y hora|ya declare apto", 8),
+            ("declarar apto|declaracion de aptitud", 7),
+            ("pre ?sustenta", 6),
+            ("repositorio|consejo de facultad|optar el titulo", 9),
+            ("aproba.*informe final", 5),
+            ("jurados revisores|revisiones|subsanar.*informe final", 4),
+            ("aproba.*proyecto|aproba.*trabajo de investigacion", 3),
+            ("objetante", 2),
+            ("design.*asesor|tesis en pareja|dura mi asesor|curso de conducta", 1),
+        ]:
+            if re.search(patron, texto):
+                return fase
+    if intent.startswith("TSP_") and "fecha y hora" in texto:
+        return 7
+    if intent == "CPP_etapa_info":
+        if "comision" in texto:
+            return 3
+        if "programa academico" in texto:
+            return 2
+    if intent.startswith("PPP_"):
+        for patron, fase in [
+            ("informe final|sustentacion|termine.*horas|terminar.*informe", 4),
+            ("durante.*practica|ejecucion", 3),
+            (r"\bplan\b", 2),
+            (r"anexos? 0?[23]\b", 1),
+            ("carta de presentacion|carta de aceptacion", 1),
+        ]:
+            if re.search(patron, texto):
+                return fase
+        if "practica" in texto and intent in ("PPP_diagnostico_etapa", "PPP_requisitos_etapa"):
+            return 0
+    return extraer_entidades(texto).get("fase")

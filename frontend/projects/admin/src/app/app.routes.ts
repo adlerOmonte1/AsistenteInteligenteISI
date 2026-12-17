@@ -59,6 +59,12 @@ export const routes: Routes = [
           import('./features/conocimiento/pages/revision/revision').then((m) => m.Revision),
       },
       {
+        path: 'ediciones',
+        title: 'Versiones documentales',
+        data: { rol: 'editor' },
+        loadComponent: () => import('./features/conocimiento/ediciones').then((m) => m.Ediciones),
+      },
+      {
         path: 'cargas',
         title: 'Subir documento',
         data: { rol: 'editor' },

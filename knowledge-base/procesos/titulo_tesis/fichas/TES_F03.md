@@ -5,16 +5,16 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 3
 titulo: Aprobación del trabajo de investigación (tesis)
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: pendiente
 ---
 ## Requisitos
-- Informe de conformidad del jurado objetante.
-- Constancia de originalidad del software de similitud (emitida por el asesor técnico).
-- Resolución de designación de doc. objetante para la revisión del trab. de inv. (tesis).
+- Informe de aprobación del jurado objetante en PDF.
+- Constancia de originalidad del software de similitud emitida por el asesor técnico.
+- Resolución de designación del docente objetante.
 - Resolución de asesores.
-- Trabajo de investigación (PDF).
+- Trabajo de investigación en PDF.
 
 ## Pasos
 1. Generar el trámite en Login: APROBACION DEL TRABAJO DE INVESTIGACION (TESIS) y cancelar el monto establecido.

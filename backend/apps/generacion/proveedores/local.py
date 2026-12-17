@@ -53,7 +53,7 @@ class LLMExtractivo:
     nombre = "local"
 
     def generar(self, sistema: str, usuario: str, max_tokens: int, temperatura: float = 0.0) -> ResultadoLLM:
-        bloques = list(_BLOQUE_FICHA.finditer(usuario))
+        bloques = list(_BLOQUE_FICHA.finditer(usuario.partition("\n\nPREGUNTA DEL ESTUDIANTE:")[0]))
         if not bloques:
             texto = "No encuentro esa información en las fichas del programa."
         else:

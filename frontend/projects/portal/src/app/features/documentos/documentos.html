@@ -7,6 +7,115 @@
     </p>
   </header>
 
+  @if (grupos().length) {
+    <section class="historial tarjeta" aria-labelledby="vigentes">
+      <h2 id="vigentes">Documentos vigentes e historial</h2>
+      <p class="tenue">
+        La versión más reciente es la publicada en el portal. Consulte la fuente para verificar su
+        vigencia normativa.
+      </p>
+      @for (grupo of grupos(); track grupo[0].id) {
+        <details>
+          <summary>{{ grupo[0].titulo }} · v{{ grupo[0].numero }}</summary>
+          @for (v of grupo; track v.id) {
+            <article>
+              <h3>
+                {{ $first ? 'Actual' : 'Anterior' }} · versión {{ v.numero }} ·
+                {{ v.publicada | date: 'dd/MM/yyyy' }}
+              </h3>
+              <p>{{ v.motivo }}</p>
+              <nav>
+                <a [href]="url + v.id + '/archivo/'" download>Descargar {{ v.nombre }}</a>
+                <a [href]="'/tramites/' + v.clave">Ver trámite</a>
+              </nav>
+              @if (v.diferencias.length || v.cambios.length) {
+                <details>
+                  <summary>Ver cambios · {{ v.cambios.length }} secciones del chatbot</summary>
+                  @for (c of v.cambios; track $index) {
+                    <h3>{{ c.codigo }} · {{ c.campo }}</h3>
+                    <div class="comparacion">
+                      <p><strong>Anterior</strong>{{ c.antes }}</p>
+                      <p><strong>Publicado</strong>{{ c.despues }}</p>
+                    </div>
+                  }
+                  @for (c of v.diferencias; track $index) {
+                    <div class="comparacion">
+                      <p><strong>Texto anterior</strong>{{ c.antes || '—' }}</p>
+                      <p><strong>Texto nuevo</strong>{{ c.despues || '—' }}</p>
+                    </div>
+                  }
+                </details>
+              }
+            </article>
+          }
+        </details>
+      }
+    </section>
+  }
+  <section class="historial tarjeta" aria-labelledby="nuevos">
+    <h2 id="nuevos">Archivo inicial · prácticas, traslados y bachiller</h2>
+    <p class="tenue">Recibidos el 16 de diciembre de 2026 · Prácticas, traslados y bachiller</p>
+    @for (doc of nuevos; track doc.archivo) {
+      <details>
+        <summary>{{ doc.titulo }}</summary>
+        <p>{{ doc.detalle }}</p>
+        <nav [attr.aria-label]="doc.titulo">
+          <a [href]="rutaNuevos + doc.archivo + '.' + doc.formato" target="_blank" rel="noopener"
+            >Original ({{ doc.formato.toUpperCase() }})</a
+          >
+          <a [href]="rutaNuevos + doc.archivo + '.md'" download>Guía (MD)</a>
+          <a [href]="'/tramites/' + doc.proceso">Ver trámite</a>
+        </nav>
+      </details>
+    }
+  </section>
+
+  <section class="historial tarjeta" aria-labelledby="versiones">
+    <h2 id="versiones">Archivo inicial · historial de titulación</h2>
+    <p class="tenue">
+      Documentos recibidos el 16 de diciembre de 2026. La fecha de recepción no acredita vigencia
+      normativa.
+    </p>
+    @for (guia of historial; track guia.proceso) {
+      <details>
+        <summary>{{ guia.titulo }} · Ver cambios</summary>
+        <nav [attr.aria-label]="guia.titulo">
+          <a [href]="'/historial/' + guia.anterior" download>Guía anterior (MD)</a>
+          <a
+            [href]="'/historial/titulacion/anteriores/' + guia.archivo + '.pdf'"
+            target="_blank"
+            rel="noopener"
+            >Archivo anterior (PDF)</a
+          >
+          <a [href]="'/historial/titulacion/anteriores/' + guia.archivo + '.md'" download
+            >Texto del PDF anterior (MD)</a
+          >
+          <a [href]="carpeta + guia.archivo + '.md'" download>Guía del 16/12/2026 (MD)</a>
+          <a [href]="carpeta + guia.archivo + '.' + guia.formato" target="_blank" rel="noopener"
+            >Original ({{ guia.formato.toUpperCase() }})</a
+          >
+        </nav>
+        <p class="tenue">
+          La comparación usa la guía anterior en Markdown. El PDF de archivo se conserva por
+          separado.
+        </p>
+        @for (cambio of guia.cambios; track cambio[0]) {
+          <h3>{{ cambio[0] }}</h3>
+          <div class="comparacion">
+            <p><strong>Anterior</strong>{{ cambio[1] }}</p>
+            <p><strong>Documento recibido</strong>{{ cambio[2] }}</p>
+          </div>
+        }
+        @if (guia.proceso === 'titulo_tsp') {
+          <p class="aviso">
+            En la fase 6 figura un correo con una «s» adicional. Confirme el destinatario con
+            Coordinación antes de enviar documentos personales.
+          </p>
+        }
+      </details>
+    }
+  </section>
+
   <form class="filtros tarjeta" role="search" (submit)="$event.preventDefault()">
     <label class="campo">
       <span>Trámite</span>

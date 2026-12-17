@@ -4,6 +4,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.conocimiento.services.ediciones import inicializar
 from apps.conocimiento.services.importador import Importador
 from apps.generacion.proveedores.base import ErrorProveedor
 from apps.nlu.services import embeber_ejemplos
@@ -40,6 +41,8 @@ class Command(BaseCommand):
         )
         with transaction.atomic():
             reporte = importador.ejecutar()
+            if not opciones["proceso"] and not opciones["sin_publicar"] and not opciones["carpeta"]:
+                inicializar()
             try:
                 ejemplos = 0 if opciones["sin_indexar"] or opciones["dry_run"] else embeber_ejemplos()
             except ErrorProveedor as exc:

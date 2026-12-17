@@ -2,8 +2,10 @@ from django.urls import path
 from rest_framework.routers import DefaultRouter
 
 from .views import panel, publicas
+from .views.ediciones import Ediciones
 
 router = DefaultRouter()
+router.register("ediciones", Ediciones, basename="edicion")
 router.register("facultades", panel.FacultadViewSet, basename="facultad")
 router.register("programas", panel.ProgramaViewSet, basename="programa")
 router.register("admin/procesos", panel.ProcesoViewSet, basename="proceso")

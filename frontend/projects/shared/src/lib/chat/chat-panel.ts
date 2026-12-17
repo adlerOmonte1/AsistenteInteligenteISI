@@ -36,7 +36,7 @@ const nuevoId = () => `m${Date.now()}-${contador++}`;
 })
 export class ChatPanel implements OnInit, OnDestroy {
   private readonly stream = inject(ChatStream);
-  private readonly api = inject(API_URL);
+  protected readonly api = inject(API_URL);
 
   /** Sugerencias que se muestran antes del primer mensaje. */
   readonly sugerencias = input<string[]>([

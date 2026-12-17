@@ -17,8 +17,10 @@ import re
 import time
 import uuid
 from dataclasses import dataclass, field
+from datetime import timedelta
 
 from django.db import transaction
+from django.utils import timezone
 
 from apps.analitica import services as analitica
 from apps.conocimiento.models import Ficha, Intent
@@ -30,7 +32,7 @@ from apps.recuperacion import services as recuperacion
 from apps.sistema.models import Configuracion
 from apps.validacion import services as validacion
 
-from . import respuestas
+from . import contexto, respuestas, titulacion
 from .models import Conversacion
 from .router import Umbrales, Via, elegir_via
 
@@ -75,7 +77,14 @@ class Orquestador:
         inicio = time.monotonic()
         with transaction.atomic():
             conv, _ = Conversacion.objects.select_for_update().get_or_create(sesion=sesion)
+            if timezone.now() - conv.actualizada > timedelta(minutes=30):
+                conv.ficha_actual = None
+                conv.proceso_actual = None
+                conv.intent_pendiente = ""
+                conv.entidades = {}
+                conv.intentos_fallidos = 0
             respuesta = self._resolver(conv, mensaje, intent_elegido, ficha_elegida)
+            contexto.enriquecer(respuesta.fichas)
             conv.mensajes += 1
             conv.save()
 
@@ -106,6 +115,127 @@ class Orquestador:
 
     # ------------------------------------------------------------- decisión
     def _resolver(self, conv, mensaje, intent_elegido, ficha_elegida) -> Respuesta:
+        texto = nlu.normalizar_consulta(mensaje)
+        if not ficha_elegida and not intent_elegido:
+            from apps.analitica.models import Aprendizaje
+
+            if conv.entidades.pop("asesores", False) and texto in ("si", "no", "si tengo", "no tengo"):
+                ficha = self._ficha_publicada("TES_F02" if texto.startswith("si") else "TES_F01")
+                if ficha:
+                    return self._responder_ficha(conv, ficha, None, 1.0)
+            if re.search(r"que cambi[oó]|cambios (?:en|del)|version anterior|reglamento anterior", texto):
+                comparacion = contexto.historial(texto, conv)
+                if comparacion:
+                    contenido, fuente = comparacion
+                    return Respuesta(texto=contenido, via=Via.DETERMINISTA, fichas=[fuente], confianza=1.0)
+            if texto in {
+                "quiero sacar mi titulo",
+                "quiero titularme",
+                "como me titulo",
+                "titulo profesional",
+                "quiero mi titulo",
+            }:
+                conv.ficha_actual = None
+                conv.intent_pendiente = ""
+                conv.entidades = {"modalidad": True}
+                return Respuesta(
+                    texto="¿Por qué modalidad desea obtener el título profesional?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Sustentación de tesis", "ficha": "TES_F00"},
+                        {"etiqueta": "Suficiencia profesional", "ficha": "TSP_F00"},
+                    ],
+                )
+            if conv.entidades.get("modalidad"):
+                conv.entidades = {}
+                codigo = "TES_F00" if "tesis" in texto else "TSP_F00" if "suficiencia" in texto else None
+                if codigo and (ficha := self._ficha_publicada(codigo)):
+                    if codigo == "TES_F00" and "asesor" in texto:
+                        conv.ficha_actual = ficha
+                        conv.entidades = {"asesores": True}
+                        return Respuesta(
+                            texto="¿Ya tiene la resolución de ambos asesores y su informe de conformidad?",
+                            via=Via.ACLARACION,
+                            opciones=[
+                                {"etiqueta": "Sí, ver requisitos del objetante", "ficha": "TES_F02"},
+                                {"etiqueta": "No, revisar designación", "ficha": "TES_F01"},
+                            ],
+                        )
+                    return self._responder_ficha(conv, ficha, None, 1.0)
+            pendiente = conv.entidades.pop("consulta_titulo", None)
+            modalidad = titulacion.modalidad(texto)
+            if pendiente and modalidad and len(texto.split()) <= 6:
+                texto = pendiente + " " + texto
+            if (
+                not modalidad
+                and re.search(
+                    r"design.*asesor|aproba.*(?:trabajo|informe)|design.*jurados|conformidad del asesor|declarar apto|repositorio",
+                    texto,
+                )
+                and not re.search(r"practica|traslado|convalid", texto)
+            ):
+                previa = conv.ficha_actual.codigo[:3] if conv.ficha_actual_id else None
+                if previa in titulacion.MODALIDADES:
+                    modalidad = previa
+                else:
+                    conv.entidades = {"consulta_titulo": analitica.enmascarar(texto)}
+                    return Respuesta(
+                        texto="¿Se refiere a tesis o a trabajo de suficiencia profesional?",
+                        via=Via.ACLARACION,
+                        opciones=[{"etiqueta": n, "mensaje": n} for n in titulacion.MODALIDADES.values()],
+                    )
+            if modalidad == "TSP" and "jurado" in texto and not re.search("fase|plan|informe final", texto):
+                return Respuesta(
+                    texto="¿Son los jurados del plan (fase 2) o del informe final (fase 4)?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Plan", "ficha": "TSP_F02"},
+                        {"etiqueta": "Informe final", "ficha": "TSP_F04"},
+                    ],
+                )
+            seguimiento = contexto.seguimiento(conv, texto)
+            if seguimiento:
+                ficha, campo = seguimiento
+                return self._responder_ficha(conv, ficha, None, 1.0, campo)
+            aprendido = (
+                Aprendizaje.objects.filter(
+                    pregunta=texto,
+                    estado="aprobada",
+                    ficha__version_publicada__isnull=False,
+                    ficha__proceso__activo=True,
+                    ficha__reemplazada_por=None,
+                )
+                .select_related("ficha__version_publicada")
+                .first()
+            )
+            if aprendido:
+                return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
+            destino_documentado = contexto.consulta_documentada(texto)
+            if destino_documentado and (ficha := self._ficha_publicada(destino_documentado[0])):
+                return self._responder_ficha(conv, ficha, None, 1.0, destino_documentado[1])
+            fase = nlu.extraer_entidades(texto).get("fase")
+            if not conv.intent_pendiente and not re.search(
+                r"\b(practicas?|traslado|convalidacion|bachillerato)\b", texto
+            ):
+                if modalidad is None and "fase" in texto and fase is not None:
+                    anterior = conv.ficha_actual.codigo[:3] if conv.ficha_actual_id else None
+                    if anterior in titulacion.MODALIDADES:
+                        modalidad = anterior
+                    elif 1 <= fase <= 8 and not anterior:
+                        conv.entidades = {"consulta_titulo": analitica.enmascarar(texto)}
+                        return Respuesta(
+                            texto="¿A qué modalidad de titulación corresponde la fase indicada?",
+                            via=Via.ACLARACION,
+                            opciones=[{"etiqueta": n, "mensaje": n} for n in titulacion.MODALIDADES.values()],
+                        )
+                    elif fase == 9:
+                        modalidad = "TES"
+                if modalidad and (destino := titulacion.destino(texto, modalidad)):
+                    numero, nombre, campo = destino
+                    ficha = self._ficha_publicada(f"{modalidad}_F{numero:02}")
+                    if ficha:
+                        intent = Intent.objects.filter(nombre=nombre, activo=True).first()
+                        return self._responder_ficha(conv, ficha, intent, 1.0, campo)
         if ficha_elegida:
             ficha = self._ficha_publicada(codigo=ficha_elegida)
             if ficha:
@@ -124,13 +254,19 @@ class Orquestador:
             )
         else:
             prediccion = nlu.clasificar(mensaje)
+            regla = contexto.precisar(prediccion)
+            if conv.ficha_actual_id and prediccion.entidades.get("fase") is not None:
+                if re.fullmatch(r"(?:y )?(?:en )?(?:la )?(?:fase |etapa |paso )?\d{1,2}", texto):
+                    actual = conv.ficha_actual
+                    codigo = actual.codigo[:-2] + str(prediccion.entidades["fase"]).zfill(2)
+                    if not conv.intent_pendiente and (ficha := self._ficha_publicada(codigo)):
+                        return self._responder_ficha(conv, ficha, None, 1.0)
+            if regla and Intent.objects.filter(nombre=regla[0], activo=True).exists():
+                prediccion.intent, prediccion.confianza = regla[0], 1.0
+                prediccion.entidades.setdefault("fase", regla[1])
 
         # Respuesta a una aclaración pendiente: «la 3», «fase 2», «interno».
-        if (
-            conv.intent_pendiente
-            and prediccion.entidades
-            and (prediccion.confianza < self.umbrales.determinista or prediccion.intent == conv.intent_pendiente)
-        ):
+        if conv.intent_pendiente and prediccion.entidades and len(prediccion.texto_normalizado.split()) <= 3:
             prediccion.intent, prediccion.confianza = conv.intent_pendiente, 1.0
             prediccion.entidades = {**conv.entidades, **prediccion.entidades}
 
@@ -185,6 +321,10 @@ class Orquestador:
             # Intent sin ficha publicada: se intenta con la búsqueda restringida a su proceso.
             return self._rag(conv, prediccion.texto_normalizado, prediccion, procesos=[intent.proceso_id])
 
+        if "fase" not in prediccion.entidades:
+            fase = contexto.fase_implicita(intent.nombre, prediccion.texto_normalizado)
+            if fase is not None:
+                prediccion.entidades["fase"] = fase
         ficha = self._elegir_ficha(fichas, prediccion.entidades)
         if ficha is None:
             conv.intent_pendiente = intent.nombre
@@ -198,22 +338,25 @@ class Orquestador:
                 proceso_id=intent.proceso_id,
                 opciones=[
                     {"etiqueta": f.version_publicada.contenido["titulo"], "ficha": f.codigo, "intent": intent.nombre}
-                    for f in fichas[:8]
+                    for f in fichas
                 ],
             )
         return self._responder_ficha(conv, ficha, intent=intent, confianza=prediccion.confianza)
 
-    def _responder_ficha(self, conv, ficha: Ficha, intent: Intent | None, confianza: float) -> Respuesta:
+    def _responder_ficha(self, conv, ficha: Ficha, intent: Intent | None, confianza: float, campo=None) -> Respuesta:
         contenido = ficha.version_publicada.contenido
         conv.ficha_actual = ficha
         conv.proceso_actual_id = ficha.proceso_id
         conv.intent_pendiente = ""
         conv.entidades = {}
         conv.intentos_fallidos = 0
-        texto = respuestas.componer(contenido, intent.secciones if intent else None, ficha.proceso_id)
+        texto = respuestas.componer(
+            contenido, [campo] if campo else intent.secciones if intent else None, ficha.proceso_id
+        )
         opciones = []
         siguiente = (contenido.get("siguiente_fase") or "").strip()
-        if RE_CODIGO.fullmatch(siguiente):
+        if m := RE_CODIGO.search(siguiente):
+            siguiente = m[0]
             titulo = respuestas.titulo_de_codigo(siguiente, ficha.proceso_id)
             if titulo:
                 opciones.append({"etiqueta": f"Siguiente: {titulo}", "ficha": siguiente})
@@ -291,6 +434,11 @@ class Orquestador:
         conv.intentos_fallidos = 0
         conv.intent_pendiente = ""
         primera = por_codigo[usados[0]]
+        if len(usados) == 1:
+            conv.ficha_actual_id = primera.ficha_id
+            conv.proceso_actual_id = primera.proceso_id
+        else:
+            conv.ficha_actual = None
         return Respuesta(
             texto=resultado.texto,
             via=Via.RAG,
@@ -339,23 +487,25 @@ class Orquestador:
     # ------------------------------------------------------------- auxiliares
     @staticmethod
     def _elegir_ficha(fichas: list[Ficha], entidades: dict) -> Ficha | None:
+        tipo = entidades.get("tipo_traslado")
+        if tipo:
+            marca = "TRA_I" if tipo == "interno" else "TRA_X"
+            fichas = [f for f in fichas if f.codigo.startswith(marca)] or fichas
         if len(fichas) == 1:
             return fichas[0]
         fase = entidades.get("fase")
         if fase is not None:
             coincidentes = [f for f in fichas if f.fase == fase]
-            tipo = entidades.get("tipo_traslado")
-            if tipo and len(coincidentes) > 1:
-                marca = "_INT_" if tipo == "interno" else "_EXT_"
-                coincidentes = [f for f in coincidentes if marca in f.codigo] or coincidentes
-            if coincidentes:
+            if len(coincidentes) == 1:
                 return coincidentes[0]
         return None
 
     @staticmethod
     def _ficha_publicada(codigo: str) -> Ficha | None:
         return (
-            Ficha.objects.filter(codigo=codigo, version_publicada__isnull=False, reemplazada_por__isnull=True)
+            Ficha.objects.filter(
+                codigo=codigo, proceso__activo=True, version_publicada__isnull=False, reemplazada_por__isnull=True
+            )
             .select_related("version_publicada")
             .first()
         )

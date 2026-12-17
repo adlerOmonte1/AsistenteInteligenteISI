@@ -49,3 +49,22 @@ Los costos, requisitos y duraciones escritos sí están documentados en los Mark
 ## Uso en la reunión
 
 Priorizar la dirección externa, los formatos MK, la norma y vigencia y el canal humano. Registrar la evidencia que proporcione Coordinación en cada fila antes de cerrar un pendiente. La declaración de origen y destino de un estudiante no sustituye la respuesta institucional. Tras la reunión, actualizar las fichas afectadas, su vigencia, los intents, las plantillas y el Golden Set sin alterar documentos de otros integrantes.
+
+## Referencias de fichas por validar
+
+Confirmar con Coordinación la vigencia de las etapas y del derecho de trámite.
+
+- TRA_I01
+- TRA_I02
+- TRA_I03
+- TRA_I04
+- TRA_I05
+- TRA_I06
+- TRA_I07
+- TRA_X01
+- TRA_X02
+- TRA_X03
+- TRA_X04
+- TRA_X05
+- TRA_X06
+- TRA_X07

@@ -10,6 +10,8 @@ export interface OpcionChat {
 }
 
 export interface FuenteFicha {
+  documento?: number;
+  referencia?: string;
   codigo: string;
   titulo: string;
   proceso?: string;

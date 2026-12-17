@@ -22,7 +22,7 @@ Así lo haces:
 ```text
 Tienes un plazo de **{N} {unidad}** {condición breve}.
 ```
-Ejemplo: "Tienes un plazo máximo de **30 días** y no debe exceder de **2 revisiones**."
+Ejemplo: "Tienes un plazo máximo de **30 días** para subsanar en la fase 4."
 
 ## P4 — Pagos
 - Confirmado: "El trámite tiene un costo de **S/ 5.00**." (solo Fase 9)

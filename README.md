@@ -63,6 +63,9 @@ python scripts/validar_c4.py
 
 Índice completo: [`docs/INDICE.md`](docs/INDICE.md).
 
+- [Actualizar documentos, revisar los cambios del chatbot y restaurar versiones](docs/04-desarrollo/versiones_documentales.md)
+- [Evaluación local del 16 de diciembre y preguntas por revisar](docs/06-pruebas/calidad-local-2026-12-16.md)
+
 - [Bases del sistema](docs/00-proyecto/bases_del_sistema.md) · [Estado de la base de conocimiento](docs/02-base-conocimiento/estado_conocimiento.md)
 - [Modelo C4](docs/03-arquitectura/modelo-c4/modelo_c4.md) · [Decisiones (ADR)](docs/03-arquitectura/decisiones/README.md) · [Módulos](docs/03-arquitectura/modulos.md) · [API](docs/03-arquitectura/api.md)
 - [Guía de desarrollo](docs/04-desarrollo/guia_desarrollo.md) · [Activar Gemini](docs/04-desarrollo/guia_gemini.md)

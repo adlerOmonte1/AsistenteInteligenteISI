@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from django.db.models import Q
 from django.utils import timezone
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins, serializers, viewsets
@@ -29,6 +30,10 @@ class ConsultaViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets
     def get_queryset(self):
         qs = Consulta.objects.select_related("proceso")
         p = self.request.query_params
+        if p.get("pendiente") == "true":
+            qs = qs.filter(
+                Q(derivada=True) | Q(util=False) | Q(validacion_fallida=True) | Q(motivo="sin_secciones_relevantes")
+            ).exclude(aprendizaje__estado__in=["pendiente", "aprobada"])
         if p.get("via"):
             qs = qs.filter(via=p["via"])
         if p.get("derivada") in ("true", "false"):

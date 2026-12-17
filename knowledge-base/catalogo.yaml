@@ -57,18 +57,6 @@ procesos:
     orden: 6
     formato: contrato
 
-  # Duplica las fichas CPP_E00–E04 de bachiller_conv_ppp. Se importa después para
-  # que, si hay intents con el mismo nombre, prevalezcan los de bachiller_conv_ppp.
-  # Queda oculto en el portal hasta que el equipo decida qué versión se conserva.
-  - clave: conv_ppp_experiencia
-    carpeta: conv_ppp_experiencia
-    nombre: Convalidación de PPP por experiencia laboral (versión alternativa)
-    descripcion: Reconocimiento de la experiencia laboral en lugar de las prácticas preprofesionales.
-    prefijos: [CPP]
-    orden: 7
-    formato: contrato
-    visible_en_portal: false
-
   - clave: general
     carpeta: general
     nombre: Consultas generales

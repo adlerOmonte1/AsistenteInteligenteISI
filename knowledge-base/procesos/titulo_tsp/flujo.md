@@ -2,7 +2,7 @@
 
 ## Fuente, alcance y estado de verificación
 
-Se leyó completo `TrabajoSuficiencia.md` (secciones 1–20) y se contrastaron el prerrequisito, las fases, los diagramas de secuencia, los checklists y las tablas consolidadas. El texto de instrucciones fija el contrato de archivos; la fuente administrativa es únicamente ese Markdown. No se usaron procedimientos de tesis ni de traslados para completar datos del TSP.
+Se leyó completo `suficiencia.docx` (secciones 1–20) y se contrastaron el prerrequisito, las fases, los diagramas de secuencia, los checklists y las tablas consolidadas. El texto de instrucciones fija el contrato de archivos; la fuente administrativa es únicamente ese Markdown. No se usaron procedimientos de tesis ni de traslados para completar datos del TSP.
 
 Las fichas conservan los hechos documentados con `estado: pendiente` y `vigencia: no indicada`, porque no se ha recibido validación institucional actual. No se inventan direcciones de Secretaría, porcentajes de originalidad ni condiciones de aprobación de sustentación.
 

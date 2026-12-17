@@ -1,0 +1,219 @@
+<header class="pagina-cabecera">
+  <div>
+    <h1>Actualizar documentos</h1>
+    <p>Compara la fuente, ajusta las respuestas y solicita la aprobación de otra persona.</p>
+  </div>
+</header>
+@if (error()) {
+  <p class="alerta" role="alert">{{ error() }}</p>
+}
+@if (ocupado()) {
+  <p role="status">Procesando la versión…</p>
+}
+@if (detalle(); as e) {
+  <section class="tarjeta">
+    <div class="registro">
+      <h2>{{ e.titulo }} · {{ e.estado }}</h2>
+      <button class="boton secundario" (click)="detalle.set(null)">Volver sin guardar</button>
+    </div>
+    <p>{{ e.nombre }} · {{ e.editor }} · {{ e.creada | date: 'dd/MM/yyyy HH:mm' }}</p>
+    @if (e.observacion) {
+      <p class="alerta">Observaciones de {{ e.revisor }} · {{ e.observacion }}</p>
+    }
+    <details>
+      <summary>Texto extraído · verificar nombres, cifras y correos</summary>
+      <pre>{{ e.texto }}</pre>
+    </details>
+    <details [open]="e.estado !== 'publicada'">
+      <summary>Diferencias con el documento anterior ({{ e.diferencias.length }})</summary>
+      @for (c of e.diferencias; track $index) {
+        <div class="par">
+          <div>
+            <b>Antes</b>
+            <pre>{{ c.antes || '—' }}</pre>
+          </div>
+          <div>
+            <b>Después</b>
+            <pre>{{ c.despues || '—' }}</pre>
+          </div>
+        </div>
+      }
+    </details>
+    <h2>Respuestas del chatbot</h2>
+    @if (editable(e)) {
+      <p>
+        Se sugieren coincidencias literales y secciones identificadas por código. Revisa los
+        cambios, incluye las eliminaciones y añade los que falten.
+      </p>
+      <div class="fila">
+        <label class="campo"
+          >Ficha<select #codigo>
+            @for (f of e.fichas; track f.codigo) {
+              <option [value]="f.codigo">{{ f.codigo }} · {{ f.titulo }}</option>
+            }
+          </select></label
+        >
+        <label class="campo"
+          >Sección<select #campo>
+            @for (s of campos; track s[0]) {
+              <option [value]="s[0]">{{ s[1] }}</option>
+            }
+          </select></label
+        >
+        <button class="boton secundario" (click)="agregar(e, codigo.value, campo.value)">
+          Añadir cambio
+        </button>
+      </div>
+    }
+    @for (c of e.cambios; track c) {
+      <article>
+        <div class="registro">
+          <b>{{ c.codigo }} · {{ c.campo }}</b>
+          @if (editable(e)) {
+            <button class="boton secundario" (click)="e.cambios.splice($index, 1)">Quitar</button>
+          }
+        </div>
+        <div class="par">
+          <div>
+            <b>Antes</b>
+            <pre>{{ c.antes }}</pre>
+          </div>
+          <div>
+            <b>Después</b>
+            @if (editable(e)) {
+              <textarea
+                rows="6"
+                [attr.aria-label]="c.codigo + ' ' + c.campo"
+                [(ngModel)]="c.despues"
+              ></textarea>
+            } @else {
+              <pre>{{ c.despues }}</pre>
+            }
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <p>Sin cambios en las respuestas.</p>
+    }
+    @if (editable(e)) {
+      <label class="campo"
+        >Motivo público de la actualización<textarea
+          [(ngModel)]="e.motivo"
+          maxlength="500"
+        ></textarea>
+      </label>
+      @if (!e.cambios.length) {
+        <p>
+          <label
+            ><input type="checkbox" [(ngModel)]="solo" /> Solo actualizar el documento. Las
+            respuestas se mantienen.</label
+          >
+        </p>
+      }
+      <div class="fila">
+        <button
+          class="boton"
+          [disabled]="ocupado() || !e.motivo.trim() || (!e.cambios.length && !solo)"
+          (click)="resolver(e, 'enviar')"
+        >
+          Enviar a revisión
+        </button>
+        <button class="boton secundario" (click)="resolver(e, 'guardar')">Guardar borrador</button>
+        <button class="boton secundario" (click)="resolver(e, 'descartar')">
+          Descartar borrador
+        </button>
+      </div>
+    } @else {
+      <p>{{ e.motivo }}</p>
+      @if (e.estado === 'revision' && auth.tieneRol('revisor') && auth.usuario()?.id !== e.autor) {
+        <label class="campo"
+          >Observaciones para devolver al editor<textarea [(ngModel)]="nota"></textarea>
+        </label>
+        <div class="fila">
+          <button class="boton" [disabled]="ocupado()" (click)="resolver(e, 'aprobar')">
+            Aprobar y publicar
+          </button>
+          <button
+            class="boton secundario"
+            [disabled]="!nota.trim()"
+            (click)="resolver(e, 'rechazar')"
+          >
+            Devolver para corregir
+          </button>
+        </div>
+      }
+      @if (e.numero && !actual(e)) {
+        <button class="boton" (click)="restaurar(e.id)">Restaurar como borrador</button>
+      }
+    }
+  </section>
+} @else {
+  <form class="tarjeta" (ngSubmit)="subir()">
+    <p>
+      <label class="campo"
+        >Archivo · PDF, Word (.docx), JPG o PNG · máximo 10 MB
+        <input
+          type="file"
+          required
+          [disabled]="ocupado()"
+          accept=".docx,.pdf,.jpg,.jpeg,.png"
+          (change)="identificar($any($event.target).files[0])"
+        />
+      </label>
+    </p>
+    @if (sugerencia()) {
+      <p role="status">{{ sugerencia() }}</p>
+    }
+    <label class="campo"
+      >Documento que se actualizará<select [(ngModel)]="seleccion" name="serie">
+        <option [ngValue]="0">Nuevo documento</option>
+        @for (r of lista(); track r.id) {
+          @if (actual(r)) {
+            <option [ngValue]="r.id">{{ r.titulo }} · v{{ r.numero }}</option>
+          }
+        }
+      </select></label
+    >
+    @if (!seleccion) {
+      <div class="fila">
+        <label class="campo"
+          >Trámite<select name="proceso" [(ngModel)]="proceso">
+            <option [ngValue]="0">Seleccionar trámite</option>
+            @for (p of procesos(); track p.id) {
+              <option [ngValue]="p.id">{{ p.nombre }}</option>
+            }
+          </select></label
+        >
+        <label class="campo"
+          >Título<input name="titulo" maxlength="200" [(ngModel)]="titulo"
+        /></label>
+      </div>
+    }
+    <button class="boton" [disabled]="ocupado() || (!seleccion && (!proceso || !titulo.trim()))">
+      Analizar y comparar
+    </button>
+  </form>
+  <section class="tarjeta">
+    <div class="registro">
+      <h2>Propuestas e historial</h2>
+      <button class="boton secundario" (click)="recargar()">Actualizar lista</button>
+    </div>
+    @for (r of lista(); track r.id) {
+      <article class="registro">
+        <div>
+          <strong
+            >{{ r.titulo }} · {{ actual(r) ? 'vigente' : r.estado }}
+            {{ r.numero ? 'v' + r.numero : '' }}</strong
+          >
+          <div>
+            {{ r.creada | date: 'dd/MM/yyyy HH:mm' }} · {{ r.editor }}
+            @if (r.revisor) {
+              · Revisión de {{ r.revisor }}
+            }
+          </div>
+        </div>
+        <button class="boton secundario" (click)="abrir(r.id)">Ver versión</button>
+      </article>
+    }
+  </section>
+}

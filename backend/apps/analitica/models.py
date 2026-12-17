@@ -44,3 +44,28 @@ class Consulta(models.Model):
 
     def __str__(self):
         return f"{self.creada:%Y-%m-%d %H:%M} · {self.via}"
+
+
+class Aprendizaje(models.Model):
+    """Asociación supervisada. La respuesta se lee de la ficha vigente."""
+
+    consulta = models.OneToOneField(Consulta, null=True, on_delete=models.SET_NULL)
+    pregunta = models.CharField(max_length=500)
+    ficha = models.ForeignKey("conocimiento.Ficha", on_delete=models.PROTECT)
+    version = models.ForeignKey("conocimiento.VersionFicha", on_delete=models.PROTECT)
+    seccion = models.CharField(max_length=32)
+    editor = models.ForeignKey("cuentas.Usuario", on_delete=models.PROTECT, related_name="+")
+    revisor = models.ForeignKey("cuentas.Usuario", null=True, on_delete=models.PROTECT, related_name="+")
+    estado = models.CharField(max_length=16, default="pendiente")
+    creada = models.DateTimeField(auto_now_add=True)
+    revisada = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["pregunta"], condition=models.Q(estado="aprobada"), name="aprendizaje_unico_aprobado"
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.pk} · {self.estado}"
