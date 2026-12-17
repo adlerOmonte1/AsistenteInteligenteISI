@@ -316,3 +316,7 @@ fase2/
 Verificación automatizada: encabezados YAML parseables; campos y secciones obligatorios presentes; IDs sin duplicados; referencias y enlaces locales existentes; siguiente fase correcta; un único GEN_derivar_humano; diez ejemplos únicos por intent; CSV de cinco columnas y treinta filas de datos; referencias del Golden Set existentes; comprobaciones de tarifas y transiciones clave coherentes con las fichas; huellas de los Markdown originales sin cambios; estructura exclusiva del integrante F.
 
 Los tres diagramas pasaron una comprobación estructural del subconjunto Mermaid utilizado: definiciones de nodos, conexiones, etiquetas, alcance desde inicio y ruta de derivación. No se ejecutó un renderizador Mermaid ni se verificó la visualización en GitHub. Las preguntas del Golden Set son especificaciones de resultado esperado; no se han ejecutado contra un chatbot, que no forma parte del encargo.
+
+## Desambiguación y cierre
+
+Si no se conoce el tipo de traslado, preguntar si es interno o externo antes de indicar requisitos. En la etapa 4, pedir fotocopia autenticada para interno y certificado original para externo. Al cierre ofrecer consultar otra etapa.

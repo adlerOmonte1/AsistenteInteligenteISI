@@ -5,7 +5,7 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 9
 titulo: Optar título profesional – modalidad sustentación de tesis
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: confirmado
 ---
@@ -27,11 +27,11 @@ estado: confirmado
 El trámite tiene un costo de S/ 5.00.
 
 ## Plazo
-- Consejo de Facultad: primera semana de cada mes.
+- Consejo de Facultad: primera semana de cada mes, una vez atendido el trámite por todas las áreas.
 - Entrega del grado: dentro de 2 meses (aproximadamente).
 
 ## Enviar a
-repositorio@udh.edu.pe (Repositorio) / secretaria.sistemas.hco@udh.edu.pe (Programa)
+repositorio@udh.edu.pe (Repositorio) / secretaria.sistemas.hco@udh.edu.pe (Programa). Consultas de esta fase al 952 068 664.
 
 ## Siguiente fase
 Fin del proceso

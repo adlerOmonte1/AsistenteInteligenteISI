@@ -12,13 +12,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app/backend
 
-RUN useradd --create-home --uid 1000 asistente
+RUN useradd --create-home --uid 1000 asistente && apt-get update && apt-get install -y --no-install-recommends tesseract-ocr-spa && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements/ requirements/
 RUN pip install -r requirements/prod.txt
 
 COPY backend/ .
 COPY knowledge-base/ /app/knowledge-base/
+COPY docs/01-levantamiento/ /app/docs/01-levantamiento/
 
 RUN mkdir -p /app/media && chown -R asistente:asistente /app/media
 

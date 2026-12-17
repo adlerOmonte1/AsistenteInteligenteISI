@@ -70,3 +70,40 @@ class CargaDocumento(models.Model):
 
     def __str__(self):
         return self.nombre_original
+
+
+class Edicion(models.Model):
+    """Una propuesta conserva el documento privado hasta su aprobación."""
+
+    proceso = models.ForeignKey(Proceso, on_delete=models.PROTECT)
+    serie = models.SlugField(max_length=100)
+    titulo = models.CharField(max_length=200)
+    nombre = models.CharField(max_length=255)
+    archivo = models.BinaryField()
+    huella = models.CharField(max_length=64, db_index=True)
+    texto = models.TextField()
+    base = models.ForeignKey("self", null=True, on_delete=models.PROTECT)
+    numero = models.PositiveIntegerField(null=True)
+    estado = models.CharField(max_length=20, default="borrador")
+    motivo = models.CharField(max_length=500, blank=True)
+    cambios = models.JSONField(default=list)
+    diferencias = models.JSONField(default=list)
+    autor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT, related_name="+")
+    revisor = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.PROTECT, related_name="+")
+    observacion = models.TextField(blank=True)
+
+    creada = models.DateTimeField(auto_now_add=True)
+    publicada = models.DateTimeField(null=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["proceso", "serie", "numero"], name="edicion_numerada"),
+            models.UniqueConstraint(
+                fields=["proceso", "serie"],
+                condition=models.Q(estado__in=["borrador", "revision"]),
+                name="una_edicion_abierta",
+            ),
+        ]
+
+    def __str__(self):
+        return f"{self.titulo} · {self.numero or self.estado}"

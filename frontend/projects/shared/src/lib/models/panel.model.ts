@@ -4,6 +4,30 @@ import { ContenidoFicha, EstadoDato, EstadoRevision, Seccion } from './conocimie
 
 export type Rol = 'superadmin' | 'revisor' | 'editor' | 'lector';
 
+export interface CambioTexto {
+  antes: string;
+  despues: string;
+}
+export interface CambioFicha extends CambioTexto {
+  codigo: string;
+  campo: string;
+  version: number;
+}
+export interface Edicion {
+  id: number;
+  proceso: number;
+  clave: string;
+  serie: string;
+  numero: number | null;
+  titulo: string;
+  nombre: string;
+  publicada: string | null;
+  motivo: string;
+  estado: string;
+  cambios: CambioFicha[];
+  diferencias: CambioTexto[];
+}
+
 export const NOMBRES_ROL: Record<Rol, string> = {
   superadmin: 'Centro de Cómputo',
   revisor: 'Revisor',

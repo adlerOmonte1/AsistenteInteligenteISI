@@ -5,7 +5,7 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 1
 titulo: Designación del docente asesor técnico
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: pendiente
 ---

@@ -62,9 +62,9 @@ flowchart LR
 | 1 | R2 (CRC). "¿Harás la tesis en pareja?" → sí: compromiso de honor. | Plazo 1–4 meses; si no cumple → se anula. Asesor: 2 años / 1 año. Sin pago indicado. |
 | 2 | "¿Tienes resolución de asesores e informe de conformidad?" | Plazo 1–4 meses va dentro del requisito. Monto → R6. |
 | 3 | "¿Tu constancia de originalidad la emitió el asesor técnico?" | 2–6 meses. Trabajo en PDF. Monto → R6. |
-| 4 | "¿Tienes el instrumento de evaluación del asesor?" | 30 días, máx. 2 revisiones. Monto → R6. |
-| 5 | "¿Tu informe fue observado?" → 30 días, máx. 2 revisiones. | Monto → R6. |
-| 6 | "¿Tu informe quedó observado?" → 15 días + informe de conformidad del asesor técnico a secretaria.sistemas.hco@udh.edu.pe. | Requisito: aprobación de los tres jurados. Monto → R6. |
+| 4 | "¿Tienes el instrumento de evaluación del asesor?" | 30 días para subsanar. Confirmar el cómputo del plazo de 6 meses. Monto → R6. |
+| 5 | ¿Tienes la constancia de originalidad? | Plazo no especificado. Monto → R6. |
+| 6 | ¿Ya aprobaste la presustentación? | Solicita la declaración de aptitud y luego fecha y hora dentro de 30 días. |
 | 7 | R3 (bachiller). "¿Hubo observaciones en pre sustentación?" → añadir informe del asesor. | DNI ampliada ambas caras + antecedentes penales. Boleta de pago y monto → R6. |
 | 8 | "¿Cuándo pediste DECLARAR APTO?" → máx. 30 días. | Monto → R6. |
 | 9 | "¿Ya pagaste S/ 5.00?" · "¿Ya enviaste lo del Repositorio?" · "¿Tu trámite fue atendido por todas las áreas?" | Consejo: 1.ª semana del mes. Grado: ~2 meses. 2 fotos pasaporte. Requisitos de Repositorio detallados en Trámite Seguimiento (pendiente). |
@@ -77,7 +77,7 @@ flowchart LR
 > - [ ] Trabajo de investigación
 >
 > Genera el trámite **PRE SUSTENTACION DEL INFORME DE TESIS** en Login y envía todo a secretaria.sistemas.hco@udh.edu.pe.
-> ⚠️ **OJO:** si queda observado, subsana en máximo **15 días** y envía el informe de conformidad de tu asesor técnico.
+> Tras aprobar la presustentación solicita la declaración de aptitud.
 > El monto del trámite no está confirmado: consulta a secretaria.sistemas.hco@udh.edu.pe.
 > Fuente: Resolución N.° 2367-2025-R-CU-UDH. ¿Quieres la fase siguiente?
 

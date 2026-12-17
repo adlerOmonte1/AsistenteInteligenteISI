@@ -1,6 +1,6 @@
 version: '1.0'
 proceso: titulo_tsp
-fuente: TrabajoSuficiencia.md
+fuente: suficiencia.docx
 vigencia: no indicada; pendiente de confirmación institucional
 dependencias_externas:
 - intent_referenciado: GEN_derivar_humano
@@ -332,7 +332,7 @@ entidades:
       no_indicado:
       - no sé cuánto demora
     criterio_extraccion: Guardar valor, unidad, mínimo/máximo/aproximado y ámbito si aparecen. Dos años de experiencia
-      no es un plazo de atención. Quince días no se transforman en hábiles. Lo dicho por el usuario se verifica
+      no es un plazo de atención. El artículo 105 precisa 15 días hábiles. Lo dicho por el usuario se verifica
       contra la ficha.
     ejemplos:
     - texto: máximo 15 días
@@ -372,7 +372,7 @@ entidades:
       valor:
         valor: 15
         unidad: días
-        tipo: no especificado
+        tipo: hábiles
     - texto: seis meses
       valor:
         valor: 6
@@ -703,6 +703,9 @@ intents:
   - quién confirma la recepción de mis documentos laborales
   - puedo iniciar TSP con un año de experiencia
   - la experiencia profesional se acredita por correo
+  - cómo organizo las carpetas de evidencias por mes
+  - qué documentos adjunto con órdenes de servicio
+  - desde cuándo se cuenta la experiencia después del bachillerato
   ficha_relacionada:
   - TSP_F00
   si_falta_entidad: ¿Qué necesitas consultar sobre la acreditación de experiencia profesional?

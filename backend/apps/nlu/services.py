@@ -29,7 +29,10 @@ SINONIMOS = {
     r"\bppp\b": "practicas preprofesionales",
     r"\bpre ?profesionales\b": "preprofesionales",
     r"\btsp\b": "trabajo de suficiencia profesional",
-    r"\bsuficiencia\b": "suficiencia profesional",
+    r"\bsuficiencia\b(?! profesional)": "suficiencia profesional",
+    r"\b(?:bachiler|bachiyer)\b": "bachiller",
+    r"\b(?:requisistos|requisitoss|rekisitos)\b": "requisitos",
+    r"\b(?:tesiz|tesis)\b": "tesis",
     r"\bbachi\b": "bachiller",
     r"\bkiero\b": "quiero",
     r"\bq\b": "que",
@@ -102,9 +105,11 @@ def extraer_entidades(texto_normalizado: str) -> dict:
             m = RE_NUMERO_SOLO.match(texto_normalizado)
             if m:
                 entidades["fase"] = int(m.group(1))
-    if re.search(r"\binterno\b", texto_normalizado):
+    if re.search(r"\bintern[oa]\b", texto_normalizado) and not re.search(r"\bextern[oa]\b", texto_normalizado):
         entidades["tipo_traslado"] = "interno"
-    elif re.search(r"\bexterno\b|otra universidad", texto_normalizado):
+    elif re.search(r"\bextern[oa]\b|otra universidad", texto_normalizado) and not re.search(
+        r"\bintern[oa]\b", texto_normalizado
+    ):
         entidades["tipo_traslado"] = "externo"
     m = re.search(r"\banexo\s*0?(\d{1,2})\b", texto_normalizado)
     if m:
@@ -171,6 +176,12 @@ def clasificar(texto: str) -> Prediccion:
 
     ranking = sorted(((n, mejor[n] * votos[n] / total) for n in votos), key=lambda x: x[1], reverse=True)
     prediccion.intent, prediccion.confianza = ranking[0]
+    if (
+        proveedor == "local"
+        and mejor[ranking[0][0]] >= 0.68
+        and (len(ranking) == 1 or ranking[0][1] - ranking[1][1] >= 0.19)
+    ):
+        prediccion.confianza = max(prediccion.confianza, 0.76)
     prediccion.alternativas = ranking[:3]
     return prediccion
 

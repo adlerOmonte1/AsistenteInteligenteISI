@@ -1,5 +1,7 @@
 # PROCESO PARA OPTAR EL TÍTULO PROFESIONAL MEDIANTE TRABAJO DE SUFICIENCIA PROFESIONAL
 
+> Guía anterior. Consulta los [documentos actualizados y el historial de cambios](titulacion/README.md).
+
 > **Universidad de Huánuco (UDH)**  
 > **Facultad de Ingeniería**  
 > **Programa Académico de Ingeniería de Sistemas e Informática**

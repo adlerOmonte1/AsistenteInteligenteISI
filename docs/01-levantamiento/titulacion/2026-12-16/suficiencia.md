@@ -1,0 +1,263 @@
+# Trabajo de suficiencia profesional
+
+[Historial y observaciones](../README.md) · [Original](suficiencia.docx) · Incorporado el 16/12/2026
+
+Transcripción del texto del documento. Consulta el original para ver la presentación gráfica.
+
+EL OPTAR TÍTULO PROFESIONAL POR MODALIDAD DE TRABAJO SUFICIENCIA PROFESIONAL
+
+## 1. SEGÚN LO DETERMINADO POR EL P.A DE INGENIERÍA DE SISTEMAS E INFORMATICA, LA MISMA QUE SEÑALA LO SIGUIENTE:
+
+### REQUISITOS:
+
+- Contar con contratos que evidencie el desempeño en instituciones y/o empresas públicas y/o privadas.
+
+- Requisitos probatorios de sus actividades boletas de pago o recibos por honorarios.
+
+- Haber cumplido mínimo 2 años de labores debidamente sustentado después de haber optado el grado de bachiller.
+
+- Las actividades que se reporten deberán haber tenido continuidad a lo largo del tiempo.
+
+Si en el caso se presenten ordenes de servicios estos deberán contar con lo siguiente:
+
+- Tener las firmas completas y la notificación de la orden.
+
+- Presentar la Constancia de prestación de servicios donde se indique el plazo de ejecución.
+
+Los documentos deberán ser presentados de manera ordenada en un archivo digital comprimido donde figuren 2 carpetas correspondientes a los 2 años de verificación de actividades y cada carpeta deberá contener sub carpetas con la evidencia de los meses.
+
+ENVIAR REQUISITO AL CORREO DEL P.A DE INGENIERIA DE SISTEMAS E INFORMÁTICA
+
+secretaria.sistemas.hco@udh.edu.pe
+
+## FASE 1: DESIGNACIÓN DEL DOCENTE ASESOR DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- DESIGNACIÓN DEL DOCENTE ASESOR PARA LA TESIS
+
+- PAGO S/ 0.00
+
+### REQUISITOS:
+
+- CARTA DE ACEPTACIÓN EMITIDO POR EL DOCENTE ASESOR.
+
+- CONSTANCIA DEL CURSO DE CONDUCTA RESPONSABLE DE INVESTIGACIÓN
+
+( https://tucoach.udh.edu.pe/cursos )
+
+ENVIAR REQUISITO AL CORREO DEL P.A DE INGENIERIA DE SISTEMA E INFORMATICA secretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCIÓN:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+SOLICITAR LA RESOLUCIÓN AL CORREO secretaria.fac.ing@udh.edu.pe
+
+OJO: SOLICITAR CUANDO YA HAYA SIDO ATENDIDO POR LA FACULTAD DE INGENIERIA.
+
+## FASE 2: DESIGNACIÓN DE JURADOS PARA LA REV. DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- DESIGNACIÓN DEJURADOS PARA LA REV. DELTRABAJO DEINV. (TESIS)
+
+- PAGO S/ 0.00
+
+### REQUISITOS:
+
+- INFORME DE CONFORMIDAD DEL DOCENTE ASESOR (EN PDF)
+
+- RESOLUCION DE DESIGNACIÓN DEL ASESOR PARA LA TESIS
+
+- TRABAJO DE INVESTIGACION (TESIS) – EN FORMATO WORD.
+
+ENVIAR REQUISITOS AL CORREO DEL P.A DE INGENIERÍA DE SISTEMAS E INFORMATICA secretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCIÓN:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+SOLICITAR LA RESOLUCIÓN AL CORREO secretaria.fac.ing@udh.edu.pe
+
+OJO: SOLICITAR CUANDO YA HAYA SIDO ATENDIDO POR LA FACULTAD DE INGENIERIA
+
+Artículo 105. El jurado, de manera colegiada, deberá evaluar el Plan de Trabajo de Suficiencia Profesional en un plazo máximo de quince (15) días hábiles, emitiendo el informe correspondiente. El bachiller deberá atender y subsanar las observaciones formuladas por el jurado en un plazo máximo de dos (2) meses, hasta obtener la conformidad respectiva.
+
+## FASE 3: APROBACIÓN DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- APROBACIÓN DELTRABAJO DE INVESTIGACIÓN (TESIS)
+
+- PAGO S/ 5.00
+
+### REQUISITOS:
+
+- INFORME DE APROBACION DE LOSJURADOS REVISORES (PDF).
+
+- LA CONSTANCIA DE ORIGINALIDAD DEL SOFTWARE DE SIMILITUD EMITIDA POR EL ASESOR TÉCNICO.
+
+- TRABAJO DE INVESTIGACION (TESIS) - (EN PDF).
+
+ENVIAR REQUISITOS AL CORREO DEL P.A DE INGENIERÍA DE SISTEMAS E INFORMATICA secretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCION:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+SOLICITAR RESOLUCIÓN AL CORREO secretaria.fac.ing@udh.edu.pe
+
+OJO: SOLICITAR CUANDO YA HAYA SIDO ATENDIDO POR LA FACULTAD DE INGENIERIA.
+
+Artículo 107. Una vez aprobado el Plan de Trabajo de Suficiencia Profesional, la ejecución será responsabilidad del bachiller, quien deberá desarrollar las actividades previstas bajo la orientación y supervisión del asesor técnico. La ejecución del trabajo tendrá una duración mínima de dos (2) meses y máxima de seis (6) meses, periodo en el cual se llevarán a cabo las acciones, procedimientos o intervenciones necesarias para cumplir con los objetivos establecidos en el plan aprobado.
+
+## FASE 4: DESIGNACION DE JURADOS REV. PARAEL INF.FINAL DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- DESIGNACION DE JURADOS REV. PARA EL INF.FINAL DELTRAB. INV.(TESIS)
+
+- PAGO S/ 5.00
+
+### REQUISITOS:
+
+- INFORME DIGITALIZADO DEL INF. FINAL DEL TRABAJO DE INVESTIGACION (TESIS) – (EN WORD)
+
+- LA CONSTANCIA DE ORIGINALIDAD DEL SOFTWARE DE SIMILITUD EMITIDA POR EL ASESOR TÉCNICO.
+
+- RESOLUCION DE APROBACION DELTRABAJO DE INVESTIGACION (TESIS) –(EN PDF)
+
+- INFORME DIGITALIZADO DE CONFORMIDAD DEL DOCENTE ASESOR –(EN PDF)
+
+ENVIAR REQUISITOS AL CORREO DEL P.A DE INGENIERÍA DE SISTEMAS E INFORMATICA secretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCION:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN
+
+SOLICITAR RESOLUCIÓN AL CORREOsecretaria.fac.ing@udh.edu.pe
+
+OJO: SOLICITAR CUANDO YA HAYA SIDO ATENDIDO POR LA FACULTAD DE INGENIERIA.
+
+Artículo 111. El bachiller deberá atender y subsanar las observaciones formuladas en un plazo máximo de dos (02) meses, a fin de obtener la aprobación del informe para programar la sustentación.
+
+## FASE 5: APROBACION DEL INFORME FINAL DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- APROBACION DELINFORME FINAL DEL TRABAJO DE INVESTIGACIÓN (TESIS)
+
+- PAGO S/ 5.00
+
+### REQUISITOS:
+
+- INFORME DE APROBACION DE LOSJURADOS REVISORES - (EN PDF).
+
+- CONSTANCIA DE ORIGINALIDAD DEL SOFTWARE DE SIMILITUD EMITIDA POR EL ASESOR TÉCNICO.
+
+- INFORME FINAL DEL TRABAJO DE INVESTIGACION (TESIS) - (EN PDF).
+
+ENVIAR REQUISITOS AL CORREO DEL P.A DE INGENIERÍA DE SISTEMAS E INFORMATICA secretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCION:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+SOLICITAR RESOLUCIÓN AL CORREO secretaria.fac.ing@udh.edu.pe
+
+OJO: SOLICITAR CUANDO YA HAYA SIDO ATENDIDO POR LA FACULTAD DE INGENIERIA.
+
+## FASE 6: DECLARAR APTO PARA SUSTENTACIÓN DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- DECLARAR APTO PARA SUSTENTACIÓN - TESIS
+
+- PAGO S/ 3,212.00
+
+### REQUISITOS:
+
+- GRADO DE BACHILLER (COPIA SIMPLE LEGIBLE)
+
+- INFORME FINAL DEL TRABAJO DE INVESTIGACIÓN(TESIS) –(ENWORD)
+
+- DNI (AMPLIADO Y LEGIBLE)
+
+- CERTIFICADO JUDICIAL DE ANTECEDANTES PENALES
+
+- BOLETA DE PAGO (PDF)
+
+> **Nota editorial.** El correo de esta fase empieza con doble «s» en el original. Confírmalo con Coordinación antes de enviar documentos.
+
+ENVIAR REQUISITOS AL CORREO DEL P.ADE INGENIERÍA DE SISTEMAS E INFORMATICA ssecretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCION:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+## FASE 7: FECHA Y HORA DE SUSTENTACIÓN DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- FECHA YHORA DE SUSTENTACIÓN DE TESIS
+
+- PAGO S/ 5.00
+
+### REQUISITOS:
+
+- RESOLUCION DE APROBACIÓN DEL INFORME FINAL DEL TRABAJODE INVESTIGACIÓN (TESIS) – (EN PDF)
+
+- INFORME FINAL DEL TRABAJO DE INVESTIGACIÓN (TESIS) – (EN WORD)
+
+ENVIAR REQUISITOS AL CORREO DEL P.A ING. SISTEMAS E INFORMATICA secretaria.sistemas.hco@udh.edu.pe
+
+### ÁREA DE ATENCION:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+## FASE 8: OPTAR TÍTULO PROFESIONAL DEL TRABAJO DE SUF. PROF
+
+### TRÁMITE EN LÍNEA:
+
+- OPTAR TÍTULO PROFESIONAL (MODALIDAD DE TRABAJO DE SUFICIENCIA PROFESIONAL)
+
+- PAGO S/ 5.00
+
+### REQUISITO:
+
+- CONSTANCIA DE INSCRIPCIÓN AL REPOSITORIO INSTITUCIONAL (ORIGINAL) SE GENERA DE FORMA AUTOMÁTICA CON EL TRAMITE OPTAR TÍTULO – VER EN TRAMITE SEGUIMIENTO CUALES SON LOS REQUISITOS QUE DEBE ENVIAR A LA OFICINA DE REPOSITORIO) -
+
+repositorio@udh.edu.pe
+
+- CONSULTAR AL SIGUIENTE NÚMERO: 952 068 664
+
+- HACER SEGUIMIENTO EN LINEA, ENTRANDO A SU LOGIN EN LA OPCIÓN DE CONSULTA REGISTRO DE GRADOS Y TITULOS.
+
+- PARA QUE SU TRÁMITE OPTAR TÍTULO PROFESIONAL (MODALIDAD SUSTENTACIÓN DE TESIS) INGRESE A CONSEJO DE FACULTAD, TIENE QUE ESTAR ATENDIÓ POR TODAS LAS ÁREAS. (OJO) CONSEJO SE DA LA PRIMERA SEMANA DE CADA MES
+
+- DEBE UD. TRAER A LA COORDINACIÓN 2 FOTOS TAMAÑO PASAPORTE (CON VESTIMENTA FORMAL). (OJO)
+
+- LA FECHA DE ENTREGA DEL GRADO SE DA DENTRO DE 2 MESES (APROXIMADAMENTE). SE LE INFORMARA MEDIANTE EL CORREO INSTITUCIONAL.
+
+### ÁREA DE ATENCION:
+
+- PROGRAMA ACADÉMICO (OFICIO)
+
+- FACULTAD DE INGENIERÍA (RESOLUCIÓN)
+
+TODOS LOS TRAMITES HACER SEGUIMIENTO EN LINEA, ENTRANDO A SU LOGIN EN LA OPCIÓN TRÁMITE SEGUIMIENTO.

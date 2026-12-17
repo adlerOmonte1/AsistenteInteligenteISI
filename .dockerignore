@@ -10,5 +10,11 @@ backend/media
 backend/.media-pruebas
 backend/staticfiles
 docs
+!docs/01-levantamiento/titulacion/2026-12-16/*
+!docs/01-levantamiento/Proceso_Optar_Titulo_MST.md
+!docs/01-levantamiento/TrabajoSuficiencia.md
 .env
 backend/.env
+
+!docs/01-levantamiento/tramites/2026-12-16/*
+!docs/01-levantamiento/titulacion/anteriores/*

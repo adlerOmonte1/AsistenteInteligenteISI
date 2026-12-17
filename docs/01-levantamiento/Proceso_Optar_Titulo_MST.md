@@ -1,5 +1,7 @@
 # Proceso para Optar el Título Profesional mediante Sustentación de Tesis
 
+> Guía anterior. Consulta los [documentos actualizados y el historial de cambios](titulacion/README.md).
+
 > **Universidad de Huánuco (UDH) – Facultad de Ingeniería – Programa Académico de Ingeniería de Sistemas e Informática**
 >
 > Guía elaborada a partir del documento: *"Proceso para titulación en base al Reglamento del 11 de noviembre del 2025 (Resolución N.° 2367-2025-R-CU-UDH)"*.

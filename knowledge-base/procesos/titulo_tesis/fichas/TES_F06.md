@@ -5,24 +5,25 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 6
 titulo: Pre sustentación
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: pendiente
 ---
 ## Requisitos
+- Informe final de tesis en PDF.
 - Aprobación del informe final de los tres jurados.
-- Resolución de aprobación del proyecto de investigación.
-- Trabajo de investigación.
+- Resolución de aprobación del informe final de tesis.
 
 ## Pasos
-1. Generar el trámite en Login: PRE SUSTENTACION DEL INFORME DE TESIS y cancelar el monto establecido.
-2. Enviar todos los requisitos a secretaria.sistemas.hco@udh.edu.pe.
+1. Generar en Login el trámite de pre sustentación del informe de tesis y cancelar el monto establecido.
+2. Enviar los requisitos a secretaria.sistemas.hco@udh.edu.pe.
+3. Una vez aprobada la presustentación, solicitar la declaración de aptitud para sustentar (artículo 68). Se emitirá la resolución.
 
 ## Pago
 Debes cancelar el monto establecido (la cifra no está especificada en el documento).
 
 ## Plazo
-- Si el informe queda observado: subsanar máximo en 15 días y enviar el informe de conformidad (aprobación) del asesor técnico.
+Máximo 30 días desde la solicitud de declaración de aptitud para pedir fecha y hora de sustentación.
 
 ## Enviar a
 secretaria.sistemas.hco@udh.edu.pe
@@ -31,4 +32,4 @@ secretaria.sistemas.hco@udh.edu.pe
 TES_F07
 
 ## Información adicional
-- OJO: en caso el informe de tesis quede observado, el bachiller tiene que subsanar máximo en 15 días y enviar el informe de conformidad (aprobación) por parte de su asesor técnico a secretaria.sistemas.hco@udh.edu.pe.
+El PDF no especifica un plazo para subsanar observaciones de presustentación. Consulta a Coordinación.

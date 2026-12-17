@@ -16,7 +16,17 @@
           <div class="fuentes">
             <span>Fuente:</span>
             @for (f of m.fuentes; track f.codigo) {
-              <span class="chip" [title]="f.titulo">{{ f.codigo }}</span>
+              @if (f.documento) {
+                <a
+                  class="chip"
+                  [href]="api + '/ediciones/' + f.documento + '/archivo/'"
+                  download
+                  [title]="f.titulo"
+                  >{{ f.codigo }} · {{ f.referencia }}</a
+                >
+              } @else {
+                <span class="chip" [title]="f.titulo">{{ f.codigo }}</span>
+              }
             }
           </div>
         }

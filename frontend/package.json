@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "prestart:portal": "node historial.mjs",
+    "prebuild": "node historial.mjs",
+    "prebuild:portal": "node historial.mjs",
     "start:portal": "ng serve portal",
     "start:admin": "ng serve admin",
     "start:widget": "ng serve widget",

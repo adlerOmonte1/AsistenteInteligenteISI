@@ -3,7 +3,7 @@
 | Carpeta | Contenido | Empezar por |
 |---|---|---|
 | `00-proyecto/` | Objetivo, alcance, principios, roles y metas | [bases_del_sistema.md](00-proyecto/bases_del_sistema.md) |
-| `01-levantamiento/` | Fase 1: documentos consolidados de cada trámite | [Documento consolidado (.docx)](01-levantamiento/Documento_Consolidado_Procesos_PA_ISI.docx) |
+| `01-levantamiento/` | Fase 1: documentos consolidados de cada trámite | [Prácticas, traslados y bachiller](01-levantamiento/tramites/README.md) · [Titulación · últimas fuentes e historial](01-levantamiento/titulacion/README.md) · [Documento consolidado (.docx)](01-levantamiento/Documento_Consolidado_Procesos_PA_ISI.docx) |
 | `02-base-conocimiento/` | Fase 2: entregables e informes; estado actual de las fichas | [estado_conocimiento.md](02-base-conocimiento/estado_conocimiento.md) |
 | `03-arquitectura/` | Modelo C4, decisiones (ADR), módulos, datos, API, flujo de una consulta | [modelo-c4/modelo_c4.md](03-arquitectura/modelo-c4/modelo_c4.md) |
 | `04-desarrollo/` | Puesta en marcha local, convenciones, Gemini | [guia_desarrollo.md](04-desarrollo/guia_desarrollo.md) |

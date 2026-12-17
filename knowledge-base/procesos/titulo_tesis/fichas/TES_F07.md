@@ -5,17 +5,17 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 7
 titulo: Declarar apto para sustentación
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: pendiente
 ---
 ## Requisitos
-- Aprobación del informe de pre sustentación del jurado.
-- Informe final del trabajo de investigación (tesis).
+- Copia simple legible del grado de bachiller.
+- Informe final en Word. El documento vuelve a listar el informe sin precisar otro formato.
+- DNI ampliado y legible por ambas caras.
+- Certificado judicial de antecedentes penales.
+- Aprobación del informe de presustentación del jurado.
 - Boleta de pago.
-- Grado de bachiller.
-- DNI ampliada y ambas caras.
-- Declaración de antecedentes penales.
 
 ## Pasos
 1. Generar el trámite en Login: DECLARAR APTO PARA SUSTENTACION y cancelar el monto establecido.
@@ -25,14 +25,10 @@ estado: pendiente
 Debes cancelar el monto establecido (la cifra no está especificada en el documento). Además, la 'boleta de pago' figura como requisito sin aclarar a qué pago corresponde.
 
 ## Plazo
-- El documento no especifica un plazo propio para esta fase.
-- Condición: si hubo observaciones en la pre sustentación, enviar también el informe de aprobación del asesor técnico.
+Máximo 30 días desde la solicitud de declaración de aptitud para pedir fecha y hora de sustentación.
 
 ## Enviar a
 secretaria.sistemas.hco@udh.edu.pe
 
 ## Siguiente fase
 TES_F08
-
-## Información adicional
-- OJO: si tuvo observaciones en la pre sustentación, enviar también como requisito el informe de aprobación por parte de su asesor técnico.

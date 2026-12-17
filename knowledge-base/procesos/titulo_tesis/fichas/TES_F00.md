@@ -5,7 +5,7 @@ programa: Ingeniería de Sistemas e Informática
 proceso: titulo_tesis
 fase: 0
 titulo: Información general
-fuente: Resolución N.° 2367-2025-R-CU-UDH (11-nov-2025)
+fuente: titulacion/2026-12-16/tesis.pdf (Resolución 2367-2025-R-CU-UDH)
 vigencia: 2025-11-11
 estado: confirmado
 ---
@@ -31,7 +31,7 @@ No indicado
 
 ## Enviar a
 - Correos:
-  - secretaria.sistemas.hco@udh.edu.pe: Enviar requisitos Fases 1–8; informe de conformidad del asesor técnico (Fase 6)
+  - secretaria.sistemas.hco@udh.edu.pe: Enviar requisitos Fases 1–8
   - repositorio@udh.edu.pe: Oficina de Repositorio (Fase 9)
 - Telefonos:
   - 952 068 664: Consulta indicada en Fase 9 (motivo/área no precisado)
