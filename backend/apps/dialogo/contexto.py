@@ -113,8 +113,16 @@ def seccion(texto):
 
 
 def resumen_documentado(texto):
-    if re.search(r"\bintern[oa]\b", texto) and re.search(r"\bextern[oa]\b", texto) and re.search(
-        r"\blogin\b|\bregistr\w*\b", texto
+    if re.fullmatch(r"tesis o (?:trabajo de )?suficiencia profesional", texto):
+        return ("TES_F00", "TSP_F00"), "requisitos", "TES_modalidad"
+    if re.fullmatch(r"cuanto dura (?:mi|el) asesor(?: tecnico)?", texto):
+        return ("TES_F01", "TSP_F01"), "plazo", "TES_plazo"
+    if re.fullmatch(r"quien emite la constancia de originalidad", texto):
+        return ("TES_F03", "TSP_F03"), "requisitos", "TES_requisitos"
+    if (
+        re.search(r"\bintern[oa]\b", texto)
+        and re.search(r"\bextern[oa]\b", texto)
+        and re.search(r"\blogin\b|\bregistr\w*\b", texto)
     ):
         return ("TRA_I05", "TRA_X05"), "pasos", "TRA_diferencia"
     if re.search(r"\bpracticas\b", texto) and not re.search("convalid|experiencia", texto):
@@ -127,6 +135,8 @@ def resumen_documentado(texto):
 
 def consulta_documentada(texto):
     """Devuelve la sección publicada cuando el trámite y la etapa están identificados."""
+    if re.fullmatch(r"donde queda la facultad(?: de ingenieria)?", texto):
+        return "TES_F00", "enviar_a", "TES_correo"
     if "bachiller" in texto:
         if ("oficina" in texto or "requisito" in texto) and re.search("atendi|verific|donde veo", texto):
             return "BAC_P04", "pasos", "BAC_seguimiento"
