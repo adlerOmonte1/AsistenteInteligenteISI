@@ -20,7 +20,7 @@ CPP_Q04,qué documentos lleva el expediente de convalidación de prácticas,CPP_
 CPP_Q05,qué es el anexo 09 en la convalidación,CPP_requisitos_expediente,CPP_E01,esquema del informe técnico
 CPP_Q06,a quién va dirigida la solicitud de convalidación,CPP_requisitos_expediente,CPP_E01,al Coordinador del P.A. (Anexo 08)
 CPP_Q07,a qué correo envío la convalidación de prácticas,CPP_envio_expediente,CPP_E01,secretaria.sistemas.hco@udh.edu.pe
-CPP_Q08,cuántos días tengo para presentar el informe de convalidación,CPP_plazo,CPP_E01,máximo 20 días (inicio del cómputo pendiente)
+CPP_Q08,cuántos días tengo para presentar el informe de convalidación,CPP_plazo,CPP_E01,TODOS: máximo 20 días | desde cuándo se cuentan | pendiente de confirmación
 CPP_Q09,cuánto cuesta convalidar las prácticas,CPP_costo,CPP_E01,derecho de trámite documentario; monto no indicado
 CPP_Q10,tengo que sustentar la convalidación,CPP_sustentacion,CPP_E03,Sí: la exposición es obligatoria ante la Comisión de PPP
 CPP_Q11,quién emite la resolución de convalidación de prácticas,CPP_resultado,CPP_E04,la Facultad de Ingeniería

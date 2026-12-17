@@ -20,7 +20,7 @@ estado: pendiente
 - Archivo digital comprimido con 2 carpetas anuales y subcarpetas con evidencias de cada mes.
 
 ## Pasos
-1. Organiza las evidencias de los 2 años posteriores al bachillerato por año y mes en un archivo comprimido.
+1. Reúne las evidencias de los 2 años posteriores al bachillerato en un archivo comprimido, con 2 carpetas anuales y subcarpetas para las evidencias de cada mes.
 2. Envía el archivo a secretaria.sistemas.hco@udh.edu.pe antes de iniciar las ocho fases.
 
 ## Pago

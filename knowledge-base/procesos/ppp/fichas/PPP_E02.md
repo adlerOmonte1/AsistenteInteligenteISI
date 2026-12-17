@@ -26,7 +26,7 @@ estado: confirmado
 8. Si lo aprueba, la Comisión designa a un docente Asesor–Supervisor.
 
 ## Pago
-No indicado en las fuentes (ver `pendientes.md`).
+No se indica un monto para la aprobación del plan.
 
 ## Plazo
 - Presentar el Plan: máximo 15 días calendario desde el inicio de la práctica.

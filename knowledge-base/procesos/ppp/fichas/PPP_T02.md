@@ -29,7 +29,7 @@ estado: confirmado
 No aplica.
 
 ## Pasos
-No aplica. Ver la tabla de anexos.
+El Anexo 09 contiene el esquema del informe técnico para la convalidación de prácticas por experiencia laboral. Para los demás anexos, consulte la tabla.
 
 ## Pago
 No aplica.
