@@ -28,6 +28,7 @@ La PPP aprobada es requisito para el Grado Académico de Bachiller.
   - Seguridad y auditoría
   - Gestión de TIC
   - Gestión de proyectos
+- Con 16 meses o más de labores vinculadas a la especialidad, puede solicitar convalidar las PPP por experiencia laboral. La solicitud debe ser evaluada por la Comisión de Prácticas Preprofesionales.
 
 ## Pasos
 1. Verificar que cumple las cuatro condiciones.
@@ -42,9 +43,6 @@ No aplica.
 
 ## Enviar a
 No aplica.
-
-## Alternativa
-Si el estudiante ya trabajó 16 meses o más en labores de la especialidad, puede convalidar las PPP por experiencia laboral en lugar de ejecutarlas. Ver `CPP_*`.
 
 ## Siguiente fase
 PPP_E01

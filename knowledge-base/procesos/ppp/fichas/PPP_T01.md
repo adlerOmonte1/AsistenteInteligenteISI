@@ -12,7 +12,6 @@ estado: confirmado
 ## Causales (Art. 40)
 - Incumplir el reglamento de PPP.
 - Presentar documentos falsificados o un informe plagiado.
-- Tener 3 faltas consecutivas o 5 alternadas sin justificar.
 - No encontrarse en el centro de prácticas durante la supervisión.
 - Recibir un informe de desaprobación del tutor o del supervisor.
 
@@ -28,7 +27,7 @@ La práctica se anula.
 - Para las demás causales, las fuentes no precisan las condiciones de reinicio (ver `pendientes.md`).
 
 ## Requisitos
-No aplica.
+La práctica se anula al acumular 3 faltas consecutivas o 5 alternadas sin justificar.
 
 ## Pasos
 1. Si la práctica se anula, esperar el plazo indicado.
