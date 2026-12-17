@@ -27,7 +27,7 @@ Confirme con Coordinación si esta etapa aplica a la salida de la UDH. La fuente
 
 1. Según el documento, presentar documentación y resolución ante la universidad de destino.
 2. La universidad de destino revisa cursos aprobados y contrasta sílabos, créditos, horas y correspondencia con su malla curricular vigente.
-3. La universidad de destino determina cuáles cursos reconoce.
+3. La universidad de destino determina cuáles cursos reconoce. El reconocimiento no es automático.
 
 ## Pago
 

@@ -7,13 +7,13 @@ TRA_Q05,dónde dejo mis requisitos del traslado interno,TRA_presentacion,TRA_I04
 TRA_Q06,ya presenté todo cómo registro la convalidación interna,TRA_registro,TRA_I05,Según el documento: Login UDH → Convalidaciones → Interno; pagar S/ 5.00 y registrar la solicitud.
 TRA_Q07,qué comparan para convalidar mis cursos en traslado interno,TRA_evaluacion,TRA_I06,TODOS: cursos | sílabos | créditos | horas | contenidos | malla curricular
 TRA_Q08,a dónde llega mi resolución de traslado interno,TRA_resolucion,TRA_I07,Coordinación Académica la envía al correo electrónico registrado del estudiante; no afirmar que ya fue emitida.
-TRA_Q09,ya terminó la evaluación de la fase seis interna qué sigue,TRA_siguiente_fase,TRA_I07,La siguiente etapa documentada es la emisión y envío de la Resolución de Cursos Convalidados al correo registrado.
+TRA_Q09,ya terminó la evaluación de la fase seis interna qué sigue,TRA_siguiente_fase,TRA_I07,TODOS: resolución de cursos convalidados | correo electrónico registrado
 TRA_Q10,para interno entrego el certificado original o una copia,TRA_certificado,TRA_I04,Se presenta fotocopia autenticada; no se entrega el Certificado de Estudios original.
 TRA_Q11,cuanto vale cada silabo para traslado interno,TRA_costo,TRA_I03,TODOS: s/ 1.00 | cada sílabo
 TRA_Q12,para mi traslado interno cuánto demora,TRA_plazo,NO_APLICA,¿Por qué etapa o documento deseas conocer el plazo? No dar una duración total supuesta.
 TRA_Q13,es gratis la constancia de ingreso para traslado interno,TRA_costo,TRA_I02,TODOS: no indicado | no implica que la etapa sea gratuita
 TRA_Q14,puedes mirar cómo va mi solicitud de traslado interno,TRA_estado,TRA_I05,TODOS: no puede consultar su expediente | no indica un canal de seguimiento | coordinación académica
-TRA_Q15,mi ruta de Login para interno en qué cambia frente al externo,TRA_diferencia,TRA_I05|TRA_X05,En Convalidaciones se selecciona Interno para el interno y Externo para el externo. No confundir ambos procedimientos; la dirección del externo necesita confirmación.
+TRA_Q15,mi ruta de Login para interno en qué cambia frente al externo,TRA_diferencia,TRA_I05|TRA_X05,TODOS: convalidaciones | seleccionar interno | seleccionar externo | aplicabilidad de la opción externo debe confirmarse
 TRA_Q16,cuánto sale el certificado de estudios para traslado externo,TRA_costo,TRA_X01,Según el documento: S/ 50.00 por cada ciclo académico cursado y S/ 5.00 por derecho de trámite; vigencia pendiente de confirmación.
 TRA_Q17,requisitos para convalidación por traslado externo,TRA_requisitos,TRA_X04,Certificado de Estudios original
 TRA_Q18,quién emite la constancia de ingreso para externo,TRA_constancia,TRA_X02,oficina de admisión
@@ -23,9 +23,9 @@ TRA_Q21,según el documento qué opción elijo para registrar externo,TRA_regist
 TRA_Q22,cuántos días demora la evaluación de Coordinación para externo,TRA_plazo,TRA_X06,2 a 3 días hábiles
 TRA_Q23,quién manda la resolución de convalidación externa y a dónde,TRA_resolucion,TRA_X06,TODOS: coordinación académica | resolución | correo electrónico registrado
 TRA_Q24,salgo de UDH a otra universidad ya recibí la resolución externa qué sigue según el documento,TRA_siguiente_fase,TRA_X07,TODOS: universidad de destino | confirme con coordinación | salida de la udh
-TRA_Q25,en traslado externo la universidad de destino reconoce todos mis cursos automáticamente,TRA_destino,TRA_X07,"No garantizar reconocimiento automático. Según el documento, destino compara cursos, sílabos, créditos y horas con su malla y determina cuáles reconoce; dirección/aplicabilidad pendientes."
+TRA_Q25,en traslado externo la universidad de destino reconoce todos mis cursos automáticamente,TRA_destino,TRA_X07,TODOS: universidad de destino | sílabos | créditos | horas | cuáles cursos reconoce | confirme con coordinación
 TRA_Q26,para externo dejo mi certificado de estudios original,TRA_certificado,TRA_X04,Certificado de Estudios original
 TRA_Q27,en externo la constancia de ingreso sale el mismo día,TRA_plazo,TRA_X02,TODOS: hasta 3 días hábiles | no se garantiza entrega el mismo día
-TRA_Q28,mi solicitud externa está observada puedes ver qué falta,TRA_estado,TRA_X05,No puedo consultar expedientes y el procedimiento de subsanación no está indicado. El estado es declarado por el usuario; orientar a Coordinación sin inventar requisitos.
+TRA_Q28,mi solicitud externa está observada puedes ver qué falta,TRA_estado,TRA_X05,TODOS: no puede consultar su expediente | procedimiento de subsanación no está indicado | consulte a coordinación académica
 TRA_Q29,para externo esos cinco soles de qué son,TRA_costo,NO_APLICA,¿Te refieres al derecho de trámite del certificado o al pago de la solicitud de convalidación externa?
 TRA_Q30,quiero que me guíes paso a paso con mi traslado externo,TRA_pasos,NO_APLICA,¿Te trasladas desde la UDH hacia otra universidad o desde otra institución hacia la UDH? La dirección del procedimiento documental requiere confirmación institucional.

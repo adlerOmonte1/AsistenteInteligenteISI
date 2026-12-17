@@ -135,9 +135,19 @@ def resumen_documentado(texto):
 
 def consulta_documentada(texto):
     """Devuelve la sección publicada cuando el trámite y la etapa están identificados."""
+    if re.fullmatch(r"que (?:es|contiene) el anexo 0?9", texto):
+        return "PPP_T02", "pasos", "PPP_anexo_info"
+    if (
+        "suficiencia profesional" in texto
+        and re.search(r"\b(evidencias?|experiencia)\b", texto)
+        and re.search(r"organiz\w*|carpetas?|subcarpetas?|comprim\w*", texto)
+    ):
+        return "TSP_F00", "pasos", "TSP_experiencia_previa"
     if re.fullmatch(r"donde queda la facultad(?: de ingenieria)?", texto):
         return "TES_F00", "enviar_a", "TES_correo"
     if "bachiller" in texto:
+        if "consejo de facultad" in texto and re.search(r"despues|sigue", texto):
+            return "BAC_P06", "pasos", "BAC_plazos_consejo"
         if ("oficina" in texto or "requisito" in texto) and re.search("atendi|verific|donde veo", texto):
             return "BAC_P04", "pasos", "BAC_seguimiento"
         if re.search(r"(paso|fase|etapa) 5\b", texto) and seccion(texto) == "pasos":
@@ -156,10 +166,31 @@ def consulta_documentada(texto):
         return "TES_F02", "pasos", "TES_fase"
     if re.search(r"\bya aprobe (?:mis |las )?practicas\b", texto):
         return "PPP_E04", "siguiente_fase", "PPP_siguiente_paso"
+    if re.search(r"\bpracticas\b", texto):
+        if re.search(r"faltas|inasistencias", texto):
+            return "PPP_T01", "requisitos", "PPP_anulacion"
+        if re.search(r"puedo hacer.*empresa|trabaj\w*.*(?:anos|años|meses).*hacer", texto):
+            return "PPP_E00", None, "PPP_requisitos_inicio"
+    if re.search(r"\bplan de (?:practicas|ppp)\b", texto) and (
+        seccion(texto) == "pago" or re.search(r"\bcuanto se paga\b", texto)
+    ):
+        return "PPP_E02", "pago", "PPP_costo"
+    if re.search(r"cada cuanto.*(?:reun|reunion).*supervisor", texto):
+        return "PPP_E03", "plazo", "PPP_asesor_supervisor"
     tipo = extraer_entidades(texto).get("tipo_traslado")
     campo = seccion(texto)
+    if tipo == "interno" and "evaluacion" in texto and re.search(r"sigue|despues", texto):
+        return "TRA_I07", "pasos", "TRA_siguiente_fase"
+    if tipo == "externo" and "universidad de destino" in texto and re.search(r"reconoc|convalid", texto):
+        return "TRA_X07", "pasos", "TRA_destino"
     if tipo == "interno" and "solicitud" in texto and re.search("como va|estado|seguimiento", texto):
         return "TRA_I05", "pasos", "TRA_estado"
+    if (
+        tipo == "externo"
+        and "solicitud" in texto
+        and re.search(r"observad[ao]|que falta|como va|estado|seguimiento", texto)
+    ):
+        return "TRA_X05", "pasos", "TRA_estado"
     if tipo == "externo" and re.search(r"\bregistr\w*\b", texto):
         return "TRA_X05", "pasos", "TRA_registro"
     if tipo == "externo" and campo == "plazo" and "evaluacion" in texto:

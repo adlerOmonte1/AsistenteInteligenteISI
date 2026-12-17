@@ -3,7 +3,7 @@ PPP_Q01,cuántas horas son las prácticas pre profesionales,PPP_info_general,PPP
 PPP_Q02,las prácticas son obligatorias o me puedo exonerar,PPP_info_general,PPP_E00,TODOS: son obligatorias | no tienen exoneración
 PPP_Q03,cuantas etapas tienen las practicas,PPP_info_general,PPP_E00,4 etapas
 PPP_Q04,desde qué ciclo puedo hacer mis prácticas,PPP_requisitos_inicio,PPP_E00,cursos de especialidad hasta el octavo ciclo concluidos
-PPP_Q05,puedo hacer prácticas en una empresa de marketing,PPP_requisitos_inicio,PPP_E00,áreas válidas: desarrollo; redes; seguridad; gestión de TIC; gestión de proyectos
+PPP_Q05,puedo hacer prácticas en una empresa de marketing,PPP_requisitos_inicio,PPP_E00,TODOS: desarrollo de sistemas | redes | seguridad | gestión de tic | gestión de proyectos
 PPP_Q06,la empresa tiene que tener un ingeniero de sistemas,PPP_requisitos_inicio,PPP_E00,supervisado por Ingeniero de Sistemas o carrera afín
 PPP_Q07,"estoy en séptimo ciclo, ya puedo empezar mis prácticas",PPP_requisitos_inicio,PPP_E00,cursos de especialidad hasta el octavo ciclo
 PPP_Q08,"ya tengo la carta de aceptación, qué sigue",PPP_diagnostico_etapa,PPP_E01,solicitar carta de presentación; S/ 5.00; secretaria.fac.ing@udh.edu.pe
@@ -23,8 +23,8 @@ PPP_Q21,a dónde mando el informe final de ppp,PPP_correo_etapa,PPP_E04,secretar
 PPP_Q22,a qué correo mando los documentos de la etapa 3,PPP_correo_etapa,PPP_E03,no envía documentos; el Asesor–Supervisor eleva Anexos 10 y 07
 PPP_Q23,a qué correo envío los documentos de prácticas,PPP_correo_etapa,PPP_E00,pregunta la etapa
 PPP_Q24,cuánto cuesta la carta de presentación,PPP_costo,PPP_E01,S/ 5.00
-PPP_Q25,cuánto cuesta todo el proceso de prácticas,PPP_costo,PPP_E01,S/ 5.00 conocido; etapas 2 y 4 sin monto confirmado
-PPP_Q26,cuánto se paga por el plan de ppp,PPP_costo,PPP_E02,no confirmado; secretaria.sistemas.hco@udh.edu.pe
+PPP_Q25,cuánto cuesta todo el proceso de prácticas,PPP_costo,PPP_E01,TODOS: s/ 5.00 | no se indica un monto para la aprobación del plan | no se indica un monto para el informe final
+PPP_Q26,cuánto se paga por el plan de ppp,PPP_costo,PPP_E02,no se indica un monto para la aprobación del plan
 PPP_Q27,cuántos días tengo para presentar el plan,PPP_plazo,PPP_E02,15 días calendario desde el inicio de la práctica
 PPP_Q28,"me observaron el plan, cuánto tiempo tengo",PPP_plazo,PPP_E02,"7 días hábiles; si no, se anula"
 PPP_Q29,cuántos días después de terminar entrego el informe,PPP_plazo,PPP_E04,20 días hábiles
@@ -36,14 +36,14 @@ PPP_Q34,qué es el anexo 10,PPP_anexo_info,PPP_T02,ficha de avances; la eleva el
 PPP_Q35,necesito el anexo 1,PPP_anexo_info,PPP_T02,no se exige
 PPP_Q36,dónde descargo los anexos de ppp,PPP_anexo_info,PPP_T02,las fuentes no indican dónde se descargan los formatos
 PPP_Q37,quién designa al supervisor de prácticas,PPP_asesor_supervisor,PPP_E02,la Comisión de PPP al aprobar el Plan
-PPP_Q38,cada cuánto me reúno con mi supervisor,PPP_asesor_supervisor,PPP_E03,mensualmente o como mínimo 2 veces
+PPP_Q38,cada cuánto me reúno con mi supervisor,PPP_asesor_supervisor,PPP_E03,TODOS: mensuales | como mínimo 2
 PPP_Q39,la sustentación de prácticas es obligatoria,PPP_sustentacion,PPP_E04,obligatoria y pública
 PPP_Q40,la sustentación es virtual o presencial,PPP_sustentacion,PPP_E04,no se indica si la sustentación es presencial o virtual
-PPP_Q41,cuántas faltas puedo tener en las prácticas,PPP_anulacion,PPP_T01,3 consecutivas o 5 alternadas sin justificar
+PPP_Q41,cuántas faltas puedo tener en las prácticas,PPP_anulacion,PPP_T01,3 faltas consecutivas o 5 alternadas sin justificar
 PPP_Q42,qué pasa si copio el informe,PPP_anulacion,PPP_T01,informe plagiado anula la práctica
 PPP_Q43,"no subsané el plan a tiempo, puedo empezar de nuevo",PPP_anulacion,PPP_T01,reinicio en 30 días calendario en otra entidad
 PPP_Q44,no me llega la carta de presentación,PPP_estado_tramite,PPP_E01,correo institucional
 PPP_Q45,cómo sé si ya aprobaron mi plan,PPP_estado_tramite,PPP_E02,no se indica cómo se notifica la aprobación
 PPP_Q46,"ya aprobé mis prácticas, qué sigue",PPP_siguiente_paso,PPP_E04,TODOS: aprueba la ppp mediante resolución | grado académico de bachiller
-PPP_Q47,"trabajo hace 2 años en sistemas, igual tengo que hacer prácticas",PPP_requisitos_inicio,PPP_E00,convalidación por experiencia; 16 meses
-PPP_Q48,qué es el anexo 09,PPP_anexo_info,PPP_T02,corresponde a convalidación por experiencia
+PPP_Q47,"trabajo hace 2 años en sistemas, igual tengo que hacer prácticas",PPP_requisitos_inicio,PPP_E00,TODOS: 16 meses | convalidar las ppp por experiencia laboral
+PPP_Q48,qué es el anexo 09,PPP_anexo_info,PPP_T02,TODOS: informe técnico | anexo 09

@@ -35,7 +35,7 @@ Todo en PDF:
 - La aprobación exige el informe del Asesor–Supervisor, la evaluación de la Comisión y la constancia de sustentación (Art. 26).
 
 ## Pago
-No indicado en las fuentes (ver `pendientes.md`).
+No se indica un monto para el informe final.
 
 ## Plazo
 - Presentar el informe final: 20 días hábiles después de concluir la práctica.

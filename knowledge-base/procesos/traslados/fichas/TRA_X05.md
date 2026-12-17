@@ -22,11 +22,15 @@ Después de presentar los documentos, el estudiante registra la solicitud en el 
 - Acceso al Sistema Login UDH.
 
 ## Pasos
+Si su solicitud está observada, el asistente no puede consultar su expediente. El procedimiento de subsanación no está indicado en la fuente. Consulte a Coordinación Académica qué observaciones debe atender.
+
 
 1. Ingresar nuevamente al Sistema Login UDH.
 2. Abrir Convalidaciones.
 3. Seleccionar Externo.
 4. Pagar S/ 5.00 por la solicitud de convalidación externa y registrar la solicitud.
+
+La aplicabilidad de la opción Externo debe confirmarse con Coordinación Académica.
 
 ## Pago
 
