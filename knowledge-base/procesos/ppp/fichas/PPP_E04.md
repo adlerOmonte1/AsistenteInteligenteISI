@@ -31,7 +31,7 @@ Todo en PDF:
 10. La Facultad de Ingeniería aprueba la PPP mediante resolución.
 
 ## Sustentación
-- Es obligatoria y pública.
+- Es obligatoria y pública. No se indica si la sustentación es presencial o virtual.
 - La aprobación exige el informe del Asesor–Supervisor, la evaluación de la Comisión y la constancia de sustentación (Art. 26).
 
 ## Pago
@@ -51,4 +51,4 @@ Resolución de aprobación de la PPP emitida por la Facultad de Ingeniería.
 Por criterio acordado con Coordinación, el informe se entrega solo en PDF por correo (no se pide versión física anillada).
 
 ## Siguiente fase
-BAC_* (Grado Académico de Bachiller)
+La Facultad de Ingeniería aprueba la PPP mediante resolución. Con las prácticas aprobadas, puede iniciar el trámite de Grado Académico de Bachiller.

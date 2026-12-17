@@ -6,10 +6,10 @@ TES_Q04,"mi tesis es en pareja, qué más presento",TES_requisitos,TES_F01,Adjun
 TES_Q05,cuánto tiempo tengo en la fase 1,TES_plazo,TES_F01,"El trámite tiene vigencia mínima de 1 mes y máxima de 4 meses. Si no cumples plazos, se anula el trámite."
 TES_Q06,cuánto dura mi asesor,TES_plazo,TES_F01,"Vigencia del asesor: 2 años si estás en cursos de investigación, 1 año si eres bachiller. El detalle de estas condiciones no está especificado."
 TES_Q07,cuánto cuesta designar asesor,TES_costo,TES_F01,El documento no menciona pago para la Fase 1. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe.
-TES_Q08,qué trámite genero en Login para asesor,TES_fase,TES_F01,DESIG. DE DOCENTE ASESOR TECNICO PARA LA TESIS; luego envías los requisitos a secretaria.sistemas.hco@udh.edu.pe.
-TES_Q09,qué es el doc objetante,TES_fase,TES_F02,Es el docente que revisa tu trabajo de investigación; la Facultad designa al jurado objetante tras tu trámite de la Fase 2.
+TES_Q08,qué trámite genero en Login para asesor,TES_fase,TES_F01,TODOS: docente asesor técnico para la tesis | secretaria.sistemas.hco@udh.edu.pe
+TES_Q09,qué es el doc objetante,TES_fase,TES_F02,TODOS: revisa el proyecto de tesis | facultad designará el jurado objetante
 TES_Q10,requisitos para designar objetante,TES_requisitos,TES_F02,Trabajo de investigación en Word
-TES_Q11,cuánto cuesta la designación de objetante,TES_costo,TES_F02,"Debes cancelar el monto establecido, pero la cifra no figura en el documento. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe."
+TES_Q11,cuánto cuesta la designación de objetante,TES_costo,TES_F02,TODOS: monto establecido | cifra no está especificada
 TES_Q12,cuánto tiempo tengo para subsanar observaciones del jurado objetante,TES_plazo,TES_F02,Máximo 2 meses
 TES_Q13,qué trámite hago para objetante,TES_fase,TES_F02,DESIG. DE DOC. OBJETANTE PARA LA REVISION DEL TRAB. DE INV. (TESIS) en Login; envía requisitos a secretaria.sistemas.hco@udh.edu.pe.
 TES_Q14,"ya tengo objetante, qué sigue",TES_fase,TES_F03,Fase 3: Aprobación del trabajo de investigación. Trámite: APROBACION DEL TRABAJO DE INVESTIGACION (TESIS).
@@ -21,14 +21,14 @@ TES_Q19,cómo pido jurados revisores,TES_fase,TES_F04,Trámite Login: DESIGNACIO
 TES_Q20,requisitos fase 4,TES_requisitos,TES_F04,instrumento de evaluación
 TES_Q21,cuántos días tiene la fase 4,TES_plazo,TES_F04,30 días
 TES_Q22,cuántas revisiones me dan,TES_plazo,TES_F04,no especifica el número de revisiones
-TES_Q23,cuánto cuesta jurados revisores,TES_costo,TES_F04,"Debes cancelar el monto establecido, sin cifra en el documento. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe."
+TES_Q23,cuánto cuesta jurados revisores,TES_costo,TES_F04,TODOS: monto establecido | cifra no está especificada
 TES_Q24,"ya tengo jurados, ahora qué",TES_fase,TES_F05,Fase 5: Aprobación del informe final de tesis. Trámite: APROBACION DEL INFORME FINAL (TESIS).
 TES_Q25,requisitos aprobación informe final,TES_requisitos,TES_F05,Constancia de originalidad
 TES_Q26,cuántos días tengo para subsanar el informe final,TES_plazo,TES_F04,30 días
 TES_Q27,cuál es el plazo propio de aprobación de la fase 5,TES_plazo,TES_F05,no indica un plazo propio
 TES_Q28,cuánto cuesta aprobar el informe final,TES_costo,TES_F05,"Debes cancelar el monto establecido, sin cifra en el documento. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe."
 TES_Q29,qué necesito para la pre sustentación,TES_requisitos,TES_F06,Aprobación del informe final de los tres jurados
-TES_Q30,cuánto cuesta la pre sustentación,TES_costo,TES_F06,"Debes cancelar el monto establecido, sin cifra en el documento. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe."
+TES_Q30,cuánto cuesta la pre sustentación,TES_costo,TES_F06,TODOS: monto establecido | cifra no está especificada
 TES_Q31,mi informe quedó observado en pre sustentación,TES_plazo,TES_F06,no especifica un plazo
 TES_Q32,a dónde envío el informe de conformidad del asesor,TES_correo,TES_F04,secretaria.sistemas.hco@udh.edu.pe
 TES_Q33,quiénes son los tres jurados,TES_requisitos,TES_F06,El documento menciona 'los tres jurados' pero no detalla quiénes son ni cómo se designan. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe.
@@ -39,15 +39,15 @@ TES_Q37,de qué es la boleta de pago de la fase 7,TES_costo,TES_F07,El documento
 TES_Q38,necesito ser bachiller para declarar apto,TES_ruta_academica,TES_F07,"Sí, el grado de bachiller es requisito de la Fase 7."
 TES_Q39,qué aprobación de presustentación necesito para declarar apto,TES_requisitos,TES_F07,Aprobación del informe de presustentación
 TES_Q40,cuánto tiempo tengo en la fase 7,TES_plazo,TES_F07,30 días
-TES_Q41,"ya declaré apto, y ahora",TES_fase,TES_F08,Fase 8: Fecha y hora de sustentación. Tienes máximo 30 días desde que solicitaste DECLARAR APTO. Trámite: FECHA Y HORA.
+TES_Q41,"ya declaré apto, y ahora",TES_fase,TES_F08,TODOS: fecha y hora | 30 días | solicitud de declaración de aptitud
 TES_Q42,qué necesito para fecha y hora,TES_requisitos,TES_F08,Informe final de tesis en Word
-TES_Q43,cuántos días tengo para pedir fecha de sustentación,TES_plazo,TES_F08,OJO: máximo 30 días posteriores a haber solicitado DECLARAR APTO.
-TES_Q44,cuánto cuesta el trámite de fecha y hora,TES_costo,TES_F08,"Debes cancelar el monto establecido, sin cifra en el documento. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe."
+TES_Q43,cuántos días tengo para pedir fecha de sustentación,TES_plazo,TES_F08,TODOS: 30 días | solicitud de declaración de aptitud
+TES_Q44,cuánto cuesta el trámite de fecha y hora,TES_costo,TES_F08,TODOS: monto establecido | cifra no está especificada
 TES_Q45,dónde mando los papeles de fecha y hora,TES_correo,TES_F08,A secretaria.sistemas.hco@udh.edu.pe.
 TES_Q46,cuánto cuesta optar el título,TES_costo,TES_F09,El trámite OPTAR TÍTULO PROFESIONAL (MODALIDAD DE SUSTENTACION DE TESIS) cuesta S/ 5.00.
 TES_Q47,qué es la constancia del repositorio,TES_requisitos,TES_F09,Es la constancia de inscripción al Repositorio Institucional (original); se genera automáticamente con el trámite Optar Título.
 TES_Q48,qué envío al repositorio,TES_requisitos,TES_F09,Revisa en Trámite Seguimiento los requisitos y envíalos a repositorio@udh.edu.pe. El documento no los detalla. Ese dato no está confirmado en el reglamento vigente. Consulta a secretaria.sistemas.hco@udh.edu.pe.
-TES_Q49,cuándo es el Consejo de Facultad,TES_plazo,TES_F09,OJO: se realiza la primera semana de cada mes y tu trámite debe estar atendido por todas las áreas.
+TES_Q49,cuándo es el Consejo de Facultad,TES_plazo,TES_F09,TODOS: primera semana de cada mes | todas las áreas
 TES_Q50,qué fotos piden,TES_requisitos,TES_F09,"OJO: 2 fotos tamaño pasaporte con vestimenta formal, para entregar en coordinación."
 TES_Q51,cuándo me entregan el grado,TES_plazo,TES_F09,Dentro de 2 meses (aproximadamente); te avisan por correo institucional.
 TES_Q52,a qué número consulto en fase 9,TES_correo,TES_F09,952 068 664

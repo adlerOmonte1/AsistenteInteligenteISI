@@ -10,8 +10,8 @@ BAC_Q08,dónde veo si las oficinas atendieron mis requisitos del bachiller,BAC_s
 BAC_Q09,"una oficina me mandó un documento a mi correo, qué hago",BAC_seguimiento,BAC_P04,remitirlo al correo de la Comisión (dirección pendiente)
 BAC_Q10,cada cuánto sesiona el consejo de facultad para el bachiller,BAC_plazos_consejo,BAC_P05,al inicio de cada mes
 BAC_Q11,después del consejo de facultad a dónde pasa mi bachiller,BAC_plazos_consejo,BAC_P06,Consejo Universitario
-BAC_Q12,cuánto cuesta el bachiller,BAC_costo,BAC_P01,monto no indicado en las fuentes; consultar a Coordinación
-BAC_Q13,puedo sacar el bachiller sin haber hecho prácticas,BAC_prerrequisito_ppp,BAC_P01,No: la PPP (realizada o convalidada) es requisito del Bachiller
+BAC_Q12,cuánto cuesta el bachiller,BAC_costo,BAC_P01,TODOS: no se indica | coordinación
+BAC_Q13,puedo sacar el bachiller sin haber hecho prácticas,BAC_prerrequisito_ppp,BAC_P01,TODOS: ppp aprobada | convalidada
 BAC_Q14,qué se hace en el paso 5 del bachiller,BAC_requisitos_paso,BAC_P05,"la Comisión arma el expediente digital, evalúa y envía al Consejo de Facultad"
 CPP_Q01,cuánto tiempo de trabajo necesito para convalidar mis prácticas,CPP_condiciones,CPP_E00,no menos de 16 meses
 CPP_Q02,puedo convalidar las prácticas si trabajo contratado en una empresa privada,CPP_condiciones,CPP_E00,"Sí: nombrado o contratado, institución pública o privada"
@@ -32,7 +32,7 @@ CPP_Q16,qué documentos presento para convalidar la ppp,CPP_requisitos_expedient
 CPP_Q17,a quién dirijo la solicitud de convalidación,CPP_requisitos_expediente,CPP_E01,Coordinador del P.A. de Ingeniería de Sistemas e Informática
 CPP_Q18,qué lleva la ficha de evaluación,CPP_requisitos_expediente,CPP_E01,"evaluación del jefe/director/representante, con cargo y firma"
 CPP_Q19,a qué correo envío los requisitos,CPP_envio_expediente,CPP_E01,secretaria.sistemas.hco@udh.edu.pe
-CPP_Q20,dónde inicio el trámite de convalidación,CPP_envio_expediente,CPP_E01,en el sistema UDH y envío al correo del P.A.
+CPP_Q20,dónde inicio el trámite de convalidación,CPP_envio_expediente,CPP_E01,TODOS: sistema udh | secretaria.sistemas.hco@udh.edu.pe
 CPP_Q21,cuántos días tengo para presentar el informe de ppp,CPP_plazo,CPP_E01,20 días como máximo
 CPP_Q22,qué hace la comisión de ppp,CPP_etapa_info,CPP_E03,evalúa el expediente y la sustentación y emite la constancia de aprobación
 CPP_Q23,qué hace el programa académico con mi expediente,CPP_etapa_info,CPP_E02,verifica la conformidad y deriva a la Comisión de PPP

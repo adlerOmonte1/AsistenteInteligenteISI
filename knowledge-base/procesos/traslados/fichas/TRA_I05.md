@@ -22,6 +22,8 @@ Después de presentar los documentos, el estudiante registra la solicitud en el 
 - Acceso al Sistema Login UDH.
 
 ## Pasos
+Para una consulta de estado, el asistente no puede consultar su expediente. La guía no indica un canal de seguimiento. Verifique con Coordinación Académica.
+
 
 1. Ingresar nuevamente al Sistema Login UDH.
 2. Abrir Convalidaciones.
