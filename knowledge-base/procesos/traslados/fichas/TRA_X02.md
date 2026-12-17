@@ -31,7 +31,7 @@ No indicado. No implica que la etapa sea gratuita.
 
 ## Plazo
 
-Hasta 3 días hábiles, aproximadamente.
+Hasta 3 días hábiles, aproximadamente. No se garantiza entrega el mismo día.
 
 ## Responsable
 

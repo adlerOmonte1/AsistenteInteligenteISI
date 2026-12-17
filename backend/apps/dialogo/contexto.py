@@ -129,8 +129,20 @@ def consulta_documentada(texto):
             return "CPP_E01", "requisitos", "CPP_requisitos_expediente"
     if "objetante" in texto and seccion(texto) == "pago":
         return "TES_F02", "pago", "TES_costo"
+    if "objetante" in texto and re.search(r"\bque es\b|\bque hace\b", texto):
+        return "TES_F02", "pasos", "TES_fase"
+    if re.search(r"\bya aprobe (?:mis |las )?practicas\b", texto):
+        return "PPP_E04", "siguiente_fase", "PPP_siguiente_paso"
     tipo = extraer_entidades(texto).get("tipo_traslado")
     campo = seccion(texto)
+    if tipo == "interno" and "solicitud" in texto and re.search("como va|estado|seguimiento", texto):
+        return "TRA_I05", "pasos", "TRA_estado"
+    if tipo == "externo" and re.search(r"\bregistr\w*\b", texto):
+        return "TRA_X05", "pasos", "TRA_registro"
+    if tipo == "externo" and campo == "plazo" and "evaluacion" in texto:
+        return "TRA_X06", "plazo", "TRA_plazo"
+    if tipo == "externo" and re.search("universidad.*resolucion|resolucion.*universidad", texto) and "sigue" in texto:
+        return "TRA_X07", "pasos", "TRA_siguiente_fase"
     if tipo and campo:
         prefijo = "TRA_I" if tipo == "interno" else "TRA_X"
         if "constancia" in texto:

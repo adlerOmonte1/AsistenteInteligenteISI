@@ -178,7 +178,7 @@ class Orquestador:
                 not modalidad
                 and re.search(
                     r"design.*asesor|aproba.*(?:trabajo|informe)|design.*jurados|"
-                    r"conformidad del asesor|declarar apto|repositorio",
+                    r"conformidad del asesor|declarar apto|repositorio|fecha y hora",
                     texto,
                 )
                 and not re.search(r"practica|traslado|convalid", texto)
@@ -220,6 +220,34 @@ class Orquestador:
             )
             if aprendido:
                 return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
+            if re.search(r"\b(dirijo|dirigida)\b.*solicitud.*convalid", texto) and not re.search(
+                r"practic|laboral|traslado|cursos", texto
+            ):
+                return Respuesta(
+                    texto="¿Se refiere a convalidar prácticas por experiencia laboral o cursos por traslado?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Prácticas por experiencia", "ficha": "CPP_E01"},
+                        {"etiqueta": "Traslado interno", "ficha": "TRA_I04"},
+                        {"etiqueta": "Traslado externo", "ficha": "TRA_X04"},
+                    ],
+                )
+            if re.search(r"\bpracticas\b", texto) and (
+                "no se que me toca" in texto
+                or (
+                    contexto.seccion(texto) == "requisitos"
+                    and not re.search(r"carta|plan|informe|final|inicio|empez|fase|etapa|empresa|convalid", texto)
+                )
+            ):
+                return Respuesta(
+                    texto="¿En qué etapa está: carta de presentación, plan o informe final de prácticas?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Carta de presentación", "ficha": "PPP_E01"},
+                        {"etiqueta": "Plan", "ficha": "PPP_E02"},
+                        {"etiqueta": "Informe final", "ficha": "PPP_E04"},
+                    ],
+                )
             destino_documentado = contexto.consulta_documentada(texto)
             if destino_documentado:
                 codigo, campo, nombre_intent = destino_documentado

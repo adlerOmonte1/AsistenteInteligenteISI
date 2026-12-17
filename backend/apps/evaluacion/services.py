@@ -4,6 +4,7 @@ Metas (docs/00-proyecto/bases_del_sistema.md): intent ≥ 90 %, ficha ≥ 90 %,
 respuesta clave ≥ 95 %, datos inventados = 0.
 """
 
+import re
 import uuid
 
 from django.utils import timezone
@@ -18,8 +19,14 @@ COBERTURA_CLAVE = 0.7
 
 
 def clave_contenida(respuesta: str, clave: str) -> bool:
-    """La clave está contenida si aparece literal o si aparece el 70 % de sus palabras."""
+    """Admite claves de texto y listas explícitas de elementos obligatorios."""
     r, c = normalizar(respuesta), normalizar(clave)
+    if clave.startswith("TODOS:"):
+        elementos = [normalizar(parte).strip(".") for parte in clave.removeprefix("TODOS:").split("|")]
+        return all(elementos) and all(
+            re.search(rf"(?<![\w@.]){re.escape(elemento)}(?![\w@]|[./-][\w])", r)
+            for elemento in elementos
+        )
     if not c:
         return True
     if c in r:

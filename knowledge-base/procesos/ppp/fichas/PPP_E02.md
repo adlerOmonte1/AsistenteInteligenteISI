@@ -36,7 +36,7 @@ No indicado en las fuentes (ver `pendientes.md`).
 comision.practicas.isi@udh.edu.pe
 
 ## Resultado
-Plan aprobado y Asesor–Supervisor designado.
+Plan aprobado y Asesor–Supervisor designado. No se indica cómo se notifica la aprobación.
 
 ## Siguiente fase
 PPP_E03

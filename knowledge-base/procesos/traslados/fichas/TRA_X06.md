@@ -24,7 +24,7 @@ La Coordinación Académica revisa la documentación, evalúa la solicitud y emi
 
 1. Revisar la documentación presentada.
 2. Evaluar la solicitud de convalidación.
-3. Emitir la Resolución de Cursos Convalidados.
+3. Coordinación Académica emite la Resolución de Cursos Convalidados.
 4. Enviar la resolución al correo electrónico registrado del estudiante.
 
 ## Pago

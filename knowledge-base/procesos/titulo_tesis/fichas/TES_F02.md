@@ -15,6 +15,8 @@ estado: pendiente
 - Trabajo de investigación en Word.
 
 ## Pasos
+El jurado objetante revisa el proyecto de tesis y formula observaciones si corresponde.
+
 1. Generar el trámite en Login: DESIG. DE DOC. OBJETANTE PARA LA REVISION DEL TRAB. DE INV. (TESIS) y cancelar el monto establecido.
 2. Enviar todos los requisitos a secretaria.sistemas.hco@udh.edu.pe.
 3. La Facultad designará el jurado objetante para el proyecto de tesis.
