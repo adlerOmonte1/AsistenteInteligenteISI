@@ -57,3 +57,16 @@ def test_respaldo_y_reformulaciones_con_las_fichas_publicadas(settings):
         uuid.uuid4(), "¿Cuántos días tengo para presentar el informe final de prácticas?"
     )
     assert [f["codigo"] for f in practica_regular.fichas] == ["PPP_E04"]
+
+    correo_practicas = CasoEvaluacion.objects.get(codigo="PPP_Q22")
+    respuesta = orquestador.responder(uuid.uuid4(), correo_practicas.pregunta)
+    assert [f["codigo"] for f in respuesta.fichas] == ["PPP_E03"]
+    assert clave_contenida(respuesta.texto, correo_practicas.respuesta_clave)
+    assert "Anexos 10 y 07" in respuesta.texto
+
+    for codigo in ("TRA_Q12", "TRA_Q29", "TRA_Q30"):
+        caso = CasoEvaluacion.objects.get(codigo=codigo)
+        respuesta = orquestador.responder(uuid.uuid4(), caso.pregunta)
+        assert respuesta.via.value == "aclaracion"
+        assert respuesta.intent == caso.intent_esperado
+        assert not respuesta.fichas

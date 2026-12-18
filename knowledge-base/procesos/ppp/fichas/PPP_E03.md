@@ -27,7 +27,7 @@ No aplica.
 - 3 faltas consecutivas o 5 alternadas sin justificar anulan la práctica (ver PPP_T01).
 
 ## Enviar a
-El estudiante no envía documentos en esta etapa. Las fichas las eleva el Asesor–Supervisor.
+El estudiante no envía documentos en esta etapa. El Asesor–Supervisor eleva a la Comisión los Anexos 10 y 07: la ficha de avances y la ficha de supervisión, respectivamente.
 
 ## Resultado
 600 horas cumplidas, asistencia firmada y sellada, y fichas de avance y supervisión elevadas a la Comisión.

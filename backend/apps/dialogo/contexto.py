@@ -136,6 +136,23 @@ def resumen_documentado(texto):
 def tramite_y_plazo(texto, ficha_actual=None):
     """Resuelve consultas concretas con una sola ficha y delimita los casos ambiguos."""
     previa = ficha_actual.codigo[:3] if ficha_actual else None
+    if not re.search(r"\b(?:suficiencia|bachiller|practicas|traslado|convalid\w*)\b", texto) and (
+        previa in (None, "TES") or "tesis" in texto
+    ):
+        ambito_tesis = None if "tesis" in texto or previa == "TES" else "Si se refiere a la titulación por tesis"
+        if "repositorio" in texto and re.search(r"\b(?:constancia|envio|mando|presento|documentos)\b", texto):
+            return "TES_F09", "requisitos", "TES_requisitos", ambito_tesis
+        if re.search(r"\bantes de (?:la )?(?:fase|etapa) 1\b", texto) and seccion(texto) == "requisitos":
+            return "TES_F00", "requisitos", "TES_ruta_academica", ambito_tesis
+    if (
+        seccion(texto) == "enviar_a"
+        and re.search(r"\b(?:etapa|fase|paso) 3\b", texto)
+        and re.search(r"\b(?:documentos|fichas)\b", texto)
+        and not re.search(r"\b(?:tesis|suficiencia|convalid\w*|traslado|bachiller)\b", texto)
+        and (previa in (None, "PPP") or "practicas" in texto)
+    ):
+        ambito = None if previa == "PPP" or "practicas" in texto else "Si se refiere a la ejecución de las prácticas"
+        return "PPP_E03", "enviar_a", "PPP_correo_etapa", ambito
     if (
         re.search(r"\b(?:tramite|opcion)\b", texto)
         and re.search(r"\b(?:login|sistema|plataforma)\b", texto)
@@ -171,6 +188,31 @@ def tramite_y_plazo(texto, ficha_actual=None):
             return "PPP_E04", "plazo", "PPP_plazo", None
         if es_practicas and not re.search(r"\b(?:tesis|suficiencia)\b", texto):
             return "CPP_E01", "plazo", "CPP_plazo", "Si se refiere al informe de convalidación por experiencia laboral"
+    return None
+
+
+def aclaracion_traslado(texto):
+    tipo = extraer_entidades(texto).get("tipo_traslado")
+    if not tipo:
+        return None
+    if tipo == "externo" and re.search(r"\b(?:cinco|5(?:[.,]00)?) soles\b", texto):
+        if not re.search(r"\b(?:certificado|solicitud|silabos?)\b", texto):
+            return "TRA_costo", "¿Se refiere al derecho de trámite del certificado o al pago de la solicitud externa?"
+    if not re.search(r"\btraslados?\b", texto):
+        return None
+    if tipo == "externo" and re.search(r"\b(?:paso a paso|guia\w*|proceso completo)\b", texto):
+        if not re.search(r"\b(?:hacia|desde|vengo|destino|origen)\b", texto):
+            return (
+                "TRA_pasos",
+                "¿Se traslada desde la UDH hacia otra universidad o desde otra institución hacia la UDH? "
+                "El sentido del procedimiento documentado requiere confirmación con Coordinación.",
+            )
+    if seccion(texto) == "plazo" or re.search(r"\bcuanto demora\b", texto):
+        if not re.search(
+            r"\b(?:certificado|constancia|silabos?|evaluacion|resolucion|registr\w*|etapa|fase|solicitud|documentos?)\b",
+            texto,
+        ):
+            return "TRA_plazo", "¿Por qué etapa o documento del traslado desea conocer el plazo?"
     return None
 
 

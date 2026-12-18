@@ -225,8 +225,10 @@ class Orquestador:
                         {"etiqueta": "Suficiencia profesional", "ficha": "TSP_F00"},
                     ],
                 )
+            tramite = contexto.tramite_y_plazo(texto, conv.ficha_actual if conv.ficha_actual_id else None)
             if (
                 not modalidad
+                and not tramite
                 and re.search(
                     r"design.*asesor|aproba.*(?:trabajo|informe)|design.*jurados|"
                     r"conformidad del asesor|declarar apto|repositorio|fecha y hora|"
@@ -296,7 +298,6 @@ class Orquestador:
             )
             if aprendido:
                 return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
-            tramite = contexto.tramite_y_plazo(texto, conv.ficha_actual if conv.ficha_actual_id else None)
             if tramite:
                 codigo, campo, nombre_intent, ambito = tramite
                 if ficha := self._ficha_publicada(codigo):
@@ -311,6 +312,9 @@ class Orquestador:
                 if ficha := self._ficha_publicada(codigo):
                     intent = Intent.objects.filter(nombre=nombre_intent, activo=True).first()
                     return self._responder_ficha(conv, ficha, intent, 1.0, campo)
+            if not conv.ficha_actual_id and (aclaracion := contexto.aclaracion_traslado(texto)):
+                nombre_intent, pregunta = aclaracion
+                return Respuesta(texto=pregunta, via=Via.ACLARACION, intent=nombre_intent)
             fase = nlu.extraer_entidades(texto).get("fase")
             if not conv.intent_pendiente and not re.search(
                 r"\b(practicas?|traslado|convalidacion|bachillerato)\b", texto
