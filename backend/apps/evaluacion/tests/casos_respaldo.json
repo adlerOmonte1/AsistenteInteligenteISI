@@ -1,0 +1,14 @@
+[
+  {"tipo":"sin_respaldo","pregunta":"¿Qué recargo del 15 por ciento se aplica por entregar tarde el informe de prácticas?"},
+  {"tipo":"sin_respaldo","pregunta":"¿Cuál es el descuento para hermanos al pagar la sustentación de tesis?"},
+  {"tipo":"sin_respaldo","pregunta":"¿Me devuelven el pago del plan de suficiencia profesional si retiro mi solicitud?"},
+  {"tipo":"sin_respaldo","pregunta":"¿Cuál es la multa por no entregar los sílabos del traslado externo?"},
+  {"tipo":"sin_respaldo","pregunta":"¿Dónde solicito una visa de turista para Canadá?"},
+  {"tipo":"sin_respaldo","pregunta":"¿Cuánto cuesta solicitar la Constancia de Ingreso para el traslado externo?","ficha":"TRA_X02"},
+  {"tipo":"reformulada","pregunta":"¿Qué inasistencias injustificadas sucesivas o intercaladas acarrean la anulación de las prácticas preprofesionales?","ficha":"PPP_T01","clave":"TODOS: 3 faltas consecutivas | 5 alternadas"},
+  {"tipo":"reformulada","pregunta":"¿Qué desembolso exige el plan de prácticas preprofesionales?","ficha":"PPP_E02","clave":"No se indica un monto"},
+  {"tipo":"reformulada","pregunta":"¿Qué arancel corresponde al jurado objetante de tesis?","ficha":"TES_F02","clave":"la cifra no está especificada"},
+  {"tipo":"reformulada","pregunta":"¿Cuál es el lapso de evaluación de la constancia de ingreso por traslado externo?","ficha":"TRA_X02","clave":"TODOS: 3 días hábiles"},
+  {"tipo":"reformulada","pregunta":"¿Cómo debo ordenar los comprobantes de experiencia para el trabajo de suficiencia profesional?","ficha":"TSP_F00","clave":"TODOS: 2 carpetas anuales | evidencias de cada mes","omitir":"**Requisitos:**"},
+  {"tipo":"reformulada","pregunta":"En el trámite de bachiller, ¿qué instancia interviene luego del Consejo de Facultad?","ficha":"BAC_P06","clave":"TODOS: Consejo Universitario"}
+]

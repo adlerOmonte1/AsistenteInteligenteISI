@@ -193,7 +193,7 @@ def consulta_documentada(texto):
         return "TRA_X05", "pasos", "TRA_estado"
     if tipo == "externo" and re.search(r"\bregistr\w*\b", texto):
         return "TRA_X05", "pasos", "TRA_registro"
-    if tipo == "externo" and campo == "plazo" and "evaluacion" in texto:
+    if tipo == "externo" and campo == "plazo" and "evaluacion" in texto and "constancia" not in texto:
         return "TRA_X06", "plazo", "TRA_plazo"
     if tipo == "externo" and re.search("universidad.*resolucion|resolucion.*universidad", texto) and "sigue" in texto:
         return "TRA_X07", "pasos", "TRA_siguiente_fase"
