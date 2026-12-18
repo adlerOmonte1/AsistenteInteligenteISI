@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.urls import reverse
 from rest_framework import serializers
 
 from .models import (
@@ -16,9 +17,6 @@ from .models import (
     VersionFicha,
 )
 from .services.propuesta import extension_valida
-
-TAMANO_MAXIMO = 10 * 1024 * 1024
-
 
 # ---------------------------------------------------------------- catálogo
 
@@ -245,8 +243,8 @@ class PendienteSerializer(serializers.ModelSerializer):
 
 
 def _validar_archivo(archivo, extensiones=(".pdf", ".docx")):
-    if archivo.size > TAMANO_MAXIMO:
-        raise serializers.ValidationError("El archivo supera los 10 MB.")
+    if archivo.size > settings.ARCHIVO_MAX_MB * 1024 * 1024:
+        raise serializers.ValidationError(f"El archivo supera los {settings.ARCHIVO_MAX_MB} MB.")
     cabecera = archivo.read(8)
     archivo.seek(0)
     if not extension_valida(archivo.name, cabecera) or not archivo.name.lower().endswith(extensiones):
@@ -281,7 +279,7 @@ class DocumentoSerializer(serializers.ModelSerializer):
 
     def get_url(self, obj):
         if obj.archivo:
-            return f"{settings.MEDIA_URL}{obj.archivo.name}"
+            return reverse("documento-archivo-publico", args=[obj.pk]) if obj.publico else None
         return obj.url_externa or None
 
     def validate_archivo(self, archivo):

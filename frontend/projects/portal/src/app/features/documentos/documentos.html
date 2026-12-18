@@ -63,7 +63,6 @@
           <a [href]="rutaNuevos + doc.archivo + '.' + doc.formato" target="_blank" rel="noopener"
             >Original ({{ doc.formato.toUpperCase() }})</a
           >
-          <a [href]="rutaNuevos + doc.archivo + '.md'" download>Guía (MD)</a>
           <a [href]="'/tramites/' + doc.proceso">Ver trámite</a>
         </nav>
       </details>
@@ -80,25 +79,16 @@
       <details>
         <summary>{{ guia.titulo }} · Ver cambios</summary>
         <nav [attr.aria-label]="guia.titulo">
-          <a [href]="'/historial/' + guia.anterior" download>Guía anterior (MD)</a>
           <a
             [href]="'/historial/titulacion/anteriores/' + guia.archivo + '.pdf'"
             target="_blank"
             rel="noopener"
             >Archivo anterior (PDF)</a
           >
-          <a [href]="'/historial/titulacion/anteriores/' + guia.archivo + '.md'" download
-            >Texto del PDF anterior (MD)</a
-          >
-          <a [href]="carpeta + guia.archivo + '.md'" download>Guía del 16/12/2026 (MD)</a>
           <a [href]="carpeta + guia.archivo + '.' + guia.formato" target="_blank" rel="noopener"
             >Original ({{ guia.formato.toUpperCase() }})</a
           >
         </nav>
-        <p class="tenue">
-          La comparación usa la guía anterior en Markdown. El PDF de archivo se conserva por
-          separado.
-        </p>
         @for (cambio of guia.cambios; track cambio[0]) {
           <h3>{{ cambio[0] }}</h3>
           <div class="comparacion">

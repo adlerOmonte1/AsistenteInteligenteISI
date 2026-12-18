@@ -11,11 +11,13 @@ import re
 from pathlib import Path
 
 from django.conf import settings
+from rest_framework.exceptions import ValidationError
 
 from apps.generacion.proveedores.base import ErrorProveedor
 from apps.generacion.proveedores.fabrica import obtener_llm
 
 from ..models import SECCIONES, CargaDocumento, Ficha
+from .lectura import leer
 
 logger = logging.getLogger(__name__)
 MAX_CARACTERES = 30_000
@@ -34,22 +36,6 @@ def extension_valida(nombre: str, cabecera: bytes) -> bool:
     extension = Path(nombre).suffix.lower()
     firma = FIRMAS.get(extension)
     return firma is not None and cabecera.startswith(firma)
-
-
-def extraer_texto(ruta: Path) -> str:
-    if ruta.suffix.lower() == ".pdf":
-        from pypdf import PdfReader
-
-        return "\n".join(pagina.extract_text() or "" for pagina in PdfReader(str(ruta)).pages)
-    from docx import Document
-
-    # Las tablas de los reglamentos contienen montos y plazos: se incluyen.
-    documento = Document(str(ruta))
-    partes = [p.text for p in documento.paragraphs]
-    for tabla in documento.tables:
-        for fila in tabla.rows:
-            partes.append(" | ".join(celda.text.strip() for celda in fila.cells))
-    return "\n".join(partes)
 
 
 def _json_de_respuesta(texto: str) -> list[dict]:
@@ -73,9 +59,8 @@ def _codigo_libre(carga: CargaDocumento, n: int) -> str:
 def procesar(carga_id: int) -> str:
     carga = CargaDocumento.objects.select_related("proceso").get(pk=carga_id)
     try:
-        texto = extraer_texto(Path(carga.archivo.path))[:MAX_CARACTERES]
-        if not texto.strip():
-            raise ValueError("el documento no tiene texto extraíble (¿es un escaneo?)")
+        with carga.archivo.open("rb") as archivo:
+            texto = leer(carga.nombre_original, archivo.read())[:MAX_CARACTERES]
 
         if settings.LLM["PROVEEDOR"] == "local":
             propuestas = [
@@ -109,7 +94,7 @@ def procesar(carga_id: int) -> str:
         carga.fichas_propuestas.set(creadas)
         carga.estado = CargaDocumento.Estado.COMPLETADA
         carga.mensaje = f"Se propusieron {len(creadas)} fichas en borrador. Revíselas antes de enviarlas a revisión."
-    except (ErrorProveedor, ValueError, json.JSONDecodeError) as exc:
+    except (ErrorProveedor, ValueError, ValidationError, OSError) as exc:
         carga.estado = CargaDocumento.Estado.ERROR
         carga.mensaje = re.sub(r"\s+", " ", str(exc))[:500]
         logger.warning("Carga %s fallida: %s", carga_id, exc)

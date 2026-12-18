@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, switchMap } from 'rxjs';
 import {
   DetalleProceso,
@@ -34,6 +34,7 @@ type Estado = { cargando: true } | { cargando: false; detalle: DetalleProceso | 
 export class Tramite {
   private readonly api = inject(PortalApi);
   private readonly titulo = inject(Title);
+  private readonly fragmento = toSignal(inject(ActivatedRoute).fragment);
 
   /** Parámetro de ruta :clave. */
   readonly clave = input.required<string>();
@@ -66,7 +67,8 @@ export class Tramite {
       const d = this.detalle();
       if (d) {
         this.titulo.setTitle(`${d.proceso.nombre} · Asistente Académico UDH`);
-        this.abierta.set(d.fichas[0]?.codigo ?? null);
+        const destino = d.fichas.find((f) => f.codigo === this.fragmento());
+        this.abierta.set(destino?.codigo ?? d.fichas[0]?.codigo ?? null);
       }
     });
   }
@@ -79,8 +81,14 @@ export class Tramite {
     return ficha.contenido[seccion] ?? '';
   }
 
-  protected tituloFase(codigo: string): string | null {
-    const ficha = this.detalle()?.fichas.find((f) => f.codigo === codigo.trim());
-    return ficha?.contenido.titulo ?? null;
+  protected faseSiguiente(valor: string) {
+    const codigo = valor
+      .trim()
+      .match(
+        /^(?:\[([A-Z]{3}_[A-Z0-9_]*[A-Z]\d{2})\]\([^)]*\.md\)|([A-Z]{3}_[A-Z0-9_]*[A-Z]\d{2}))$/,
+      );
+    if (!codigo) return { ficha: null, texto: valor };
+    const ficha = this.detalle()?.fichas.find((f) => f.codigo === (codigo[1] ?? codigo[2]));
+    return { ficha, texto: ficha?.contenido.titulo ?? 'La siguiente fase aún no está publicada.' };
   }
 }
