@@ -119,8 +119,8 @@ export class Ediciones {
     this.archivo = archivo;
     this.sugerencia.set('');
     this.error.set('');
-    if (!archivo || archivo.size > 10485760) {
-      this.error.set('Seleccione un archivo de hasta 10 MB.');
+    if (!archivo || archivo.size > 4194304) {
+      this.error.set('Seleccione un archivo de hasta 4 MB.');
       return;
     }
     const data = new FormData();
@@ -192,8 +192,8 @@ export class Ediciones {
   }
   subir() {
     const ref = this.lista().find((r) => r.id === this.seleccion);
-    if (!this.archivo || this.archivo.size > 10485760) {
-      this.error.set('Seleccione un archivo de hasta 10 MB.');
+    if (!this.archivo || this.archivo.size > 4194304) {
+      this.error.set('Seleccione un archivo de hasta 4 MB.');
       return;
     }
     const data = new FormData();

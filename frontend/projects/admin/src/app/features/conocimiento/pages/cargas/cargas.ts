@@ -34,7 +34,7 @@ import { ConocimientoApi } from '../../data-access/conocimiento-api';
         </select>
       </label>
       <label class="campo">
-        <span>Documento (.docx o .pdf, máximo 10 MB)</span>
+        <span>Documento (.docx o .pdf, máximo 4 MB)</span>
         <input type="file" name="archivo" accept=".pdf,.docx" required />
       </label>
       <button class="boton" type="submit" [disabled]="subiendo()">
@@ -113,8 +113,8 @@ export class Cargas implements OnDestroy {
     const datos = new FormData(formulario);
     const archivo = datos.get('archivo') as File | null;
     if (!archivo?.size) return;
-    if (archivo.size > 10 * 1024 * 1024) {
-      this.avisos.error('El archivo supera los 10 MB.');
+    if (archivo.size > 4 * 1024 * 1024) {
+      this.avisos.error('El archivo supera los 4 MB.');
       return;
     }
     this.subiendo.set(true);

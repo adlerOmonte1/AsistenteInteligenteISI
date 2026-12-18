@@ -61,14 +61,21 @@
                       @if (valor(f, s)) {
                         <dt>{{ titulos[s] }}</dt>
                         <dd>
-                          @if (s === 'siguiente_fase' && tituloFase(valor(f, s))) {
-                            <a
-                              [routerLink]="[]"
-                              [fragment]="valor(f, s)"
-                              (click)="abierta.set(valor(f, s))"
-                            >
-                              {{ tituloFase(valor(f, s)) }}
-                            </a>
+                          @if (s === 'siguiente_fase') {
+                            @let siguiente = faseSiguiente(valor(f, s));
+                            @if (siguiente.ficha; as destino) {
+                              <a
+                                [routerLink]="[]"
+                                [fragment]="destino.codigo"
+                                (click)="abierta.set(destino.codigo)"
+                                >{{ siguiente.texto }}</a
+                              >
+                            } @else {
+                              <div
+                                class="contenido-markdown"
+                                [innerHTML]="siguiente.texto | markdown"
+                              ></div>
+                            }
                           } @else {
                             <div
                               class="contenido-markdown"

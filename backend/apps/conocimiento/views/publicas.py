@@ -1,6 +1,7 @@
 """Endpoints públicos del portal (sin login): procesos, fichas publicadas y documentos."""
 
 from django.db.models import Count, Q
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics
@@ -103,6 +104,18 @@ class DocumentosPublicosView(_Publica, generics.ListAPIView):
         if p.get("q"):
             qs = qs.filter(Q(titulo__icontains=p["q"]) | Q(numero__icontains=p["q"]) | Q(descripcion__icontains=p["q"]))
         return qs
+
+
+class ArchivoDocumentoPublicoView(_Publica, APIView):
+    def get(self, request, pk):
+        documento = get_object_or_404(Documento, pk=pk, publico=True)
+        if not documento.archivo:
+            raise Http404
+        try:
+            archivo = documento.archivo.open("rb")
+        except FileNotFoundError as exc:
+            raise Http404 from exc
+        return FileResponse(archivo, as_attachment=True, content_type="application/octet-stream")
 
 
 class BuscarPublicoView(_Publica, APIView):

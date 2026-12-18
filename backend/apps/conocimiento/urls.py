@@ -21,6 +21,9 @@ urlpatterns = [
     path("procesos/<slug:clave>/", publicas.ProcesoPublicoView.as_view(), name="proceso-publico"),
     path("procesos/<slug:clave>/fichas/<str:codigo>/", publicas.FichaPublicaView.as_view(), name="ficha-publica"),
     path("documentos/", publicas.DocumentosPublicosView.as_view(), name="documentos-publicos"),
+    path(
+        "documentos/<int:pk>/archivo/", publicas.ArchivoDocumentoPublicoView.as_view(), name="documento-archivo-publico"
+    ),
     path("buscar/", publicas.BuscarPublicoView.as_view(), name="buscar"),
     *router.urls,
 ]

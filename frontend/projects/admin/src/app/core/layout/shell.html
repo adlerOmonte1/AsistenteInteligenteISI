@@ -26,7 +26,6 @@
           >{{ nombresRol[u.rol] }}{{ u.facultad_nombre ? ' · ' + u.facultad_nombre : '' }}</small
         >
       </div>
-      <button type="button" class="boton secundario chico" (click)="auth.logout()">Salir</button>
     </div>
   }
 </aside>
@@ -38,6 +37,9 @@
     </button>
     <span class="espaciador"></span>
     <a href="/" target="_blank" rel="noopener">Ver el portal ↗</a>
+    <button type="button" class="boton secundario chico" (click)="auth.logout()">
+      Cerrar sesión
+    </button>
   </header>
   <main>
     <router-outlet />

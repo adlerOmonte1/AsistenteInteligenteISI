@@ -71,7 +71,6 @@ export class Documentos {
     {
       proceso: 'titulo_tesis',
       titulo: 'Sustentación de tesis',
-      anterior: 'Proceso_Optar_Titulo_MST.md',
       archivo: 'tesis',
       formato: 'pdf',
       cambios: [
@@ -95,7 +94,6 @@ export class Documentos {
     {
       proceso: 'titulo_tsp',
       titulo: 'Trabajo de suficiencia profesional',
-      anterior: 'TrabajoSuficiencia.md',
       archivo: 'suficiencia',
       formato: 'docx',
       cambios: [

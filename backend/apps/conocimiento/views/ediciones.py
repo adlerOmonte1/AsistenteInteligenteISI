@@ -1,5 +1,6 @@
 from io import BytesIO
 
+from django.conf import settings
 from django.db import transaction
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
@@ -65,8 +66,8 @@ class Ediciones(viewsets.ViewSet):
     @action(detail=False, methods=["post"])
     def identificar(self, request):
         f = request.FILES.get("archivo")
-        if not f or f.size > 10 * 1024 * 1024:
-            raise ValidationError("Seleccione un archivo de hasta 10 MB.")
+        if not f or f.size > settings.ARCHIVO_MAX_MB * 1024 * 1024:
+            raise ValidationError(f"Seleccione un archivo de hasta {settings.ARCHIVO_MAX_MB} MB.")
         datos = f.read()
         registros = _filtrar_por_facultad(Edicion.objects.all(), request.user)
         if registros.filter(huella=servicio.sha256(datos).hexdigest()).exclude(estado="rechazada").exists():
@@ -115,8 +116,8 @@ class Ediciones(viewsets.ViewSet):
         if not serie:
             raise ValidationError("Indique un título identificable.")
         f = d["archivo"]
-        if f.size > 10 * 1024 * 1024:
-            raise ValidationError("El archivo supera 10 MB.")
+        if f.size > settings.ARCHIVO_MAX_MB * 1024 * 1024:
+            raise ValidationError(f"El archivo supera {settings.ARCHIVO_MAX_MB} MB.")
         ed = servicio.crear(proceso, serie, d["titulo"], f.name, f.read(), request.user)
         return Response(resumen(ed, True), status=201)
 
