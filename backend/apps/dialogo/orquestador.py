@@ -32,7 +32,7 @@ from apps.recuperacion import services as recuperacion
 from apps.sistema.models import Configuracion
 from apps.validacion import services as validacion
 
-from . import contexto, respuestas, titulacion
+from . import contexto, respaldos, respuestas, titulacion
 from .models import Conversacion
 from .router import Umbrales, Via, elegir_via
 
@@ -117,6 +117,8 @@ class Orquestador:
     def _resolver(self, conv, mensaje, intent_elegido, ficha_elegida) -> Respuesta:
         texto = nlu.normalizar_consulta(mensaje)
         if not ficha_elegida and not intent_elegido:
+            if aspecto := respaldos.aspecto_pago(texto):
+                return self._rag(conv, mensaje, nlu.clasificar(mensaje), aspecto=aspecto)
             from apps.analitica.models import Aprendizaje
 
             if conv.entidades.pop("asesores", False) and texto in ("si", "no", "si tengo", "no tengo"):
@@ -469,16 +471,17 @@ class Orquestador:
             opciones=opciones,
         )
 
-    def _rag(self, conv, mensaje, prediccion, procesos: list[int] | None = None) -> Respuesta:
+    def _rag(
+        self, conv, mensaje, prediccion, procesos: list[int] | None = None, aspecto: re.Pattern | None = None
+    ) -> Respuesta:
         if procesos is None and prediccion.intent and prediccion.confianza >= 0.25:
             proceso_id = Intent.objects.filter(nombre=prediccion.intent).values_list("proceso_id", flat=True).first()
             procesos = [proceso_id] if proceso_id else None
 
-        resultados = recuperacion.buscar(mensaje, prediccion.vector, prediccion.proveedor_vector, procesos)
-        relevantes = [r for r in resultados if recuperacion.es_relevante(r)]
-        if not relevantes and procesos:
-            resultados = recuperacion.buscar(mensaje, prediccion.vector, prediccion.proveedor_vector, None)
-            relevantes = [r for r in resultados if recuperacion.es_relevante(r)]
+        pregunta = prediccion.texto_normalizado
+        relevantes = self._buscar_respaldo(pregunta, prediccion, procesos, aspecto)
+        if not relevantes and procesos and aspecto is None:
+            relevantes = self._buscar_respaldo(pregunta, prediccion, None, aspecto)
 
         if not relevantes:
             return self._fallo(conv, prediccion, motivo="sin_secciones_relevantes")
@@ -508,11 +511,12 @@ class Orquestador:
         por_codigo = {r.seccion.ficha.codigo: r.seccion for r in relevantes}
         citados = [c for c in dict.fromkeys(RE_CODIGO.findall(resultado.texto)) if c in por_codigo]
         usados = citados or list(por_codigo)
-        fuentes = [respuestas.texto_completo(por_codigo[c].version.contenido) for c in usados]
+        fuentes = [r.seccion.texto for r in relevantes if r.seccion.ficha.codigo in usados]
         verificacion = validacion.validar(resultado.texto, fuentes)
 
         if not verificacion.valida:
             derivacion = self._derivar(conv, motivo="validacion_fallida")
+            derivacion.texto = f"{respuestas.SIN_RESPALDO} {derivacion.texto}"
             derivacion.validacion_fallida = True
             derivacion.no_respaldados = verificacion.no_respaldados
             derivacion.tokens_entrada, derivacion.tokens_salida = resultado.tokens_entrada, resultado.tokens_salida
@@ -546,10 +550,27 @@ class Orquestador:
             traza={"secciones": [(r.seccion.ficha.codigo, r.seccion.seccion, round(r.puntaje, 4)) for r in relevantes]},
         )
 
+    @staticmethod
+    def _buscar_respaldo(pregunta, prediccion, procesos, aspecto):
+        resultados = recuperacion.buscar(pregunta, prediccion.vector, prediccion.proveedor_vector, procesos, k=12)
+        return [
+            r
+            for r in resultados
+            if recuperacion.es_relevante(r)
+            and respaldos.respalda(
+                pregunta,
+                r.seccion.version.contenido["titulo"],
+                nlu.normalizar_consulta(r.seccion.texto.partition("\n")[2]),
+                aspecto,
+            )
+        ][:6]
+
     def _fallo(self, conv, prediccion, motivo: str) -> Respuesta:
         conv.intentos_fallidos += 1
         if conv.intentos_fallidos >= self.umbrales.intentos_antes_de_derivar:
-            return self._derivar(conv, motivo=motivo)
+            respuesta = self._derivar(conv, motivo=motivo)
+            respuesta.texto = f"{respuestas.SIN_RESPALDO} {respuesta.texto}"
+            return respuesta
         return Respuesta(
             texto=respuestas.NO_ENTENDIDO,
             via=Via.RAG,

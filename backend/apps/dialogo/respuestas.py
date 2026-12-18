@@ -9,8 +9,9 @@ AVISO_PENDIENTE = (
     "Le recomendamos verificarla antes de iniciar el trámite."
 )
 NO_INDICADO = "No se indica en las fuentes oficiales del programa; consúltelo con la Coordinación."
+SIN_RESPALDO = "No encontré ese dato en la información oficial disponible."
 NO_ENTENDIDO = (
-    "No encontré información sobre eso en la normativa del programa. ¿Podría reformular su consulta "
+    f"{SIN_RESPALDO} ¿Podría reformular su consulta "
     "indicando el trámite (prácticas, bachiller, título o traslado) y la fase?"
 )
 PREGUNTA_DESAMBIGUACION = "¿Su consulta se refiere a alguno de estos temas?"
@@ -58,9 +59,3 @@ def componer(contenido: dict, secciones: list[str] | None = None, proceso_id: in
 
     partes.append(f"_Fuente: {contenido.get('fuente', 'no indicada')}._")
     return "\n\n".join(partes)
-
-
-def texto_completo(contenido: dict) -> str:
-    """Todo el texto de una versión, para validar los datos de una respuesta RAG."""
-    campos = ["titulo", "fuente", *SECCIONES, "informacion_adicional"]
-    return "\n".join(str(contenido.get(c, "")) for c in campos)

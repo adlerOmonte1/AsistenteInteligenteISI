@@ -41,6 +41,10 @@ SINONIMOS = {
     r"\bnesesito\b": "necesito",
     r"\bcuanto cuesta\b": "costo pago cuanto cuesta",
     r"\bcuanto pago\b": "costo pago cuanto",
+    r"\b(?:arancel(?:es)?|desembolsos?|importe)\b": "costo",
+    r"\b(?:lapso(?: de tiempo)?|periodo de espera)\b": "plazo",
+    r"\b(?:ordenar|estructurar|clasificar)\b": "organizar",
+    r"\b(?:comprobantes|pruebas documentales) de experiencia\b": "evidencias de experiencia",
     r"\bcorreo\b": "correo enviar",
     r"\bisi\b": "ingenieria de sistemas e informatica",
 }
