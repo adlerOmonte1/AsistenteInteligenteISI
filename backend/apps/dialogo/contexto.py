@@ -133,6 +133,47 @@ def resumen_documentado(texto):
     return None
 
 
+def tramite_y_plazo(texto, ficha_actual=None):
+    """Resuelve consultas concretas con una sola ficha y delimita los casos ambiguos."""
+    previa = ficha_actual.codigo[:3] if ficha_actual else None
+    if (
+        re.search(r"\b(?:tramite|opcion)\b", texto)
+        and re.search(r"\b(?:login|sistema|plataforma)\b", texto)
+        and re.search(r"\basesor(?: tecnico)?\b", texto)
+        and not re.search(r"suficiencia|metodologic|practicas|traslado|convalid", texto)
+        and (previa != "TSP" or "tesis" in texto)
+    ):
+        ambito = None if "tesis" in texto or previa == "TES" else "Si se refiere al asesor técnico de tesis"
+        return "TES_F01", "pasos", "TES_fase", ambito
+
+    traslado = re.search(r"\b(?:traslados?|cursos?|asignaturas?|intern[oa]|extern[oa])\b", texto)
+    if traslado:
+        return None
+    convalidacion = re.search(r"\bconvalid\w*\b|experiencia laboral", texto)
+    if (
+        "convalidacion" in texto
+        and re.search(r"\b(?:inicio|iniciar|empiezo|empezar|comienzo|comenzar)\b", texto)
+        and re.search(r"\b(?:donde|como|sistema|plataforma)\b", texto)
+        and previa != "TRA"
+    ):
+        ambito = (
+            None
+            if re.search(r"practicas|experiencia laboral", texto)
+            else ("Si se refiere a la convalidación de prácticas por experiencia laboral")
+        )
+        return "CPP_E01", "pasos", "CPP_envio_expediente", ambito
+
+    if seccion(texto) == "plazo" and re.search(r"\binforme\b", texto):
+        es_practicas = re.search(r"\bpracticas\b", texto)
+        if convalidacion or (previa == "CPP" and "informe final" not in texto):
+            return "CPP_E01", "plazo", "CPP_plazo", None
+        if es_practicas and ("informe final" in texto or previa == "PPP"):
+            return "PPP_E04", "plazo", "PPP_plazo", None
+        if es_practicas and not re.search(r"\b(?:tesis|suficiencia)\b", texto):
+            return "CPP_E01", "plazo", "CPP_plazo", "Si se refiere al informe de convalidación por experiencia laboral"
+    return None
+
+
 def consulta_documentada(texto):
     """Devuelve la sección publicada cuando el trámite y la etapa están identificados."""
     if re.fullmatch(r"que (?:es|contiene) el anexo 0?9", texto):

@@ -296,6 +296,15 @@ class Orquestador:
             )
             if aprendido:
                 return self._responder_ficha(conv, aprendido.ficha, None, 1.0, aprendido.seccion)
+            tramite = contexto.tramite_y_plazo(texto, conv.ficha_actual if conv.ficha_actual_id else None)
+            if tramite:
+                codigo, campo, nombre_intent, ambito = tramite
+                if ficha := self._ficha_publicada(codigo):
+                    intent = Intent.objects.filter(nombre=nombre_intent, activo=True).first()
+                    respuesta = self._responder_ficha(conv, ficha, intent, 1.0, campo)
+                    if ambito:
+                        respuesta.texto = f"{ambito}, consulte esta información:\n\n{respuesta.texto}"
+                    return respuesta
             destino_documentado = contexto.consulta_documentada(texto)
             if destino_documentado:
                 codigo, campo, nombre_intent = destino_documentado
