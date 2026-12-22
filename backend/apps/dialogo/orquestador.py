@@ -209,6 +209,22 @@ class Orquestador:
                 )
             ):
                 texto = pendiente + " " + texto
+            anterior = conv.ficha_actual.codigo[:3] if conv.ficha_actual_id else None
+            pregunta_oficio = bool(
+                re.search(r"\b(?:quien|atiende|emite|oficina|area)\b", texto)
+                and re.search(r"\boficio\b.*\bresolucion\b|\bresolucion\b.*\boficio\b", texto)
+            )
+            if (modalidad == "TES" or (modalidad is None and anterior in (None, "TES") and pregunta_oficio)) and (
+                pregunta_oficio or "cuantas fases" in texto
+            ):
+                if ficha := self._ficha_publicada("TES_F00"):
+                    breve = respuestas.ficha_general_tesis(ficha.version_publicada.contenido, atencion=pregunta_oficio)
+                    if breve:
+                        if modalidad is None and anterior is None:
+                            breve = f"Si se refiere a la titulación por tesis:\n\n{breve}"
+                        nombre = "TES_seguimiento" if pregunta_oficio else "TES_info_general"
+                        intent = Intent.objects.filter(nombre=nombre, activo=True).first()
+                        return self._responder_ficha(conv, ficha, intent, 1.0, texto_breve=breve)
             if pendiente and "fotos" in pendiente and re.fullmatch(r"(?:para (?:el )?)?bachiller(?:ato)?", texto):
                 if ficha := self._ficha_publicada("BAC_P02"):
                     return self._responder_ficha(conv, ficha, None, 1.0, "requisitos")
@@ -270,17 +286,19 @@ class Orquestador:
                         {"etiqueta": "Informe final", "ficha": "PPP_E04"},
                     ],
                 )
-            if re.fullmatch(r"(?:el )?informe(?: tesis)?", texto):
+            if re.fullmatch(r"(?:el )?informe", texto) and not modalidad:
                 conv.entidades = {"consulta_titulo": analitica.enmascarar(texto)}
                 return Respuesta(
                     texto="¿Quiere consultar los informes de tesis o de suficiencia profesional?",
                     via=Via.ACLARACION,
                     opciones=[
-                        {"etiqueta": "Tesis", "ficha": "TES_F00"},
-                        {"etiqueta": "Suficiencia profesional", "ficha": "TSP_F00"},
+                        {"etiqueta": "Tesis", "mensaje": "Tesis"},
+                        {"etiqueta": "Suficiencia profesional", "mensaje": "Suficiencia profesional"},
                     ],
                 )
-            if pendiente in {"informe", "el informe"} and eleccion == "TES":
+            if (pendiente in {"informe", "el informe"} and eleccion == "TES") or re.fullmatch(
+                r"(?:el )?informe (?:de )?tesis", texto
+            ):
                 return Respuesta(
                     texto="¿Se refiere al informe de proyecto, al informe final o al de presustentación?",
                     via=Via.ACLARACION,
@@ -288,6 +306,15 @@ class Orquestador:
                         {"etiqueta": "Proyecto", "ficha": "TES_F03"},
                         {"etiqueta": "Informe final", "ficha": "TES_F05"},
                         {"etiqueta": "Presustentación", "ficha": "TES_F06"},
+                    ],
+                )
+            if pendiente in {"informe", "el informe"} and eleccion == "TSP":
+                return Respuesta(
+                    texto="¿Se refiere al plan de trabajo o al informe final de suficiencia profesional?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Plan de trabajo", "ficha": "TSP_F02"},
+                        {"etiqueta": "Informe final", "ficha": "TSP_F05"},
                     ],
                 )
             if (

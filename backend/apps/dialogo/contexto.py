@@ -101,7 +101,7 @@ def seccion(texto):
         (r"\b(mismo dia|cuanto dura|cuanto se demora)\b", "plazo"),
         (r"\b(a que oficina|donde dejo|donde entrego|quien emite la constancia)\b", "enviar_a"),
         (r"\b(que comparan|que se hace|donde veo|como registro|quien manda la resolucion)\b", "pasos"),
-        (r"\b(cuanto cuesta|cuanto pago|pago|precio|costo|cuesta|monto|vale|tasa)\b", "pago"),
+        (r"\b(cuanto cuesta|cuanto sale|cuanto pago|pago|precio|costo|cuesta|monto|vale|tasa)\b", "pago"),
         (r"\b(correo|email|a donde envio|donde mando|donde envio)\b", "enviar_a"),
         (r"\b(plazo|demora|tarda|cuanto tiempo|cuantos dias|hasta cuando|duracion)\b", "plazo"),
         (r"\b(requisitos?|documentos|papeles|que necesito|que presento|que piden|que llevo)\b", "requisitos"),
@@ -140,6 +140,10 @@ def tramite_y_plazo(texto, ficha_actual=None):
         previa in (None, "TES") or "tesis" in texto
     ):
         ambito_tesis = None if "tesis" in texto or previa == "TES" else "Si se refiere a la titulación por tesis"
+        if re.search(r"\bquienes (?:son|integran) (?:los )?tres jurados\b", texto):
+            return "TES_F06", "requisitos", "TES_requisitos", ambito_tesis
+        if "boleta de pago" in texto and extraer_entidades(texto).get("fase") == 7:
+            return "TES_F07", "pago", "TES_costo", ambito_tesis
         if "repositorio" in texto and re.search(r"\b(?:constancia|envio|mando|presento|documentos)\b", texto):
             return "TES_F09", "requisitos", "TES_requisitos", ambito_tesis
         if re.search(r"\bantes de (?:la )?(?:fase|etapa) 1\b", texto) and seccion(texto) == "requisitos":
@@ -304,6 +308,8 @@ def consulta_documentada(texto):
         return "TRA_X07", "pasos", "TRA_siguiente_fase"
     if tipo and campo:
         prefijo = "TRA_I" if tipo == "interno" else "TRA_X"
+        if campo == "pago" and re.search(r"\bcertificado(?: de estudios)?\b", texto):
+            return prefijo + "01", "pago", "TRA_costo"
         if "constancia" in texto:
             intent = {"pago": "TRA_costo", "plazo": "TRA_plazo"}.get(campo, "TRA_constancia")
             return prefijo + "02", campo, intent

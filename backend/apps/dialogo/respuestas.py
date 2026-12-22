@@ -25,6 +25,17 @@ def horas_practicas(contenido: dict) -> str:
     return f"Las prácticas preprofesionales requieren **{dato[0]}**.{aviso}"
 
 
+def ficha_general_tesis(contenido: dict, *, atencion: bool) -> str | None:
+    informacion = contenido.get("informacion_adicional") or ""
+    if atencion:
+        areas = re.findall(r"Area:\s*([^\n]+)\s*\n\s*-\s*Atiende:\s*([^\n]+)", informacion, re.I)
+        if areas:
+            return "\n".join(f"- **{area.strip()}** emite {documento.strip().lower()}." for area, documento in areas)
+    elif cantidad := re.search(r"\b\d+\s+fases\b", informacion, re.I):
+        return f"La titulación por tesis tiene **{cantidad[0]}**."
+    return None
+
+
 def _es_no_indicado(valor: str) -> bool:
     return valor.strip().lower().startswith(("no indicado", "no indicada"))
 
@@ -64,6 +75,13 @@ def componer(contenido: dict, secciones: list[str] | None = None, proceso_id: in
         elif _es_no_indicado(valor) and valor.rstrip(".").strip().lower() in ("no indicado", "no indicada"):
             valor = NO_INDICADO
         partes.append(f"**{TITULOS_SECCION[seccion]}:**\n{valor}")
+        if (
+            seccion == "pago"
+            and contenido["codigo"] in {"TRA_I01", "TRA_X01"}
+            and contenido.get("estado_dato") == Ficha.EstadoDato.PENDIENTE
+            and re.search(r"S/\s*\d", valor)
+        ):
+            partes.append("La vigencia de esos importes está pendiente de confirmación con Coordinación.")
 
     # En una respuesta puntual (solo «Pago», por ejemplo) la información adicional sobra.
     if not secciones and (contenido.get("informacion_adicional") or "").strip():

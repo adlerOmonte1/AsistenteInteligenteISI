@@ -86,6 +86,29 @@ def test_respaldo_y_reformulaciones_con_las_fichas_publicadas(settings):
     assert "Si se refiere a convalidar prácticas" in empleo.texto
     assert "labores vinculadas a la especialidad" in empleo.texto
 
+    certificado = orquestador.responder(uuid.uuid4(), "¿Cuánto sale el certificado de estudios para traslado externo?")
+    assert [f["codigo"] for f in certificado.fichas] == ["TRA_X01"]
+    assert "S/ 50.00" in certificado.texto and "S/ 5.00" in certificado.texto
+    assert "vigencia de esos importes" in certificado.texto and "**Requisitos:**" not in certificado.texto
+
+    fases = orquestador.responder(uuid.uuid4(), "¿Cuántas fases tiene la titulación por tesis en total?")
+    assert fases.texto == "La titulación por tesis tiene **9 fases**."
+
+    informe_id = uuid.uuid4()
+    informe = orquestador.responder(informe_id, "El informe")
+    tesis = next(o for o in informe.opciones if o["etiqueta"] == "Tesis")
+    aclaracion = orquestador.responder(informe_id, tesis["mensaje"])
+    assert aclaracion.via.value == "aclaracion"
+    assert {o["ficha"] for o in aclaracion.opciones} == {"TES_F03", "TES_F05", "TES_F06"}
+
+    for pregunta, codigo, dato in (
+        ("¿Quiénes son los tres jurados?", "TES_F06", "no identifica quiénes son"),
+        ("¿De qué es la boleta de pago de la fase 7?", "TES_F07", "sin aclarar a qué pago corresponde"),
+    ):
+        respuesta = orquestador.responder(uuid.uuid4(), pregunta)
+        assert [f["codigo"] for f in respuesta.fichas] == [codigo]
+        assert dato in respuesta.texto
+
     casos_tramites = CasoEvaluacion.objects.filter(codigo__in=["TES_Q08", "CPP_Q20", "CPP_Q21"])
     assert casos_tramites.count() == 3
     for caso in casos_tramites:
