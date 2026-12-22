@@ -17,14 +17,20 @@ NO_ENTENDIDO = (
 PREGUNTA_DESAMBIGUACION = "¿Su consulta se refiere a alguno de estos temas?"
 
 
+def horas_practicas(contenido: dict) -> str:
+    dato = re.search(r"\b\d+\s+horas\s+efectivas\b", contenido.get("informacion_adicional") or "", re.I)
+    if not dato:
+        return SIN_RESPALDO
+    aviso = f"\n\n_{AVISO_PENDIENTE}_" if contenido.get("estado_dato") == Ficha.EstadoDato.PENDIENTE else ""
+    return f"Las prácticas preprofesionales requieren **{dato[0]}**.{aviso}"
+
+
 def _es_no_indicado(valor: str) -> bool:
     return valor.strip().lower().startswith(("no indicado", "no indicada"))
 
 
 def titulo_de_codigo(codigo: str, proceso_id: int | None = None) -> str | None:
-    qs = Ficha.objects.filter(
-        codigo=codigo.strip(), version_publicada__isnull=False, reemplazada_por__isnull=True
-    )
+    qs = Ficha.objects.filter(codigo=codigo.strip(), version_publicada__isnull=False, reemplazada_por__isnull=True)
     if proceso_id:
         qs = qs.filter(proceso_id=proceso_id)
     ficha = qs.first()
@@ -32,7 +38,13 @@ def titulo_de_codigo(codigo: str, proceso_id: int | None = None) -> str | None:
 
 
 def componer(contenido: dict, secciones: list[str] | None = None, proceso_id: int | None = None) -> str:
-    elegidas = [s for s in (secciones or SECCIONES) if s in SECCIONES] or list(SECCIONES)
+    elegidas = [s for s in (secciones or SECCIONES) if s in TITULOS_SECCION] or list(SECCIONES)
+    if contenido["codigo"] == "BAC_P01" and elegidas == ["pago"]:
+        if (contenido.get("pago") or "").strip().lower().rstrip(".") in {"", "no indicado", "no indicada"}:
+            return (
+                "No se indica en las fuentes oficiales el costo del grado de Bachiller. "
+                "Confirme el importe con Coordinación."
+            )
     partes = [f"**{contenido['titulo']}** ({contenido['codigo']})"]
     if contenido.get("estado_dato") == Ficha.EstadoDato.PENDIENTE:
         partes.append(f"_{AVISO_PENDIENTE}_")
@@ -49,7 +61,7 @@ def componer(contenido: dict, secciones: list[str] | None = None, proceso_id: in
                 valor = titulo
             elif referencia:
                 valor = "La siguiente fase aún no está publicada."
-        elif _es_no_indicado(valor) and valor.rstrip(".").strip().lower() in ("no indicado","no indicada"):
+        elif _es_no_indicado(valor) and valor.rstrip(".").strip().lower() in ("no indicado", "no indicada"):
             valor = NO_INDICADO
         partes.append(f"**{TITULOS_SECCION[seccion]}:**\n{valor}")
 

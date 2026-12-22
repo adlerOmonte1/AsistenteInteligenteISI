@@ -168,6 +168,23 @@ def tramite_y_plazo(texto, ficha_actual=None):
         return None
     convalidacion = re.search(r"\bconvalid\w*\b|experiencia laboral", texto)
     if (
+        previa in (None, "CPP")
+        and re.search(r"\btrabaj\w*\b", texto)
+        and re.search(r"\b(?:de mi carrera|de mi especialidad|vinculad[oa] a (?:mi|la) especialidad)\b", texto)
+        and re.search(r"\b(?:debe|tiene que|necesito)\b", texto)
+        and not re.search(r"\b(?:tesis|suficiencia)\b", texto)
+    ):
+        ambito = None if previa == "CPP" or convalidacion else "Si se refiere a convalidar prácticas por experiencia"
+        return "CPP_E00", "requisitos", "CPP_condiciones", ambito
+    if previa != "TRA" and convalidacion and re.search(r"\bciclos?\b", texto):
+        ambito = None if previa == "CPP" or "practicas" in texto else "Si se refiere a convalidar prácticas"
+        return "CPP_E00", "requisitos", "CPP_condiciones", ambito
+    if previa == "CPP" or (convalidacion and re.search(r"\bpracticas\b|experiencia laboral", texto)):
+        if "ficha de evaluacion" in texto and re.search(r"\b(?:lleva|contiene|incluye|requisitos)\b", texto):
+            return "CPP_E01", "requisitos", "CPP_requisitos_expediente", None
+        if "comision" in texto and re.search(r"\b(?:que hace|funcion|que evalua)\b", texto):
+            return "CPP_E03", "pasos", "CPP_etapa_info", None
+    if (
         "convalidacion" in texto
         and re.search(r"\b(?:inicio|iniciar|empiezo|empezar|comienzo|comenzar)\b", texto)
         and re.search(r"\b(?:donde|como|sistema|plataforma)\b", texto)
@@ -229,6 +246,11 @@ def consulta_documentada(texto):
     if re.fullmatch(r"donde queda la facultad(?: de ingenieria)?", texto):
         return "TES_F00", "enviar_a", "TES_correo"
     if "bachiller" in texto:
+        if seccion(texto) == "pago" and not re.search(
+            r"\b(?:tesis|suficiencia|practicas?|traslado|convalid\w*|fotos?|fotograf\w*|dni|diploma|duplicado|certificado|fase|paso|etapa)\b",
+            texto,
+        ):
+            return "BAC_P01", "pago", "BAC_costo"
         if "consejo de facultad" in texto and re.search(r"despues|sigue", texto):
             return "BAC_P06", "pasos", "BAC_plazos_consejo"
         if ("oficina" in texto or "requisito" in texto) and re.search("atendi|verific|donde veo", texto):
@@ -302,6 +324,11 @@ def seguimiento(conv, texto):
     f = conv.ficha_actual
     if not f.version_publicada_id or f.reemplazada_por_id or not f.proceso.activo:
         return None
+    if re.fullmatch(
+        r"(?:quiero |dame |muestrame |explicame )?(?:ver )?(?:mas detalles|mas informacion|el proceso completo)",
+        texto,
+    ):
+        return f, None
     if re.fullmatch(r"(?:y )?(?:que sigue|siguiente(?: paso| fase)?|despues|ahora que|que viene despues)", texto):
         m = re.search(r"\b[A-Z]{3}_[A-Z]\d\d\b", f.version_publicada.contenido["siguiente_fase"])
         if m:
@@ -320,6 +347,20 @@ def seguimiento(conv, texto):
     ):
         return f, campo
     return None
+
+
+def pregunta_horas_ppp(texto, ficha_actual):
+    """Una pregunta por la cantidad de horas, sin confundirla con pasos posteriores."""
+    pregunta = re.search(r"\b(?:cuantas horas|(?:cual es el )?(?:total|numero|cantidad) de horas)\b", texto)
+    practicas = re.search(r"\bpracticas\b", texto) or (ficha_actual and ficha_actual.codigo.startswith("PPP_"))
+    return (
+        pregunta
+        and practicas
+        and not re.search(
+            r"\b(?:convalid\w*|por dia|por semana|diarias?|semanales?|al dia|a la semana|me faltan|tarda|demora)\b",
+            texto,
+        )
+    )
 
 
 def precisar(p):

@@ -119,6 +119,27 @@ class Orquestador:
         if not ficha_elegida and not intent_elegido:
             if aspecto := respaldos.aspecto_pago(texto):
                 return self._rag(conv, mensaje, nlu.clasificar(mensaje), aspecto=aspecto)
+            consulta_practicas = conv.entidades.pop("consulta_practicas", None)
+            if consulta_practicas and re.fullmatch(
+                r"(?:me refiero a (?:la )?)?"
+                r"(?:convalidacion(?: de practicas)?(?: por experiencia laboral)?"
+                r"|experiencia laboral|practicas regulares)",
+                texto,
+            ):
+                destino = consulta_practicas["regular" if "regulares" in texto else "convalidacion"]
+                if ficha := self._ficha_publicada(destino):
+                    campo = "requisitos" if destino == "CPP_E01" else "pasos" if destino == "CPP_E03" else None
+                    return self._responder_ficha(conv, ficha, None, 1.0, campo)
+            if contexto.pregunta_horas_ppp(texto, conv.ficha_actual):
+                if ficha := self._ficha_publicada("PPP_E00"):
+                    intent = Intent.objects.filter(nombre="PPP_info_general", activo=True).first()
+                    return self._responder_ficha(
+                        conv,
+                        ficha,
+                        intent,
+                        1.0,
+                        texto_breve=respuestas.horas_practicas(ficha.version_publicada.contenido),
+                    )
             from apps.analitica.models import Aprendizaje
 
             if conv.entidades.pop("asesores", False) and texto in ("si", "no", "si tengo", "no tengo"):
@@ -165,17 +186,50 @@ class Orquestador:
                         )
                     return self._responder_ficha(conv, ficha, None, 1.0)
             pendiente = conv.entidades.pop("consulta_titulo", None)
-            if conv.entidades.pop("jurados_tsp", False):
+            jurados_tsp = conv.entidades.pop("jurados_tsp", None)
+            if jurados_tsp:
                 etapa = nlu.extraer_entidades(texto).get("fase")
-                if texto in {"plan", "el plan", "del plan"}:
+                if re.fullmatch(r"(?:me refiero a |son )?(?:los jurados (?:del|de) )?(?:el |del )?plan", texto):
                     etapa = 2
-                elif texto in {"informe final", "el informe final", "del informe final"}:
+                elif re.fullmatch(
+                    r"(?:me refiero a |son )?(?:los jurados (?:del|de) )?(?:el |del )?informe final", texto
+                ):
                     etapa = 4
                 if etapa in (2, 4) and (ficha := self._ficha_publicada(f"TSP_F{etapa:02}")):
-                    return self._responder_ficha(conv, ficha, None, 1.0)
+                    campo = jurados_tsp.get("campo") if isinstance(jurados_tsp, dict) else None
+                    return self._responder_ficha(conv, ficha, None, 1.0, campo)
             modalidad = titulacion.modalidad(texto)
-            if pendiente and modalidad and len(texto.split()) <= 6:
+            eleccion = titulacion.eleccion_modalidad(texto) if pendiente else None
+            if pendiente and (
+                eleccion
+                or re.fullmatch(
+                    r"(?:tesis|(?:trabajo de )?suficiencia profesional) (?:el |del |los jurados del |los )?"
+                    r"(?:plan|informe final|jurados revisores del informe final|presustentacion)",
+                    texto,
+                )
+            ):
                 texto = pendiente + " " + texto
+            if pendiente and "fotos" in pendiente and re.fullmatch(r"(?:para (?:el )?)?bachiller(?:ato)?", texto):
+                if ficha := self._ficha_publicada("BAC_P02"):
+                    return self._responder_ficha(conv, ficha, None, 1.0, "requisitos")
+            if re.search(r"\bfotos?\b", texto) and re.search(r"\b(?:piden|necesito|presento|llevo)\b", texto):
+                anterior = conv.ficha_actual.codigo[:3] if conv.ficha_actual_id else None
+                if not modalidad and not re.search(r"\b(?:bachiller|practicas|traslado|convalidacion)\b", texto):
+                    if anterior in titulacion.MODALIDADES:
+                        modalidad = anterior
+                    elif anterior == "BAC":
+                        if ficha := self._ficha_publicada("BAC_P02"):
+                            return self._responder_ficha(conv, ficha, None, 1.0, "requisitos")
+                    elif anterior is None:
+                        conv.entidades = {"consulta_titulo": analitica.enmascarar(texto)}
+                        return Respuesta(
+                            texto="¿Las fotos son para bachiller, título por tesis o suficiencia profesional?",
+                            via=Via.ACLARACION,
+                            opciones=[
+                                {"etiqueta": nombre, "mensaje": nombre}
+                                for nombre in ("Bachiller", *titulacion.MODALIDADES.values())
+                            ],
+                        )
             resumen = contexto.resumen_documentado(texto)
             if resumen:
                 codigos, campo, nombre_intent = resumen
@@ -217,12 +271,41 @@ class Orquestador:
                     ],
                 )
             if re.fullmatch(r"(?:el )?informe(?: tesis)?", texto):
+                conv.entidades = {"consulta_titulo": analitica.enmascarar(texto)}
                 return Respuesta(
                     texto="¿Quiere consultar los informes de tesis o de suficiencia profesional?",
                     via=Via.ACLARACION,
                     opciones=[
                         {"etiqueta": "Tesis", "ficha": "TES_F00"},
                         {"etiqueta": "Suficiencia profesional", "ficha": "TSP_F00"},
+                    ],
+                )
+            if pendiente in {"informe", "el informe"} and eleccion == "TES":
+                return Respuesta(
+                    texto="¿Se refiere al informe de proyecto, al informe final o al de presustentación?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Proyecto", "ficha": "TES_F03"},
+                        {"etiqueta": "Informe final", "ficha": "TES_F05"},
+                        {"etiqueta": "Presustentación", "ficha": "TES_F06"},
+                    ],
+                )
+            if (
+                not conv.ficha_actual_id
+                and not modalidad
+                and re.fullmatch(r"a que correo (?:enviar )?(?:envio|mando) (?:los )?requisitos", texto)
+            ):
+                conv.entidades = {"consulta_titulo": analitica.enmascarar(texto)}
+                return Respuesta(
+                    texto="¿Para qué trámite necesita el correo?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        *({"etiqueta": n, "mensaje": n} for n in titulacion.MODALIDADES.values()),
+                        {
+                            "etiqueta": "Convalidación de prácticas",
+                            "ficha": "CPP_E01",
+                            "intent": "CPP_envio_expediente",
+                        },
                     ],
                 )
             tramite = contexto.tramite_y_plazo(texto, conv.ficha_actual if conv.ficha_actual_id else None)
@@ -249,7 +332,7 @@ class Orquestador:
                         opciones=[{"etiqueta": n, "mensaje": n} for n in titulacion.MODALIDADES.values()],
                     )
             if modalidad == "TSP" and "jurado" in texto and not re.search("fase|plan|informe final", texto):
-                conv.entidades = {"jurados_tsp": True}
+                conv.entidades = {"jurados_tsp": {"campo": contexto.seccion(texto)}}
                 return Respuesta(
                     texto="¿Son los jurados del plan (fase 2) o del informe final (fase 4)?",
                     via=Via.ACLARACION,
@@ -272,7 +355,7 @@ class Orquestador:
                             {"etiqueta": "Informe final", "ficha": "TES_F04", "intent": "TES_correo"},
                         ],
                     )
-                if "tengo jurados" in texto:
+                if "tengo jurados" in texto and "revisores del informe final" not in texto:
                     return Respuesta(
                         texto="¿Son los jurados revisores del informe final o los de la presustentación?",
                         via=Via.ACLARACION,
@@ -306,6 +389,28 @@ class Orquestador:
                     if ambito:
                         respuesta.texto = f"{ambito}, consulte esta información:\n\n{respuesta.texto}"
                     return respuesta
+            if not conv.ficha_actual_id and re.fullmatch(
+                r"(?:que (?:lleva|contiene) la ficha de evaluacion|que hace la comision de practicas preprofesionales)",
+                texto,
+            ):
+                es_ficha = "ficha de evaluacion" in texto
+                conv.entidades = {
+                    "consulta_practicas": {
+                        "regular": "PPP_T02" if es_ficha else "PPP_E04",
+                        "convalidacion": "CPP_E01" if es_ficha else "CPP_E03",
+                    }
+                }
+                return Respuesta(
+                    texto="¿Se refiere a las prácticas regulares o a la convalidación por experiencia laboral?",
+                    via=Via.ACLARACION,
+                    opciones=[
+                        {"etiqueta": "Prácticas regulares", "mensaje": "Prácticas regulares"},
+                        {
+                            "etiqueta": "Convalidación por experiencia laboral",
+                            "mensaje": "Convalidación por experiencia laboral",
+                        },
+                    ],
+                )
             destino_documentado = contexto.consulta_documentada(texto)
             if destino_documentado:
                 codigo, campo, nombre_intent = destino_documentado
@@ -319,7 +424,7 @@ class Orquestador:
             if not conv.intent_pendiente and not re.search(
                 r"\b(practicas?|traslado|convalidacion|bachillerato)\b", texto
             ):
-                if modalidad is None and "fase" in texto and fase is not None:
+                if modalidad is None and fase is not None and re.search(r"\b(?:fase|etapa|paso)\b", texto):
                     anterior = conv.ficha_actual.codigo[:3] if conv.ficha_actual_id else None
                     if anterior in titulacion.MODALIDADES:
                         modalidad = anterior
@@ -337,7 +442,13 @@ class Orquestador:
                     ficha = self._ficha_publicada(f"{modalidad}_F{numero:02}")
                     if ficha:
                         intent = Intent.objects.filter(nombre=nombre, activo=True).first()
-                        return self._responder_ficha(conv, ficha, intent, 1.0, campo)
+                        respuesta = self._responder_ficha(conv, ficha, intent, 1.0, campo)
+                        if ficha.codigo == "TES_F05" and "tengo jurados" in texto:
+                            respuesta.texto = (
+                                "Si los jurados revisores ya aprobaron su informe, sigue la fase 5.\n\n"
+                                + respuesta.texto
+                            )
+                        return respuesta
         if ficha_elegida:
             ficha = self._ficha_publicada(codigo=ficha_elegida)
             if ficha:
@@ -445,17 +556,20 @@ class Orquestador:
             )
         return self._responder_ficha(conv, ficha, intent=intent, confianza=prediccion.confianza)
 
-    def _responder_ficha(self, conv, ficha: Ficha, intent: Intent | None, confianza: float, campo=None) -> Respuesta:
+    def _responder_ficha(
+        self, conv, ficha: Ficha, intent: Intent | None, confianza: float, campo=None, *, texto_breve=None
+    ) -> Respuesta:
         contenido = ficha.version_publicada.contenido
         conv.ficha_actual = ficha
         conv.proceso_actual_id = ficha.proceso_id
         conv.intent_pendiente = ""
         conv.entidades = {}
         conv.intentos_fallidos = 0
-        texto = respuestas.componer(
-            contenido, [campo] if campo else intent.secciones if intent else None, ficha.proceso_id
+        secciones = (
+            list(campo) if isinstance(campo, tuple) else [campo] if campo else intent.secciones if intent else None
         )
-        opciones = []
+        texto = texto_breve or respuestas.componer(contenido, secciones, ficha.proceso_id)
+        opciones = [{"etiqueta": "Ver detalles del trámite", "ficha": ficha.codigo}] if texto_breve or secciones else []
         siguiente = (contenido.get("siguiente_fase") or "").strip()
         if m := RE_CODIGO.search(siguiente):
             siguiente = m[0]

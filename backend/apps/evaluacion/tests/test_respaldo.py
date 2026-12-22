@@ -41,6 +41,51 @@ def test_respaldo_y_reformulaciones_con_las_fichas_publicadas(settings):
             fallos.append((caso["pregunta"], respuesta.texto))
     assert not fallos, fallos
 
+    chat_horas = uuid.uuid4()
+    horas = orquestador.responder(chat_horas, "Dime cuántas horas son para las Prácticas Pre Profesionales")
+    assert horas.texto == "Las prácticas preprofesionales requieren **600 horas efectivas**."
+    assert [f["codigo"] for f in horas.fichas] == ["PPP_E00"]
+    detalle = next(o for o in horas.opciones if o["etiqueta"] == "Ver detalles del trámite")
+    ampliada = orquestador.responder(chat_horas, detalle["etiqueta"], ficha_elegida=detalle["ficha"])
+    assert "**Requisitos:**" in ampliada.texto and "Carta de presentación" in ampliada.texto
+    assert orquestador.responder(chat_horas, "más detalles").texto == ampliada.texto
+
+    precio = orquestador.responder(uuid.uuid4(), "¿Cuál es el precio para sacar el Bachiller?")
+    assert precio.intent == "BAC_costo"
+    assert [f["codigo"] for f in precio.fichas] == ["BAC_P01"]
+    assert "No se indica en las fuentes oficiales" in precio.texto
+    assert "**Requisitos:**" not in precio.texto and "ana.trujillo@" not in precio.texto
+
+    fotos_id = uuid.uuid4()
+    fotos = orquestador.responder(fotos_id, "¿Qué fotos piden?")
+    assert fotos.via.value == "aclaracion" and not fotos.fichas
+    assert {o["etiqueta"] for o in fotos.opciones} == {"Bachiller", "Sustentación de tesis", "Suficiencia profesional"}
+    fotos_tesis = orquestador.responder(fotos_id, "Me refiero a mi tesis")
+    assert [f["codigo"] for f in fotos_tesis.fichas] == ["TES_F09"]
+    assert "fotos tamaño pasaporte" in fotos_tesis.texto
+
+    presustentacion = orquestador.responder(uuid.uuid4(), "Mi informe quedó observado en presustentación")
+    assert [f["codigo"] for f in presustentacion.fichas] == ["TES_F06"]
+    assert "no especifica un plazo" in presustentacion.texto and "30 días" not in presustentacion.texto
+
+    jurados_id = uuid.uuid4()
+    jurados = orquestador.responder(jurados_id, "¿Cómo tramito la designación de mis jurados?")
+    assert jurados.via.value == "aclaracion"
+    plan = orquestador.responder(jurados_id, "Suficiencia profesional, el plan")
+    assert [f["codigo"] for f in plan.fichas] == ["TSP_F02"]
+
+    evaluacion_id = uuid.uuid4()
+    evaluacion = orquestador.responder(evaluacion_id, "¿Qué lleva la ficha de evaluación?")
+    assert evaluacion.via.value == "aclaracion" and not evaluacion.fichas
+    expediente = orquestador.responder(evaluacion_id, "Convalidación por experiencia laboral")
+    assert [f["codigo"] for f in expediente.fichas] == ["CPP_E01"]
+    assert "con cargo y firma" in expediente.texto
+
+    empleo = orquestador.responder(uuid.uuid4(), "¿Mi trabajo debe ser de mi carrera?")
+    assert [f["codigo"] for f in empleo.fichas] == ["CPP_E00"]
+    assert "Si se refiere a convalidar prácticas" in empleo.texto
+    assert "labores vinculadas a la especialidad" in empleo.texto
+
     casos_tramites = CasoEvaluacion.objects.filter(codigo__in=["TES_Q08", "CPP_Q20", "CPP_Q21"])
     assert casos_tramites.count() == 3
     for caso in casos_tramites:
